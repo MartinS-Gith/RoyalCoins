@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imbuements de RubinOT: materiales y costos | RoyalCoins</title>
+    <meta name="description" content="Los 24 imbuements de RubinOT con sus 3 tiers, materiales y tarifa del shrine. Calcula si te conviene comprar en el market o con Gold Tokens a Yana.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/imbuements">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Imbuements de RubinOT: materiales y costos | RoyalCoins">
+    <meta property="og:description" content="Materiales de cada imbuement y calculadora de costo con market o Gold Tokens.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/imbuements">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/imbuements.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Imbuements de RubinOT","url":"https://royalcoins.cl/herramientas/imbuements","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Imbuements
+        </nav>
+
+        <header class="rt-head">
+            <h1>Imbuements de RubinOT: materiales y costos</h1>
+            <p class="rt-sub">Los materiales de cada imbuement en sus tres tiers, en qué equipo van y una calculadora que te dice si te sale más barato comprar en el market, con Gold Tokens o mezclando las dos cosas.</p>
+        </header>
+
+        <div class="row g-3">
+            <!-- Calculadora -->
+            <div class="col-lg-4 order-last order-lg-first">
+                <section class="rt-panel rt-sticky" id="calculadora" aria-labelledby="calcTitulo">
+                    <h2 class="rt-panel-title" id="calcTitulo"><i class="bi bi-calculator"></i> Calculadora de costo</h2>
+
+                    <label class="rt-label" for="calcImb">Imbuement</label>
+                    <select id="calcImb" class="form-select mb-3"></select>
+
+                    <span class="rt-label" id="calcTierLbl">Tier</span>
+                    <div class="rt-options mb-3" id="calcTier" role="group" aria-labelledby="calcTierLbl">
+                        <button type="button" class="rt-option" data-value="0">Basic</button>
+                        <button type="button" class="rt-option" data-value="1">Intricate</button>
+                        <button type="button" class="rt-option" data-value="2">Powerful</button>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="rt-label" for="calcGt">Gold Token (gp)</label>
+                            <input id="calcGt" type="text" inputmode="decimal" class="form-control rt-num" placeholder="ej. 40k" autocomplete="off">
+                        </div>
+                        <div class="col-6">
+                            <label class="rt-label" for="calcFee">Tarifa shrine (gp)</label>
+                            <input id="calcFee" type="text" inputmode="decimal" class="form-control rt-num" autocomplete="off">
+                        </div>
+                    </div>
+                    <p class="rt-note mb-3" id="calcFeeNota"></p>
+
+                    <span class="rt-label">Precio en el market (por unidad)</span>
+                    <div id="calcMats" class="mb-3"></div>
+
+                    <div id="calcRes" aria-live="polite"></div>
+
+                    <details class="imb-regla mt-3">
+                        <summary><i class="bi bi-info-circle"></i> ¿Cómo funciona lo de los Gold Tokens?</summary>
+                        <div id="reglaGt" class="rt-note mt-2"></div>
+                    </details>
+                </section>
+            </div>
+
+            <!-- Listado -->
+            <div class="col-lg-8">
+                <section class="rt-panel mb-3" aria-label="Filtros">
+                    <div class="rt-search mb-3">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="buscar" class="form-control" placeholder="Busca por nombre, efecto o material (ej. vampire teeth, fire, casco)" aria-label="Buscar imbuement">
+                    </div>
+                    <a href="#calculadora" class="btn btn-sm btn-rt-outline d-lg-none mb-3"><i class="bi bi-calculator"></i> Ir a la calculadora de costo</a>
+                    <div class="rt-chips" id="filtros" role="group" aria-label="Categoría">
+                        <button type="button" class="rt-chip active" data-value="todos">Todos <span class="rt-count" data-n="todos"></span></button>
+                        <button type="button" class="rt-chip" data-value="dano">Ataque <span class="rt-count" data-n="dano"></span></button>
+                        <button type="button" class="rt-chip" data-value="proteccion">Protección <span class="rt-count" data-n="proteccion"></span></button>
+                        <button type="button" class="rt-chip" data-value="skill">Skills <span class="rt-count" data-n="skill"></span></button>
+                        <button type="button" class="rt-chip" data-value="soporte">Soporte <span class="rt-count" data-n="soporte"></span></button>
+                        <button type="button" class="rt-chip" data-value="gt"><i class="bi bi-coin"></i> Con Gold Token <span class="rt-count" data-n="gt"></span></button>
+                    </div>
+                </section>
+
+                <div id="lista" class="imb-lista">
+                    <div class="rt-panel rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando imbuements…</div>
+                </div>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Un imbuement le agrega un bonus temporal a un item que tenga espacios de imbuement (slots): más skill, leech de vida o mana, golpes críticos, daño elemental, protección contra un elemento, speed o capacidad. Se hace en un <strong>Imbuing Shrine</strong> entregando los materiales (las <em>astral sources</em>, que son productos de criaturas) y pagando una tarifa en gold. Cada imbuement tiene tres tiers: <strong>Basic</strong>, <strong>Intricate</strong> y <strong>Powerful</strong>. Los materiales se suman: el Intricate pide lo mismo que el Basic más un material nuevo, y el Powerful pide los tres.</p>
+            <p>En esta página tienes los 24 imbuements con sus tres tiers, el efecto de cada uno, los materiales con sus cantidades y en qué tipo de equipo se pueden poner. Filtra por categoría o busca por nombre, efecto o material: si escribes <span class="rt-kbd">vampire teeth</span> te aparece Vampirism, y si escribes <span class="rt-kbd">casco</span> te aparecen los que van en cascos.</p>
+            <p>La calculadora suma la tarifa del shrine más los materiales. Anotas cuánto vale el Gold Token y cada material en el market de tu mundo (se guardan en tu navegador para la próxima vez) y te muestra tres números: comprando todo en el market, comprando el paquete completo con Gold Tokens y la combinación más barata que permite la regla de Yana. También te dice cuánto te sale cada hora de uso, porque un imbuement dura 20 horas.</p>
+
+            <h3 class="h5 text-warning mt-4">Preguntas frecuentes</h3>
+            <h4 class="h6 mt-3">¿Qué imbuement me conviene usar?</h4>
+            <p>Depende de lo que te falte en la hunt. Si te quedas corto de vida, Vampirism; si se te acaba el mana, Void. Si quieres pegar más, Strike (crítico) o el imbuement de skill de tu arma (Slash, Chop, Bash, Precision, Punch o Epiphany para mages). El daño elemental (Scorch, Frost, Electrify, Venom, Reap) rinde cuando el monstruo es débil a ese elemento y no resiste mucho, y las protecciones van contra el elemento que más te pega: el Damage Input Analyser del cliente te muestra cuál es.</p>
+            <h4 class="h6 mt-3">¿Dónde se cambian los Gold Tokens por materiales?</h4>
+            <p>Con <strong>Yana</strong>, en el Adventurers' Guild. Solo vende paquetes para <strong>Strike, Vampirism y Void</strong>; los demás imbuements se hacen con materiales del market o de tu propio loot. El precio del Gold Token lo pone el market de tu mundo, por eso conviene comparar antes de comprar.</p>
+            <h4 class="h6 mt-3">¿Cuánto dura un imbuement?</h4>
+            <p>20 horas de uso. Los de combate solo gastan tiempo mientras tienes el item puesto y estás en combate; Swiftness y Featherweight gastan tiempo siempre que tengas el item equipado y estés conectado.</p>
+            <h4 class="h6 mt-3">¿Puedo poner dos imbuements iguales en el mismo item?</h4>
+            <p>No. Un item puede tener varios imbuements distintos (según cuántos slots tenga), pero no dos del mismo tipo ni dos de daño elemental a la vez. Tampoco se imbuyen las legs. Para sacar un imbuement se paga una tarifa en el shrine.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te faltan Rubini Coins para tus Powerful?</strong> Cómpralas en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Imbuing" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): páginas Imbuing, cada imbuement y <a href="https://tibia.fandom.com/wiki/Yana" target="_blank" rel="noopener">Yana</a>.
+            Paquetes de Yana comprobados con el código de <a href="https://github.com/opentibiabr/canary" target="_blank" rel="noopener">Canary</a>. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/imbuements.js?v=2026-12-04"></script>
+</body>
+</html>

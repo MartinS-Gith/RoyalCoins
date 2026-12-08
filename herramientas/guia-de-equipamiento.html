@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Equipamiento para RubinOT | RoyalCoins</title>
+    <meta name="description" content="Elige tu vocación, tu level y el daño que recibes en tu hunt: te armamos el mejor set de RubinOT pieza por pieza, con protecciones y bonos explicados.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/guia-de-equipamiento">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Guía de Equipamiento para RubinOT | RoyalCoins">
+    <meta property="og:description" content="El mejor set para tu vocación y level según el daño que recibes, con el porqué de cada pieza.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/guia-de-equipamiento">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/guia-de-equipamiento.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Guía de Equipamiento para RubinOT","url":"https://royalcoins.cl/herramientas/guia-de-equipamiento","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Guía de Equipamiento
+        </nav>
+
+        <header class="rt-head">
+            <h1>Guía de Equipamiento para RubinOT</h1>
+            <p class="rt-sub">Dinos tu vocación, tu level y qué daño te pegan en la hunt, y te sugerimos el mejor set que puedes usar, pieza por pieza y con el porqué de cada una.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel rt-sticky" id="opciones" aria-label="Opciones">
+                    <h2 class="rt-panel-title"><i class="bi bi-sliders"></i> Tu personaje</h2>
+
+                    <span class="rt-label" id="lblVoc">Vocación</span>
+                    <div class="rt-options" id="voc" role="group" aria-labelledby="lblVoc"></div>
+
+                    <label class="rt-label mt-3" for="lvl">Level</label>
+                    <input type="number" id="lvl" class="form-control" min="1" max="5000" step="1" value="100" inputmode="numeric">
+
+                    <div id="bloqueArma" class="d-none">
+                        <span class="rt-label mt-3" id="lblArma">Tu arma</span>
+                        <div class="rt-chips" id="arma" role="group" aria-labelledby="lblArma">
+                            <button type="button" class="rt-chip" data-value="sword">Sword</button>
+                            <button type="button" class="rt-chip" data-value="axe">Axe</button>
+                            <button type="button" class="rt-chip" data-value="club">Club</button>
+                        </div>
+                    </div>
+
+                    <div id="bloqueMano" class="d-none">
+                        <span class="rt-label mt-3" id="lblMano">Mano izquierda</span>
+                        <div class="rt-chips" id="mano" role="group" aria-labelledby="lblMano">
+                            <button type="button" class="rt-chip" data-value="quiver">Quiver (bow / crossbow)</button>
+                            <button type="button" class="rt-chip" data-value="shield">Escudo (spears)</button>
+                        </div>
+                    </div>
+
+                    <span class="rt-label mt-3" id="lblEl">Daño que recibes</span>
+                    <div class="rt-chips" id="elementos" role="group" aria-labelledby="lblEl"></div>
+                    <p class="rt-note mt-1 mb-0">Marca uno o varios. Si no sabes, Physical casi siempre está.</p>
+
+                    <span class="rt-label mt-3" id="lblPri">Prioridad</span>
+                    <div class="rt-options" id="prioridad" role="group" aria-labelledby="lblPri">
+                        <button type="button" class="rt-option" data-value="proteccion"><i class="bi bi-shield-fill rt-option-icon"></i>Protección<small>aguantar más</small></button>
+                        <button type="button" class="rt-option" data-value="equilibrio"><i class="bi bi-yin-yang rt-option-icon"></i>Equilibrio<small>de todo un poco</small></button>
+                        <button type="button" class="rt-option" data-value="ofensiva"><i class="bi bi-lightning-charge-fill rt-option-icon"></i>Ofensiva<small>más skill</small></button>
+                    </div>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="emergencia">
+                        <label class="form-check-label small" for="emergencia">Incluir amulets y rings de emergencia (20 cargas o menos, como Stone Skin Amulet o Might Ring)</label>
+                    </div>
+
+                    <div class="rt-divider"></div>
+                    <div class="rt-gap">
+                        <button type="button" class="btn btn-rt btn-sm" id="btnCompartir"><i class="bi bi-link-45deg"></i> Copiar link</button>
+                        <button type="button" class="btn btn-rt-outline btn-sm" id="btnReset"><i class="bi bi-arrow-counterclockwise"></i> Volver al set recomendado</button>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-8">
+                <section class="rt-panel" id="panelSet" aria-live="polite">
+                    <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando equipamiento…</div>
+                </section>
+                <section class="rt-panel" id="panelTotales"></section>
+                <section class="rt-panel" id="panelTop"></section>
+                <section class="rt-panel" id="panelCalculo">
+                    <h2 class="rt-panel-title"><i class="bi bi-calculator"></i> Cómo calculamos el puntaje</h2>
+                    <p class="small mb-2">Cada pieza que tu vocación y tu level pueden usar recibe puntos por lo que te sirve. Gana la que suma más; si empatan, la de level más alto y después la más liviana.</p>
+                    <div class="rt-table-wrap">
+                        <table class="rt-table eq-pesos">
+                            <thead><tr><th>Qué tiene la pieza</th><th class="rt-right">Puntos</th></tr></thead>
+                            <tbody id="tablaPesos"></tbody>
+                        </table>
+                    </div>
+                    <p class="rt-note mt-2 mb-0" id="notaPrioridad"></p>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Esta guía revisa todo el equipamiento vigente de los slots de helmet, armor, legs, boots, mano izquierda (escudo, spellbook o quiver), amulet y ring, y se queda solo con lo que tu vocación puede usar a tu level. Después le pone puntos a cada pieza según lo que te sirve de verdad: el armor (que solo frena daño Physical), la protección en los elementos que marcaste, los bonos de skill que usa tu vocación (magic level para sorcerer y druid, distance para paladin, sword, axe o club para knight y fist para monk) y los imbuement slots. Para el monk también cuenta el Mantra, que lo protege de Fire, Ice, Energy y Earth.</p>
+            <p>Con eso armamos el set: la mejor pieza de cada slot, la suma de protecciones por elemento y los bonos totales. Si ya tienes una pieza o prefieres otra, cámbiala en el selector del slot y te mostramos cómo suben o bajan tus protecciones y tus bonos comparado con el set recomendado. Arriba tienes el link para compartir tu set con tu party o guardarlo.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿La suma de protecciones es lo que me reduce el juego?</strong><br>Es la suma simple de los porcentajes de cada pieza, para comparar sets entre sí. No incluye imbuements de protección, charms, prey ni el Wheel of Destiny, que también te bajan el daño.</p>
+            <p><strong>¿Por qué no aparece el Stone Skin Amulet o el Might Ring?</strong><br>Porque tienen pocas cargas y se usan en emergencias, no para hunt completa. Si quieres verlos, marca "Incluir amulets y rings de emergencia".</p>
+            <p><strong>¿Qué pasa con los items que no tienen datos?</strong><br>Si la wiki no trae un número (por ejemplo, un quiver que solo dice "perfect shot"), lo mostramos como texto pero no suma puntos, para no inventar nada.</p>
+            <p class="mb-0"><strong>¿Sirve para los sets de RubinOT con sistemas propios?</strong><br>Los datos son los del equipamiento de Tibia que usa RubinOT. Si el servidor cambió algún item, manda lo que veas en el juego.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te falta plata para el set o para los imbuements?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA), plantilla de objetos de cada item. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/equipo-motor.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/guia-de-equipamiento.js?v=2026-12-04"></script>
+</body>
+</html>

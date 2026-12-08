@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascension Tracker RubinOT: items y drops | RoyalCoins</title>
+    <meta name="description" content="Ascension Tracker para RubinOT: anota los items que te pide cada Perk, marca tu avance y mira qué monstruos los dropean, con su rareza y dónde cazarlos.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/ascension-tracker">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Ascension Tracker RubinOT: items y drops | RoyalCoins">
+    <meta property="og:description" content="Tu lista de items para el Ascension de RubinOT, con avance y quién los dropea.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/ascension-tracker">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/ascension-tracker.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Ascension Tracker","url":"https://royalcoins.cl/herramientas/ascension-tracker","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Ascension Tracker
+        </nav>
+
+        <header class="rt-head">
+            <h1>Ascension Tracker para RubinOT</h1>
+            <p class="rt-sub">Anota los items que te pide cada Perk del Ascension, ve marcando cuántos llevas y mira qué monstruos los dropean para saber dónde ir a farmear.</p>
+        </header>
+
+        <div class="rt-chips justify-content-center mb-3" id="pestanas" role="tablist" aria-label="Secciones">
+            <button type="button" class="rt-chip" data-value="lista" role="tab"><i class="bi bi-list-check"></i> Mi lista</button>
+            <button type="button" class="rt-chip" data-value="oficial" role="tab"><i class="bi bi-stars"></i> Lista Ascension</button>
+        </div>
+
+        <!-- ===== Pestaña: Mi lista ===== -->
+        <div data-pestana="lista" role="tabpanel">
+            <div class="row g-3">
+                <div class="col-lg-7">
+                    <section class="rt-panel" aria-labelledby="tituloAgregar">
+                        <h2 class="rt-panel-title" id="tituloAgregar"><i class="bi bi-plus-circle"></i> Agregar item <span class="rt-panel-aside" id="totalItems"></span></h2>
+                        <form id="formAgregar" class="row g-2 align-items-end" autocomplete="off">
+                            <div class="col-12 col-sm-6">
+                                <label class="rt-label" for="item">Item</label>
+                                <div class="rt-search at-ac">
+                                    <i class="bi bi-search"></i>
+                                    <input type="search" class="form-control" id="item" placeholder="ej. Demon Horn" role="combobox" aria-expanded="false" aria-controls="sugItems" aria-autocomplete="list">
+                                    <ul class="at-sug d-none" id="sugItems" role="listbox"></ul>
+                                </div>
+                            </div>
+                            <div class="col-4 col-sm-2">
+                                <label class="rt-label" for="necesito">Necesito</label>
+                                <input type="text" class="form-control" id="necesito" inputmode="numeric" placeholder="1.000">
+                            </div>
+                            <div class="col-4 col-sm-2">
+                                <label class="rt-label" for="tengo">Tengo</label>
+                                <input type="text" class="form-control" id="tengo" inputmode="numeric" placeholder="0">
+                            </div>
+                            <div class="col-4 col-sm-2">
+                                <button type="submit" class="btn btn-rt w-100"><i class="bi bi-plus-lg"></i> Agregar</button>
+                            </div>
+                        </form>
+                        <p class="rt-note mt-2 mb-0">Puedes buscar entre todos los items que dropean los monstruos según TibiaWiki. Si tu item no sale (por ejemplo una pieza de set del Perk V), escríbelo igual y se agrega a mano.</p>
+                    </section>
+
+                    <section class="rt-panel" aria-labelledby="tituloLista">
+                        <h2 class="rt-panel-title" id="tituloLista"><i class="bi bi-list-check"></i> Tu lista <span class="rt-panel-aside" id="resumenLista"></span></h2>
+                        <div class="at-progreso-total mb-3" id="progresoTotal"></div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="ocultarOk">
+                            <label class="form-check-label small" for="ocultarOk">Ocultar los completos</label>
+                        </div>
+                        <div id="lista"><div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando…</div></div>
+
+                        <details class="mt-3" id="panelTexto">
+                            <summary class="rt-label" style="cursor:pointer"><i class="bi bi-arrow-left-right"></i> Exportar / importar como texto</summary>
+                            <div class="mt-2">
+                                <label class="rt-label" for="texto">Lista en texto</label>
+                                <textarea class="form-control rt-mono" id="texto" rows="7" placeholder="Demon Horn: 150/1000&#10;1000 Dragon Scale Mail&#10;Gold Ingot x20"></textarea>
+                                <div class="rt-gap mt-2">
+                                    <button type="button" class="btn btn-sm btn-rt-outline" id="btnExportar"><i class="bi bi-box-arrow-up"></i> Exportar y copiar</button>
+                                    <button type="button" class="btn btn-sm btn-rt" id="btnImportar"><i class="bi bi-box-arrow-in-down"></i> Importar (agregar)</button>
+                                    <button type="button" class="btn btn-sm btn-rt-outline" id="btnReemplazar"><i class="bi bi-arrow-repeat"></i> Importar (reemplazar)</button>
+                                </div>
+                                <p class="rt-note mt-2 mb-0">Una línea por item. Sirven formatos como <span class="rt-kbd">Demon Horn: 150/1000</span>, <span class="rt-kbd">1000 Demon Horn</span>, <span class="rt-kbd">1000x Demon Horn</span> o <span class="rt-kbd">Demon Horn x1000</span>. Las líneas que empiezan con # se ignoran.</p>
+                            </div>
+                        </details>
+                    </section>
+                </div>
+
+                <div class="col-lg-5">
+                    <section class="rt-panel rt-sticky" id="detalle" aria-live="polite" aria-labelledby="tituloDetalle">
+                        <h2 class="rt-panel-title" id="tituloDetalle"><i class="bi bi-bug"></i> Quién lo dropea</h2>
+                        <div class="rt-empty"><i class="bi bi-hand-index"></i>Haz clic en un item de tu lista para ver qué monstruos lo dropean.</div>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== Pestaña: Lista Ascension ===== -->
+        <div data-pestana="oficial" role="tabpanel" class="d-none">
+            <section class="rt-panel" id="oficial">
+                <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando…</div>
+            </section>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>El Ascension es un sistema propio de RubinOT que dura una Season. Tienes 6 slots de bono (tres General Bonus, uno de Race Damage, uno de Elemental Damage y uno de Elemental Defense) y cada slot sube en 5 Perks, del I al V, en orden. Cada Perk se paga con gold y con items que dejas en tu Ascension Stash. Puedes jugarlo en modo Guild o en modo Solo (desde level 400).</p>
+            <p>Como la cantidad de cada item depende de tu level (Solo) o de cuántos miembros elegibles tiene tu guild (Guild), la wiki oficial no publica una lista fija. Por eso este tracker es tuyo: abre la ventana de Ascension en el juego, anota cada item con la cantidad que te falta y ve sumando a medida que farmeas. Todo queda guardado en este navegador y lo puedes exportar como texto para pasarlo a otro PC o compartirlo con tu guild.</p>
+            <p>Al hacer clic en un item buscamos en las listas de loot de TibiaWiki qué monstruos lo dropean y los ordenamos por rareza (primero los que lo dejan siempre o seguido) y después por exp, para que elijas un spot que también te suba de level.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Por qué no aparece la lista de items de cada Perk?</strong> Porque la wiki oficial de RubinOT explica el sistema pero no publica los items ni las cantidades de cada Perk, que además cambian según tu level o tu guild. Apenas los publiquen, los cargamos en la pestaña "Lista Ascension".</p>
+            <p><strong>¿Las rarezas son las de RubinOT?</strong> Son las de TibiaWiki (always, common, uncommon, semi-rare, rare, very rare). RubinOT tiene sus propios rates, así que tómalas como guía para comparar monstruos.</p>
+            <p><strong>¿Se borra mi lista si cierro la página?</strong> No, queda guardada en tu navegador. Si borras los datos del sitio o cambias de equipo, usa "Exportar y copiar" antes.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te falta gold para tus Perks del Ascension?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://wiki.rubinot.com/pt-BR/ascension" target="_blank" rel="noopener">wiki oficial de RubinOT</a> (sistema Ascension) y <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA, listas de loot y criaturas). Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/ascension-tracker.js?v=2026-12-04"></script>
+</body>
+</html>

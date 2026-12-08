@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunt Analyzer para RubinOT: profit y reparto | RoyalCoins</title>
+    <meta name="description" content="Pega el Hunt Analyzer de RubinOT y ve tu profit, XP/h y loot por hora. En party calcula el reparto parejo y te da los comandos transfer para el banco.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/hunt-analyzer">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Hunt Analyzer para RubinOT: profit y reparto | RoyalCoins">
+    <meta property="og:description" content="Profit por hora, monstruos, loot y reparto del party con comandos transfer listos para copiar.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/hunt-analyzer">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/hunt-analyzer.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Hunt Analyzer para RubinOT","url":"https://royalcoins.cl/herramientas/hunt-analyzer","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Hunt Analyzer
+        </nav>
+
+        <header class="rt-head">
+            <h1>Hunt Analyzer para RubinOT</h1>
+            <p class="rt-sub">Pega lo que copias del analyzer del cliente y te mostramos el profit por hora, los monstruos y el loot. Si cazaste en party, te calculamos el reparto parejo con los comandos de transfer listos para el banco.</p>
+        </header>
+
+        <div class="row g-3" id="analizador">
+            <div class="col-lg-5">
+                <section class="rt-panel rt-sticky" aria-labelledby="pegaTitulo">
+                    <h2 class="rt-panel-title" id="pegaTitulo"><i class="bi bi-clipboard-data"></i> Pega tu analyzer <span class="rt-panel-aside" id="tipoDetectado"></span></h2>
+                    <label class="rt-label" for="texto">Texto de “Copy to clipboard” (solo o party)</label>
+                    <textarea id="texto" class="form-control rt-mono" rows="14" spellcheck="false" autocomplete="off"
+                        placeholder="Session data: From 2026-01-10, 20:09:31 to 2026-01-10, 21:15:02&#10;Session: 01:05h&#10;XP Gain: …&#10;Loot: …&#10;Supplies: …&#10;Balance: …"></textarea>
+                    <div class="rt-gap mt-3">
+                        <button type="button" class="btn btn-rt" id="btnAnalizar"><i class="bi bi-graph-up-arrow"></i> Analizar</button>
+                        <button type="button" class="btn btn-rt-outline" id="btnLimpiar"><i class="bi bi-x-lg"></i> Limpiar</button>
+                    </div>
+                    <div class="rt-divider"></div>
+                    <span class="rt-label">Probar con un ejemplo (datos inventados)</span>
+                    <div class="rt-gap">
+                        <button type="button" class="btn btn-sm btn-rt-outline" id="btnEjemploSolo"><i class="bi bi-person-fill"></i> Hunt solo</button>
+                        <button type="button" class="btn btn-sm btn-rt-outline" id="btnEjemploParty"><i class="bi bi-people-fill"></i> Party de 4</button>
+                    </div>
+                    <p class="rt-note mt-3 mb-0"><i class="bi bi-shield-lock"></i> Todo se calcula en tu navegador: el texto no se sube a ningún lado. El historial queda guardado solo en este navegador.</p>
+                </section>
+            </div>
+            <div class="col-lg-7">
+                <section class="rt-panel" id="resultado" aria-live="polite">
+                    <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando…</div>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4" aria-labelledby="histTitulo">
+            <h2 class="rt-panel-title" id="histTitulo"><i class="bi bi-journal-text"></i> Historial de sesiones
+                <span class="rt-panel-aside d-none" id="histAcciones">
+                    <button type="button" class="btn btn-sm btn-rt-outline" id="btnCopiarHist"><i class="bi bi-clipboard"></i> Copiar como texto</button>
+                    <button type="button" class="btn btn-sm btn-rt-outline" id="btnDescargarHist"><i class="bi bi-download"></i> Descargar .txt</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="btnBorrarTodo"><i class="bi bi-trash"></i> Borrar todo</button>
+                </span>
+            </h2>
+            <div id="historialResumen"></div>
+            <div id="historial"></div>
+        </section>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>El cliente de Tibia (y el de RubinOT) trae un <strong>Hunting Session Analyser</strong> que va anotando la experiencia, el loot, los supplies que gastas, el daño y la curación de tu hunt. Si cazas en party, el <strong>Party Hunt Analyser</strong> anota lo mismo para cada miembro. Los dos tienen un botón <strong>Copy to clipboard</strong> que copia un resumen en texto: eso es lo que pegas aquí.</p>
+            <p>La herramienta reconoce sola si el texto es de una hunt solo o de un party. En solo te muestra el profit (o el waste) total y por hora, la XP/h, el loot, los supplies, el damage y el healing por hora, y la lista de monstruos e items. En party suma el balance de todos, lo divide en partes iguales y arma la lista más corta de transferencias para que todos queden con lo mismo, con el comando <span class="rt-kbd">transfer</span> listo para copiar y decírselo al banker.</p>
+            <p>Las cifras por hora usan la duración real de la sesión (desde la hora de inicio hasta la de término que trae el texto), igual que el cliente. Puedes guardar cada sesión en tu historial para ver cuánto llevas ganado y tu profit por hora promedio, y exportarlo como texto.</p>
+
+            <h3 class="h5 text-warning mt-4">Preguntas frecuentes</h3>
+            <h4 class="h6 mt-3">¿Dónde copio el analyzer en el cliente?</h4>
+            <p>Abre el <strong>Analytics Selector</strong> (el botón de gráficos que está bajo la barra de estado) y elige <strong>Hunting Session Analyser</strong> o <strong>Party Hunt Analyser</strong>. En el menú de la ventana del analyzer elige <strong>Copy to clipboard</strong> y después pega aquí con <span class="rt-kbd">Ctrl</span> + <span class="rt-kbd">V</span>. Si quieres medir una hunt nueva desde cero, resetea los datos del analyzer antes de salir a cazar.</p>
+            <h4 class="h6 mt-3">¿Qué es balance, profit y waste?</h4>
+            <p><strong>Loot</strong> es lo que vale lo que levantaste, <strong>Supplies</strong> lo que gastaste (pociones, runas, munición) y <strong>Balance</strong> es loot menos supplies. Si el balance es positivo tienes <strong>profit</strong>; si es negativo, la hunt te salió con <strong>waste</strong> (perdiste plata). En party, el campo <em>Loot Type</em> indica con qué precios el cliente valoró el loot.</p>
+            <h4 class="h6 mt-3">¿Cómo se reparte el loot en party?</h4>
+            <p>Se suma el balance de todos y se divide por la cantidad de jugadores. El que quedó con más de su parte le transfiere la diferencia al que quedó con menos. Por ejemplo, si un druid gastó muchas pociones y lo looteó todo el knight, el knight le paga al druid. En el banco se hace con <span class="rt-kbd">transfer 150000 to Nombre</span> y después <span class="rt-kbd">yes</span>.</p>
+            <h4 class="h6 mt-3">¿Por qué XP Gain y Raw XP Gain son distintos?</h4>
+            <p>Raw XP es la experiencia base de los monstruos; XP Gain ya incluye los bonus de experiencia que tengas activos. Mostramos las dos para que compares.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Tu profit da para unas Rubini Coins?</strong> Cómpralas en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Formato del analyzer comprobado con muestras públicas del cliente. Comando de banco según <a href="https://tibia.fandom.com/wiki/Bank_Account" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).
+            Imágenes de criaturas e items: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a>. Actualizado: 2026-12-04.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/hunt-analyzer.js?v=2026-12-04"></script>
+</body>
+</html>

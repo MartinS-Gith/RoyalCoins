@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tier List de Bounty Tasks RubinOT (S a E) | RoyalCoins</title>
+    <meta name="description" content="Tier List de Bounty Tasks para RubinOT: las criaturas de Beginner, Adept, Expert y Master de la S a la E según vida, exp y facilidad de spot, con el cálculo.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/tier-list-bounty-tasks">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Tier List de Bounty Tasks RubinOT (S a E) | RoyalCoins">
+    <meta property="og:description" content="Qué criaturas convienen para tus Bounty Tasks en RubinOT, de la S a la E y con el cálculo a la vista.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/tier-list-bounty-tasks">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/tier-list-bounty-tasks.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Tier List de Bounty Tasks","url":"https://royalcoins.cl/herramientas/tier-list-bounty-tasks","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Tier List de Bounty Tasks
+        </nav>
+
+        <header class="rt-head">
+            <h1>Tier List de Bounty Tasks en RubinOT</h1>
+            <p class="rt-sub">Elige la dificultad de tu Bounty Task y mira qué criaturas te convienen más, de la S a la E, según qué tan rápido se matan, cuánta exp dejan y qué tan fácil es encontrarlas. Haz clic en una para ver el desglose.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel rt-sticky" aria-labelledby="tituloFiltros">
+                    <h2 class="rt-panel-title" id="tituloFiltros"><i class="bi bi-sliders"></i> Filtros</h2>
+
+                    <span class="rt-label" id="lblDif">Dificultad de la Bounty Task</span>
+                    <div class="rt-chips mb-3" id="dificultad" role="group" aria-labelledby="lblDif"></div>
+                    <div id="infoDif" class="mb-3"></div>
+
+                    <label class="rt-label" for="buscar">Buscar criatura</label>
+                    <div class="rt-search mb-3">
+                        <i class="bi bi-search"></i>
+                        <input type="search" class="form-control" id="buscar" placeholder="ej. Hydra" autocomplete="off">
+                    </div>
+
+                    <label class="rt-label" for="level">Tu level (opcional)</label>
+                    <input type="number" class="form-control mb-1" id="level" min="1" max="3000" inputmode="numeric" placeholder="ej. 250">
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="atenuar">
+                        <label class="form-check-label small" for="atenuar">Atenuar criaturas cuyo spot más fácil pide más de 20% sobre mi level</label>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="compacto">
+                        <label class="form-check-label small" for="compacto">Vista compacta (solo sprites)</label>
+                    </div>
+
+                    <div class="rt-divider"></div>
+                    <h3 class="rt-label">Cómo calculamos el puntaje</h3>
+                    <ul class="tb-formula">
+                        <li><strong>40% Rapidez:</strong> menos vida = la task se termina antes.</li>
+                        <li><strong>30% Exp por vida:</strong> exp ÷ vida, cuánto rinde cada golpe.</li>
+                        <li><strong>30% Facilidad:</strong> en cuántas hunts de TibiaWiki aparece.</li>
+                    </ul>
+                    <p class="rt-note mb-0">Cada criterio se pasa a percentil (0 a 100) dentro de la dificultad elegida y se suma con su peso. El tier sale del percentil del puntaje: <strong>S</strong> el 10% mejor, <strong>A</strong> hasta el 25%, <strong>B</strong> hasta el 45%, <strong>C</strong> hasta el 65%, <strong>D</strong> hasta el 85% y <strong>E</strong> el 15% restante.</p>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <section class="rt-panel" aria-labelledby="tituloTier">
+                    <h2 class="rt-panel-title" id="tituloTier"><i class="bi bi-trophy"></i> Tier list <span class="rt-panel-aside" id="resumen"></span></h2>
+                    <div id="tierList" class="tb-tierlist" aria-live="polite">
+                        <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando criaturas…</div>
+                    </div>
+                </section>
+
+                <section class="rt-panel" aria-labelledby="tituloTabla">
+                    <h2 class="rt-panel-title" id="tituloTabla"><i class="bi bi-list-ol"></i> Ranking en tabla</h2>
+                    <div id="tablaRanking"></div>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4" aria-labelledby="tituloTasks">
+            <h2 class="rt-panel-title" id="tituloTasks"><i class="bi bi-clipboard-check"></i> Tamaño de las tasks y Bounty Points</h2>
+            <div id="tablaTasks"><div class="rt-loading"><span class="spinner-border spinner-border-sm"></span></div></div>
+        </section>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Las Bounty Tasks del Task Board te piden matar una cantidad de una criatura según la dificultad: Beginner, Adept, Expert o Master. Dentro de una misma dificultad la recompensa en Bounty Points es la misma, así que lo que cambia de una criatura a otra es cuánto te demoras, cuánta exp ganas mientras la haces y si encuentras un buen spot. Eso es lo que mide esta tier list.</p>
+            <p>Para cada criatura de la dificultad elegida tomamos de TibiaWiki su vida y su exp, y contamos en cuántos Hunting Places aparece. Con eso armamos tres criterios: <strong>rapidez</strong> (menos vida es mejor, porque vas a matar la misma cantidad), <strong>exp por punto de vida</strong> (cuánta exp te deja cada golpe) y <strong>facilidad</strong> (más hunts donde aparece, más probable que tengas un spot cerca). Cada criterio se transforma en percentil dentro de la dificultad, se suman con pesos 40/30/30 y ese puntaje se reparte en tiers por percentiles. No copiamos rankings de nadie: es una fórmula simple y la ves completa en el detalle de cada criatura.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Por qué una criatura aparece en dos dificultades?</strong> Porque la regla del Task Board cruza la dificultad del Bestiary con la ocurrencia: una criatura Medium entra tanto en Adept como en Expert. En cada dificultad compite contra criaturas distintas, así que puede quedar en tiers distintos.</p>
+            <p><strong>¿La tier list tiene en cuenta mi vocación?</strong> No directamente: usa datos de la criatura y de sus spots. Fíjate en sus debilidades en el detalle para ver si te acomoda, y usa tu level para atenuar las que tienen spots muy por encima de ti.</p>
+            <p><strong>¿Cuántos kills pide cada task en RubinOT?</strong> Mostramos los rangos de TibiaWiki. La wiki oficial de RubinOT menciona las Bounty Tasks pero no publica reglas propias, así que confirma en el Task Board del juego.</p>
+            <p><strong>Una criatura buena sale en tier bajo, ¿por qué?</strong> Normalmente porque aparece en pocas hunts de la wiki o porque tiene mucha vida comparada con las otras de su dificultad. Abre su detalle para ver cuál criterio la bajó.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Quieres terminar tus Bounty Tasks más rápido?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): Task Board, fichas de criaturas y Hunting Places. La <a href="https://wiki.rubinot.com/pt-BR" target="_blank" rel="noopener">wiki oficial de RubinOT</a> no publica reglas propias de Bounty Tasks. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <div class="modal fade" id="modalCriatura" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content tb-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 tb-modal-titulo" id="modalTitulo">Criatura</h2>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body" id="modalCuerpo"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/tier-list-bounty-tasks.js?v=2026-12-04"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Hunts RubinOT por vocación y level | RoyalCoins</title>
+    <meta name="description" content="Encuentra hunts para tu vocación y level en RubinOT: nivel recomendado, criaturas y sus debilidades, ratings de exp y loot, y el mapa de cada spot.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/buscador-de-hunts">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Buscador de Hunts RubinOT por vocación y level | RoyalCoins">
+    <meta property="og:description" content="Hunts para tu vocación y level en RubinOT, con criaturas, debilidades y mapa.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/buscador-de-hunts">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/buscador-de-hunts.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Buscador de Hunts","url":"https://royalcoins.cl/herramientas/buscador-de-hunts","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Buscador de Hunts
+        </nav>
+
+        <header class="rt-head">
+            <h1>Buscador de Hunts para RubinOT</h1>
+            <p class="rt-sub">Elige tu vocación y tu level y te mostramos las hunts que te calzan, con sus criaturas, contra qué elemento son débiles y dónde quedan en el mapa.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel rt-sticky" aria-labelledby="tituloFiltros">
+                    <h2 class="rt-panel-title" id="tituloFiltros"><i class="bi bi-sliders"></i> Tu personaje</h2>
+
+                    <span class="rt-label" id="lblVocacion">Vocación</span>
+                    <div class="rt-options hf-vocs mb-2" id="vocacion" role="group" aria-labelledby="lblVocacion"></div>
+                    <p class="rt-note mb-3 d-none" id="notaMonk"><i class="bi bi-info-circle"></i> TibiaWiki todavía no trae nivel para Monk en casi ninguna hunt. Cuando falta, usamos el nivel de Knight (los dos pelean cuerpo a cuerpo) y lo marcamos con <strong>≈</strong> como aproximado.</p>
+
+                    <label class="rt-label" for="level">Tu level</label>
+                    <div class="d-flex gap-2 align-items-center mb-1">
+                        <input type="number" class="form-control hf-level" id="level" min="1" max="3000" step="1" inputmode="numeric" value="100">
+                        <input type="range" class="form-range flex-grow-1" id="levelRango" min="8" max="1000" step="1" value="100" aria-label="Level (deslizador)">
+                    </div>
+
+                    <label class="rt-label mt-3" for="rango">Qué hunts mostrar</label>
+                    <select class="form-select mb-1" id="rango">
+                        <option value="normal">Para tu level (de 50% a 100% de tu level)</option>
+                        <option value="todas">Todas las que ya puedes hacer (hasta tu level)</option>
+                        <option value="reto">Con desafío (de 50% a 125% de tu level)</option>
+                        <option value="todo">Todas, sin filtrar por level</option>
+                    </select>
+                    <p class="rt-note mb-3" id="rangoTexto"></p>
+
+                    <label class="rt-label" for="buscar">Buscar</label>
+                    <div class="rt-search mb-3">
+                        <i class="bi bi-search"></i>
+                        <input type="search" class="form-control" id="buscar" placeholder="Hunt, ciudad o criatura" autocomplete="off">
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-6 col-lg-12 col-xl-6">
+                            <label class="rt-label" for="ciudad">Ciudad</label>
+                            <select class="form-select" id="ciudad"><option value="">Todas</option></select>
+                        </div>
+                        <div class="col-6 col-lg-12 col-xl-6">
+                            <label class="rt-label" for="orden">Ordenar por</label>
+                            <select class="form-select" id="orden">
+                                <option value="cercana">Más cercana a tu level</option>
+                                <option value="exp">Mejor exp</option>
+                                <option value="loot">Mejor loot</option>
+                                <option value="nombre">Nombre</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-check mt-3">
+                        <input class="form-check-input" type="checkbox" id="sinNivel">
+                        <label class="form-check-label small" for="sinNivel">Incluir hunts sin nivel recomendado en la wiki</label>
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <section class="rt-panel" id="resultado" aria-live="polite">
+                    <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando hunts…</div>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Partimos de los <em>Hunting Places</em> que documenta TibiaWiki: cada uno trae un nivel recomendado para Knight, Paladin y mages, la lista de criaturas que hay en el lugar y, cuando existe, una nota de 1 a 5 estrellas para la exp y otra para el loot. Sorcerer y Druid usan el nivel de mages. Con tu level armamos el filtro: por defecto ves las hunts cuyo nivel recomendado está entre la mitad de tu level y tu level, porque más abajo la exp ya no vale la pena y más arriba te arriesgas a morir o a gastar de más en potions.</p>
+            <p>Al lado de cada criatura van sus debilidades: el porcentaje de daño que recibe de cada elemento según TibiaWiki (por ejemplo, <em>Ice +10%</em> significa que recibe 110% de daño de Ice). El <strong>mejor elemento de la hunt</strong> lo calculamos como el promedio simple de ese porcentaje entre todas las criaturas normales del lugar (sin contar bosses) y mostramos los dos más altos. Te sirve para elegir runas, wand o rod e imbuements de daño.</p>
+            <p>"Más cercana a tu level" ordena por la diferencia entre tu level y el nivel recomendado; "Mejor exp" y "Mejor loot" usan las estrellas de la wiki y, si empatan, la más cercana a tu level.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Los niveles son los mismos en RubinOT?</strong> RubinOT está basado en el Tibia oficial, así que el nivel de TibiaWiki sirve como guía, pero el servidor tiene rates y sistemas propios. Tómalo como punto de partida y ajústalo según tu set, tus skills y si vas solo o en party.</p>
+            <p><strong>¿Por qué una hunt aparece con ≈?</strong> Porque la wiki marca ese nivel como estimado o porque eres Monk y estamos usando el nivel de Knight.</p>
+            <p><strong>¿Qué es "Armar build para esta hunt"?</strong> Te lleva a la Guía de Build con la hunt ya elegida, para que te sugiera set, imbuements y charms según los monstruos del lugar.</p>
+            <p><strong>No encuentro mi hunt favorita.</strong> Prueba con "Todas, sin filtrar por level" y marca "Incluir hunts sin nivel recomendado": hay lugares que la wiki todavía no tiene completos.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Vas a una hunt nueva y te faltan imbuements o un buen set?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Hunting_Places" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA), Hunting Places y fichas de criaturas. Mapas: <a href="https://tibiamaps.io" target="_blank" rel="noopener">tibiamaps.io</a>. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/buscador-de-hunts.js?v=2026-12-04"></script>
+</body>
+</html>

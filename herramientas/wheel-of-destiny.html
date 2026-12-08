@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wheel of Destiny y RTC para RubinOT | RoyalCoins</title>
+    <meta name="description" content="Planifica tu Wheel of Destiny en RubinOT: puntos por level, Dedication, Conviction y Revelation perks. Además, arma tu RTC con spells, runas y stance.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/wheel-of-destiny">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Wheel of Destiny y RTC para RubinOT | RoyalCoins">
+    <meta property="og:description" content="Reparte tus puntos de la Wheel of Destiny y planifica tu RTC por vocación y level, gratis y en español.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/wheel-of-destiny">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/wheel-of-destiny.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Wheel of Destiny y RTC para RubinOT","url":"https://royalcoins.cl/herramientas/wheel-of-destiny","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Wheel of Destiny + RTC
+        </nav>
+
+        <header class="rt-head">
+            <h1>Wheel of Destiny y RTC para RubinOT</h1>
+            <p class="rt-sub">Reparte tus puntos de la rueda porción por porción, mira qué perks desbloqueas y deja lista la configuración de tu RTC para tu vocación y level.</p>
+        </header>
+
+        <!-- Personaje (compartido por las dos pestañas) -->
+        <section class="rt-panel mb-3" aria-labelledby="tituloPersonaje">
+            <h2 class="rt-panel-title" id="tituloPersonaje"><i class="bi bi-person-badge"></i> Tu personaje</h2>
+            <div class="row g-3 align-items-end">
+                <div class="col-lg-8">
+                    <span class="rt-label" id="lblVoc">Vocación</span>
+                    <div class="rt-options" id="vocaciones" role="group" aria-labelledby="lblVoc"></div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <label class="rt-label" for="level">Level</label>
+                    <input type="number" id="level" class="form-control rt-num" min="1" max="5000" step="1" value="500" inputmode="numeric">
+                </div>
+                <div class="col-6 col-lg-2">
+                    <div class="rt-stat">
+                        <div class="rt-stat-label">Puntos de la rueda</div>
+                        <div class="rt-stat-value rt-num" id="ptsTop">–</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <ul class="nav wod-tabs" id="pestanas" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="wod-tab active" id="tab-wod" data-bs-toggle="tab" data-bs-target="#panel-wod" type="button" role="tab" aria-controls="panel-wod" aria-selected="true">
+                    <i class="bi bi-bullseye"></i> Wheel of Destiny
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="wod-tab" id="tab-rtc" data-bs-toggle="tab" data-bs-target="#panel-rtc" type="button" role="tab" aria-controls="panel-rtc" aria-selected="false">
+                    <i class="bi bi-lightning-charge"></i> RTC
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+            <!-- ===================== WHEEL OF DESTINY ===================== -->
+            <div class="tab-pane fade show active" id="panel-wod" role="tabpanel" aria-labelledby="tab-wod" tabindex="0">
+                <div class="row g-3">
+                    <div class="col-lg-7">
+                        <section class="rt-panel" aria-labelledby="tituloRueda">
+                            <h2 class="rt-panel-title" id="tituloRueda"><i class="bi bi-bullseye"></i> Rueda <span class="rt-panel-aside rt-num" id="wodPts"></span></h2>
+                            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+                                <span class="rt-label mb-0" id="lblModo">Cada clic suma</span>
+                                <div class="rt-chips" id="modoClic" role="group" aria-labelledby="lblModo">
+                                    <button type="button" class="rt-chip" data-value="1">+1</button>
+                                    <button type="button" class="rt-chip" data-value="10">+10</button>
+                                    <button type="button" class="rt-chip active" data-value="llenar">Llenar</button>
+                                </div>
+                                <div class="ms-auto d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-rt-outline" id="wodReiniciar"><i class="bi bi-arrow-counterclockwise"></i> Reiniciar</button>
+                                    <button type="button" class="btn btn-sm btn-rt-outline" id="wodLink"><i class="bi bi-link-45deg"></i> Link</button>
+                                    <button type="button" class="btn btn-sm btn-rt" id="wodGuardar"><i class="bi bi-floppy"></i> Guardar</button>
+                                </div>
+                            </div>
+                            <div class="wod-wrap" id="ruedaWrap">
+                                <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando la rueda…</div>
+                            </div>
+                            <p class="rt-note mt-2 mb-0">
+                                <span class="rt-kbd">Clic</span> suma · <span class="rt-kbd">Clic derecho</span> resta · con teclado: <span class="rt-kbd">Enter</span> suma y <span class="rt-kbd">Supr</span> resta.
+                                Empieza por el centro: solo puedes invertir en una porción vecina de otra que ya esté llena.
+                            </p>
+                            <div class="wod-leyenda" id="wodLeyenda" aria-hidden="true"></div>
+                        </section>
+
+                        <section class="rt-panel" id="detalle" aria-live="polite">
+                            <div class="rt-empty py-3"><i class="bi bi-hand-index"></i>Toca una porción para ver qué da.</div>
+                        </section>
+
+                        <section class="rt-panel" aria-labelledby="tituloExtras">
+                            <h2 class="rt-panel-title" id="tituloExtras"><i class="bi bi-plus-circle"></i> Puntos extra <span class="rt-panel-aside rt-num" id="extrasTotal"></span></h2>
+                            <div id="extras"></div>
+                        </section>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <section class="rt-panel wod-resumen" id="resumen" aria-live="polite">
+                            <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando…</div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== RTC ===================== -->
+            <div class="tab-pane fade" id="panel-rtc" role="tabpanel" aria-labelledby="tab-rtc" tabindex="0">
+                <div class="rtc-aviso mb-3">
+                    <i class="bi bi-info-circle"></i>
+                    <div><strong>Planificador, no réplica oficial.</strong> El RTC es el cliente propio de RubinOT y su panel para lanzar spells y runas solos no tiene documentación pública. Aquí armas la configuración con los mismos campos (cura, ataque, runas, stance, prioridad de tecla y Auto Target) para copiarla y pasarla al juego.</div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-lg-8">
+                        <section class="rt-panel" aria-labelledby="tituloCura">
+                            <h2 class="rt-panel-title" id="tituloCura"><i class="bi bi-heart-pulse"></i> Cura <span class="rt-panel-aside">se lanza cuando tu vida baja del %</span></h2>
+                            <div id="filasCura"></div>
+                            <button type="button" class="btn btn-sm btn-rt-outline mt-2" data-agregar="cura"><i class="bi bi-plus-lg"></i> Agregar cura</button>
+                        </section>
+                        <section class="rt-panel" aria-labelledby="tituloAtaque">
+                            <h2 class="rt-panel-title" id="tituloAtaque"><i class="bi bi-lightning-charge"></i> Ataque (RTCaster) <span class="rt-panel-aside">1º se intenta primero</span></h2>
+                            <div id="filasAtaque"></div>
+                            <button type="button" class="btn btn-sm btn-rt-outline mt-2" data-agregar="ataque"><i class="bi bi-plus-lg"></i> Agregar spell</button>
+                        </section>
+                        <section class="rt-panel" aria-labelledby="tituloRunas">
+                            <h2 class="rt-panel-title" id="tituloRunas"><i class="bi bi-gem"></i> Runas</h2>
+                            <div id="filasRuna"></div>
+                            <button type="button" class="btn btn-sm btn-rt-outline mt-2" data-agregar="runa"><i class="bi bi-plus-lg"></i> Agregar runa</button>
+                        </section>
+                    </div>
+                    <div class="col-lg-4">
+                        <section class="rt-panel" aria-labelledby="tituloOpc">
+                            <h2 class="rt-panel-title" id="tituloOpc"><i class="bi bi-sliders"></i> Opciones</h2>
+                            <label class="rt-label" for="rtcStance">Stance (postura)</label>
+                            <select id="rtcStance" class="form-select mb-3"></select>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" id="rtcTecla">
+                                <label class="form-check-label" for="rtcTecla">La tecla tiene prioridad</label>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="rtcAuto">
+                                <label class="form-check-label" for="rtcAuto">Auto Target</label>
+                            </div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-rt" id="rtcSugerir"><i class="bi bi-magic"></i> Sugerir configuración</button>
+                                <div class="d-flex gap-2">
+                                    <button type="button" class="btn btn-sm btn-rt-outline flex-fill" id="rtcLimpiar"><i class="bi bi-trash3"></i> Limpiar</button>
+                                    <button type="button" class="btn btn-sm btn-rt-outline flex-fill" id="rtcLink"><i class="bi bi-link-45deg"></i> Link</button>
+                                    <button type="button" class="btn btn-sm btn-rt-outline flex-fill" id="rtcGuardar"><i class="bi bi-floppy"></i> Guardar</button>
+                                </div>
+                            </div>
+                            <p class="rt-note mt-2 mb-0" id="rtcRegla"></p>
+                        </section>
+                        <section class="rt-panel" aria-labelledby="tituloAvisos">
+                            <h2 class="rt-panel-title" id="tituloAvisos"><i class="bi bi-exclamation-triangle"></i> Revisión <span class="rt-panel-aside" id="rtcAvisosN"></span></h2>
+                            <ul class="rtc-avisos" id="rtcAvisos" aria-live="polite"></ul>
+                        </section>
+                        <section class="rt-panel" aria-labelledby="tituloTexto">
+                            <h2 class="rt-panel-title" id="tituloTexto"><i class="bi bi-clipboard"></i> Para copiar</h2>
+                            <label class="visually-hidden" for="rtcTexto">Configuración en texto</label>
+                            <textarea id="rtcTexto" class="form-control rt-mono" rows="10" readonly></textarea>
+                            <button type="button" class="btn btn-sm btn-rt mt-2 w-100" id="rtcCopiar"><i class="bi bi-clipboard-check"></i> Copiar texto</button>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TEXTO / CÓMO FUNCIONA ===== -->
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>La <strong>Wheel of Destiny</strong> se abre en el level 51 y desde ahí ganas <strong>1 punto por level</strong> (un level 600 tiene 550 puntos). La rueda tiene 4 dominios con 9 porciones cada uno, 36 en total, y caben 4.000 puntos. Cada punto que pones suma un poco de vida, maná, capacidad o mitigation (las <em>Dedication Perks</em>); cuando llenas una porción completa se activa su <em>Conviction Perk</em>: una mejora de spell (augment), leech, +1 de skill o una pasiva de tu vocación. Con 250, 500 y 1.000 puntos en un mismo dominio desbloqueas las etapas 1, 2 y 3 de su <em>Revelation Perk</em>, como Gift of Life o tu Avatar.</p>
+            <p>Para avanzar tienes que partir por el centro: solo puedes poner puntos en una porción vecina de otra que ya esté llena. Si quitas puntos de una porción de la que dependen otras, el planificador vacía esas otras para que la build siga siendo válida, igual que en el juego.</p>
+            <p>En la pestaña <strong>RTC</strong> armas la configuración de tu panel: curas por % de vida, spells de ataque con maná mínimo, mobs mínimos y orden, runas, stance, prioridad de tecla y Auto Target. Solo aparecen los spells y runas de tu vocación y level (los spells de Revelation, como Executioner's Throw o los Avatar, solo si los desbloqueaste en tu rueda). El botón <em>Sugerir</em> usa una regla simple que te mostramos abajo del botón; ajústala a tu hunt.</p>
+
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Cuántos puntos extra puedo tener?</strong> Hasta 50 con los cinco Promotion Scrolls que se lootean de Bakragore, hasta 50 del Hunting Task Shop, hasta 69 subiendo mods de gemas a Grade IV y, si eres Monk, hasta 10 de The Way of the Monk Quest.</p>
+            <p><strong>¿Por qué no me deja poner puntos en una porción?</strong> Porque ninguna de sus vecinas está llena. Llena primero la porción del centro de ese dominio y avanza hacia afuera.</p>
+            <p><strong>¿Los valores son exactos para RubinOT?</strong> Usamos los valores de TibiaWiki para la versión actual de Tibia y la distribución de porciones de Canary, el servidor open source en que se basan muchos OT. RubinOT puede tener ajustes propios: revisa tu rueda en el juego antes de gastar.</p>
+            <p><strong>¿El RTC es un bot?</strong> Es una función del cliente de RubinOT; este planificador solo te ayuda a ordenar la configuración y compartirla. No se conecta al juego.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te faltan Rubini Coins para la VIP o los exercise weapons mientras subes a tu próxima Revelation Perk?</strong> Cómpralas en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Wheel_of_Destiny" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): reglas, perks, spells y runas.
+            Ubicación de las 36 porciones y sus vecinas: <a href="https://github.com/opentibiabr/canary" target="_blank" rel="noopener">Canary de OpenTibiaBR</a> (GPL-2.0), con los cambios del update 15.25 de Tibia.
+            El panel RTC es un planificador propio: RubinOT no publica su documentación. Actualizado: <span id="fechaDatos">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/wheel-motor.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/wheel-of-destiny.js?v=2026-12-04"></script>
+</body>
+</html>

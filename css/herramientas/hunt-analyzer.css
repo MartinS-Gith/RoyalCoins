@@ -1,0 +1,45 @@
+/* Hunt Analyzer para RubinOT · estilos propios (se carga después de herramientas.css) */
+
+#texto { min-height: 260px; resize: vertical; }
+
+.ha-head { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; margin-bottom: .8rem; }
+
+.ha-hero {
+    background: #1f1c18;
+    border: 1px solid var(--rt-line);
+    border-radius: 12px;
+    padding: .8rem 1rem;
+    text-align: center;
+    height: 100%;
+}
+.ha-hero .rt-big { font-size: clamp(1.5rem, 4vw, 2.1rem); overflow-wrap: anywhere; }
+.ha-hero-neg { border-color: rgba(248, 113, 113, .45); }
+
+.ha-sprite-cell { width: 40px; }
+
+.ha-trans-lista { list-style: none; padding: 0; margin: 0 0 .6rem; display: grid; gap: .5rem; }
+.ha-trans {
+    background: #1f1c18;
+    border: 1px solid #3a342c;
+    border-radius: 10px;
+    padding: .55rem .75rem;
+}
+.ha-cmd { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .35rem; }
+.ha-cmd code {
+    background: #24211d;
+    border: 1px solid #4a4339;
+    border-radius: 6px;
+    padding: .15rem .5rem;
+    color: var(--rt-gold-soft);
+    font-size: .85rem;
+    overflow-wrap: anywhere;
+}
+
+.ha-tabla-party td, .ha-tabla-party th { white-space: nowrap; }
+
+#histAcciones { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
+#histAcciones.d-none { display: none !important; }
+@media (max-width: 575.98px) {
+    #histTitulo { flex-wrap: wrap; }
+    #histAcciones { margin-left: 0; width: 100%; justify-content: flex-start; }
+}

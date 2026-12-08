@@ -1,0 +1,99 @@
+/* Optimizador de Charms · estilos propios (prefijo co-) */
+
+/* Lista de charms con selector de tier */
+.co-charm {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+    padding: .35rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .05);
+}
+.co-charm:last-child { border-bottom: 0; }
+.co-charm-n { min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; font-size: .9rem; }
+.co-charm-n small { width: 100%; color: var(--rt-muted); font-size: .72rem; line-height: 1.1; }
+.co-tiers { display: inline-flex; flex: 0 0 auto; border: 1px solid #4a4339; border-radius: 8px; overflow: hidden; }
+.co-tier {
+    border: 0;
+    background: #1f1c18;
+    color: #bbb;
+    font-size: .78rem;
+    font-weight: 700;
+    min-width: 32px;
+    padding: .28rem .35rem;
+    cursor: pointer;
+    font-family: var(--rt-sans);
+}
+.co-tier + .co-tier { border-left: 1px solid #4a4339; }
+.co-tier:hover { color: #fff; background: #2a2520; }
+.co-tier.active { background: linear-gradient(180deg, #e9c46a, #b8860b); color: #1a1200; }
+.co-tier[data-tier="0"].active { background: #3a342c; color: #ddd; }
+
+/* Autocompletar */
+.co-ac { position: relative; }
+.co-sug {
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    list-style: none;
+    margin: 0;
+    padding: .25rem;
+    background: #1f1c18;
+    border: 1px solid var(--rt-line-strong);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+    max-height: 320px;
+    overflow-y: auto;
+}
+.co-sug li { display: flex; align-items: center; gap: .5rem; padding: .3rem .45rem; border-radius: 7px; cursor: pointer; }
+.co-sug li.active, .co-sug li:hover { background: rgba(184, 134, 11, .2); }
+.co-sug .co-sug-n { flex: 1 1 auto; color: #fff; }
+.co-sug small { color: var(--rt-muted); white-space: nowrap; }
+.co-sug .co-sug-vacio { color: var(--rt-muted); cursor: default; font-size: .85rem; }
+.co-sug .co-sug-vacio:hover { background: none; }
+
+/* Lista de monstruos */
+.co-tabla-lista td { padding-top: .3rem; padding-bottom: .3rem; }
+.co-kills { width: 90px; margin-left: auto; text-align: right; }
+
+/* Asignación */
+.co-asig td { white-space: nowrap; }
+.co-barra {
+    display: inline-block;
+    vertical-align: middle;
+    width: 44px;
+    height: 6px;
+    margin-right: .4rem;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--rt-gold) var(--w), #3a342c var(--w));
+}
+.co-tope { color: var(--rt-warn); font-size: .8rem; }
+.co-menores, .co-alts, .co-reglas { padding-left: 1.1rem; margin-bottom: 0; font-size: .9rem; }
+.co-menores li, .co-alts li, .co-reglas li { margin-bottom: .25rem; }
+
+/* Matriz criatura × charm */
+.co-matriz th { font-size: .66rem; text-align: right; }
+.co-matriz th:first-child { text-align: left; }
+.co-matriz th small { font-weight: 400; color: #8a847b; text-transform: none; letter-spacing: 0; }
+.co-matriz td { font-size: .82rem; }
+.co-celda { background: rgba(184, 134, 11, calc(var(--a, 0) * .35)); cursor: help; }
+.co-celda.co-cero { color: #6b645a; }
+.co-celda.co-asignado { background: linear-gradient(180deg, #e9c46a, #b8860b); color: #1a1200; font-weight: 700; }
+.co-desc { color: #fca5a5; font-weight: 700; margin-left: 1px; }
+.co-asignado .co-desc { color: #7f1d1d; }
+.co-tope-s { color: var(--rt-warn); font-size: .6rem; margin-left: 1px; }
+.co-asignado .co-tope-s { color: #5a3e00; }
+.co-leyenda.co-asignado { padding: 0 .35rem; border-radius: 4px; background: linear-gradient(180deg, #e9c46a, #b8860b); color: #1a1200; font-weight: 700; }
+
+/* Catálogo */
+.co-catalogo td { vertical-align: top; font-size: .86rem; }
+.co-catalogo td:nth-child(4) { min-width: 260px; }
+
+.co-avisos { border-top: 1px dashed var(--rt-line); padding-top: .6rem; }
+
+@media (max-width: 575.98px) {
+    .co-charm { flex-wrap: wrap; }
+    .co-tier { min-width: 36px; padding: .35rem .4rem; }
+}

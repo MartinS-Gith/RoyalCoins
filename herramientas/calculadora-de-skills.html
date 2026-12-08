@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Skills RubinOT: exercise weapons | RoyalCoins</title>
+    <meta name="description" content="Calcula cuántos exercise weapons necesitas en RubinOT para subir tu skill o magic level, cuánto cuestan en gold o Rubini Coins y cuánto tiempo toma.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/calculadora-de-skills">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Calculadora de Skills RubinOT | RoyalCoins">
+    <meta property="og:description" content="Exercise weapons, costo y tiempo para subir tu skill en RubinOT.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/calculadora-de-skills">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Calculadora de Skills RubinOT","url":"https://royalcoins.cl/herramientas/calculadora-de-skills","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Calculadora de Skills
+        </nav>
+
+        <header class="rt-head">
+            <h1>Calculadora de Skills para RubinOT</h1>
+            <p class="rt-sub">Cuántos exercise weapons necesitas para llegar a la skill que quieres, cuánto te cuestan en gold o Rubini Coins y cuánto tiempo vas a estar entrenando.</p>
+        </header>
+
+        <div class="row g-3" id="calcSkills">
+            <div class="col-lg-5">
+                <section class="rt-panel rt-sticky">
+                    <h2 class="rt-panel-title"><i class="bi bi-person"></i> Tu personaje</h2>
+
+                    <span class="rt-label">Vocación</span>
+                    <div class="rt-options mb-3" id="vocacion">
+                        <button type="button" class="rt-option" data-value="knight"><i class="bi bi-shield-shaded rt-option-icon"></i>Knight</button>
+                        <button type="button" class="rt-option" data-value="paladin"><i class="bi bi-bullseye rt-option-icon"></i>Paladin</button>
+                        <button type="button" class="rt-option" data-value="sorcerer"><i class="bi bi-fire rt-option-icon"></i>Sorcerer</button>
+                        <button type="button" class="rt-option" data-value="druid"><i class="bi bi-snow rt-option-icon"></i>Druid</button>
+                        <button type="button" class="rt-option" data-value="monk"><i class="bi bi-hand-index-thumb rt-option-icon"></i>Monk</button>
+                    </div>
+
+                    <span class="rt-label">Skill</span>
+                    <div class="rt-chips mb-3" id="skill">
+                        <button type="button" class="rt-chip" data-value="melee">Axe / Club / Sword</button>
+                        <button type="button" class="rt-chip" data-value="distance">Distance</button>
+                        <button type="button" class="rt-chip" data-value="magic">Magic Level</button>
+                        <button type="button" class="rt-chip" data-value="shield">Shielding</button>
+                        <button type="button" class="rt-chip" data-value="fist">Fist</button>
+                    </div>
+
+                    <div class="row g-2 mb-2">
+                        <div class="col-4">
+                            <label class="rt-label" for="actual">Skill actual</label>
+                            <input type="number" id="actual" class="form-control" min="0" max="250" inputmode="numeric">
+                        </div>
+                        <div class="col-4">
+                            <label class="rt-label" for="deseado">Skill objetivo</label>
+                            <input type="number" id="deseado" class="form-control" min="1" max="300" inputmode="numeric">
+                        </div>
+                        <div class="col-4">
+                            <label class="rt-label" for="falta">% que te falta</label>
+                            <input type="number" id="falta" class="form-control" min="0.01" max="100" step="0.01" inputmode="decimal">
+                        </div>
+                    </div>
+                    <p class="rt-note mb-3">Usa tu skill <strong>sin el bonus de loyalty</strong>. El % que te falta es lo que queda para subir al siguiente nivel (100 = recién subiste).</p>
+
+                    <span class="rt-label">Bonos</span>
+                    <div class="mb-3">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="dummy"><label class="form-check-label" for="dummy">Exercise Dummy de casa <span class="rt-note">(−10% de cargas)</span></label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="doble"><label class="form-check-label" for="doble">Evento de doble skill <span class="rt-note">(rate ×2)</span></label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="vip"><label class="form-check-label" for="vip">VIP Account <span class="rt-note">(−10% de tiempo)</span></label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="boosted"><label class="form-check-label" for="boosted">Boosted Exercise <span class="rt-note">(gasta las cargas al doble de velocidad)</span></label></div>
+                    </div>
+
+                    <span class="rt-label">Armas</span>
+                    <div class="rt-chips mb-3" id="modo">
+                        <button type="button" class="rt-chip" data-value="combo">Combinación</button>
+                        <button type="button" class="rt-chip" data-value="daily">Solo Daily</button>
+                        <button type="button" class="rt-chip" data-value="lasting">Solo Lasting</button>
+                        <button type="button" class="rt-chip" data-value="durable">Solo Durable</button>
+                        <button type="button" class="rt-chip" data-value="exercise">Solo Exercise</button>
+                    </div>
+
+                    <details>
+                        <summary class="rt-label" style="cursor:pointer">Precios de las armas <i class="bi bi-pencil-square"></i></summary>
+                        <div class="mt-2" id="precios"></div>
+                        <p class="rt-note mb-2">Valores por defecto de la calculadora oficial de RubinOT, salvo la Durable: la oficial muestra 125.000 gp (10 veces menos por carga que las demás armas, seguramente un error), así que usamos el precio de Tibia global, 1.250.000 gp. Si en tu NPC o en la Store cambian, edítalos aquí; quedan guardados en este navegador.</p>
+                        <button type="button" class="btn btn-sm btn-rt-outline" id="resetPrecios"><i class="bi bi-arrow-counterclockwise"></i> Restablecer precios</button>
+                    </details>
+                </section>
+            </div>
+
+            <div class="col-lg-7">
+                <section class="rt-panel">
+                    <h2 class="rt-panel-title"><i class="bi bi-clipboard-data"></i> Resultado
+                        <button type="button" class="btn btn-sm btn-rt-outline ms-auto" id="compartir"><i class="bi bi-share"></i> Compartir</button>
+                    </h2>
+                    <div id="resultado"><div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Calculando…</div></div>
+                </section>
+                <section class="rt-panel">
+                    <h2 class="rt-panel-title"><i class="bi bi-arrow-left-right"></i> Compara opciones</h2>
+                    <div id="comparar"></div>
+                </section>
+                <section class="rt-panel">
+                    <details>
+                        <summary class="rt-panel-title mb-0" style="cursor:pointer"><i class="bi bi-list-ol"></i> Detalle nivel por nivel</summary>
+                        <div class="mt-3" id="detalle"></div>
+                    </details>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Cada nivel de skill pide una cantidad de puntos (skill tries o mana gastado) que crece con el nivel y depende de tu vocación: a un Knight le cuesta poco subir melee y mucho subir magic level, al revés que a un Druid. Calculamos los puntos de cada nivel con la fórmula de Tibia y los dividimos por lo que da cada carga de exercise weapon en RubinOT.</p>
+            <p>En RubinOT cada carga rinde más mientras más baja es tu skill, porque el servidor tiene <strong>stages de rate</strong>: 10x hasta skill 80, 7x hasta 100, 4x hasta 120 y 2x desde 121 (magic level tiene además un stage 3x entre 121 y 130). Por eso pasar de 80 a 100 es rapidísimo y de 130 para arriba se pone lento.</p>
+            <p>Cada carga se gasta en 2 segundos. El VIP baja el tiempo un 10% y la Boosted Exercise lo deja a la mitad, pero ninguno de los dos cambia cuántas cargas necesitas. El Exercise Dummy de casa sí te ahorra un 10% de cargas.</p>
+
+            <h3 class="h5 text-warning mt-4">Preguntas frecuentes</h3>
+            <p><strong>¿Qué arma me conviene comprar?</strong> Mira la tabla "Compara opciones": te muestra el costo de hacerlo todo con un solo tipo de arma o con la combinación que usa menos armas. Las Daily rinden más cargas por moneda, pero no siempre calzan justo con lo que necesitas.</p>
+            <p><strong>¿Por qué el resultado no calza con lo que veo en el juego?</strong> Revisa que hayas puesto la skill sin loyalty y el % que te falta. Si tu Exercise Dummy no es de casa, desmarca esa opción.</p>
+            <p><strong>¿Sirve para Monk?</strong> Sí: elige Monk y la skill Fist. También puedes calcular Shielding, Distance o Magic Level para cualquier vocación.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te faltan Rubini Coins para tus exercise weapons?</strong> Cómpralas en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Fuentes: rates de <a href="https://rubinot.com.br/serverinfo" target="_blank" rel="noopener">RubinOT</a>,
+            puntos por carga y precios de la <a href="https://wiki.rubinot.com/pt-BR/calculadora-de-skill" target="_blank" rel="noopener">calculadora oficial de la wiki de RubinOT</a>
+            y fórmulas de <a href="https://tibia.fandom.com/wiki/Formulae" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA). Actualizado: 2026-12-04.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/calculadora-de-skills.js?v=2026-12-04"></script>
+</body>
+</html>

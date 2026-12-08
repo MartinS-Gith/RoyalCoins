@@ -40,6 +40,14 @@ document.addEventListener('DOMContentLoaded', () => {
         coinInput.step = 250;
         if (!coinInput.value || parseInt(coinInput.value) < 250) coinInput.value = 250;
         coinInput.addEventListener('input', calculateCalculatorPrice);
+
+        // Cantidad precargada desde las herramientas: /comprar-rubini-coins?cantidad=1560
+        const pedida = parseInt(new URLSearchParams(location.search).get('cantidad'), 10);
+        if (pedida > 0) {
+            coinInput.value = Math.max(250, Math.ceil(pedida / 250) * 250);
+            const calcSection = document.getElementById('calculadora');
+            if (calcSection) setTimeout(() => calcSection.scrollIntoView({ behavior: 'smooth' }), 300);
+        }
     }
 
     if (charNameInput) {

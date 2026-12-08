@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planificador de Weapon Proficiency RubinOT | RoyalCoins</title>
+    <meta name="description" content="Planifica la Weapon Proficiency de cualquier arma de RubinOT: mira los perks de cada nivel, elige uno por nivel y comparte tu build con un link.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/weapon-proficiency">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Planificador de Weapon Proficiency RubinOT | RoyalCoins">
+    <meta property="og:description" content="Los perks de Weapon Proficiency de cada arma, nivel por nivel. Arma tu build y compártela.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/weapon-proficiency">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/weapon-proficiency.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Planificador de Weapon Proficiency","url":"https://royalcoins.cl/herramientas/weapon-proficiency","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Planificador de Weapon Proficiency
+        </nav>
+
+        <header class="rt-head">
+            <h1>Planificador de Weapon Proficiency</h1>
+            <p class="rt-sub">Busca tu arma, mira los perks que da en cada nivel de proficiency y elige uno por nivel. Guarda tu build o compártela con un link.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel" aria-label="Lista de armas">
+                    <h2 class="rt-panel-title"><i class="bi bi-search"></i> Armas <span class="rt-panel-aside" id="conteo"></span></h2>
+                    <div class="rt-search mb-2">
+                        <i class="bi bi-search"></i>
+                        <input type="search" id="buscar" class="form-control" placeholder="Buscar arma: falcon, sanguine, crossbow…" aria-label="Buscar arma">
+                    </div>
+                    <span class="rt-label" id="lblTipo">Tipo</span>
+                    <div class="rt-chips mb-2" id="tipo" role="group" aria-labelledby="lblTipo">
+                        <button type="button" class="rt-chip" data-value="todas">Todas</button>
+                        <button type="button" class="rt-chip" data-value="sword">Sword</button>
+                        <button type="button" class="rt-chip" data-value="axe">Axe</button>
+                        <button type="button" class="rt-chip" data-value="club">Club</button>
+                        <button type="button" class="rt-chip" data-value="distance">Distance</button>
+                        <button type="button" class="rt-chip" data-value="wandrod">Wand / Rod</button>
+                        <button type="button" class="rt-chip" data-value="fist">Fist</button>
+                    </div>
+                    <span class="rt-label" id="lblManos">Manos</span>
+                    <div class="rt-chips mb-2" id="manos" role="group" aria-labelledby="lblManos">
+                        <button type="button" class="rt-chip" data-value="todas">Todas</button>
+                        <button type="button" class="rt-chip" data-value="1">Una mano</button>
+                        <button type="button" class="rt-chip" data-value="2">Dos manos</button>
+                    </div>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <label class="rt-label" for="hastaLvl">Hasta level</label>
+                            <input type="number" id="hastaLvl" class="form-control form-control-sm" min="1" max="5000" placeholder="Cualquiera" inputmode="numeric">
+                        </div>
+                        <div class="col-6">
+                            <label class="rt-label" for="orden">Ordenar</label>
+                            <select id="orden" class="form-select form-select-sm">
+                                <option value="lvl">Level (mayor primero)</option>
+                                <option value="nombre">Nombre (A–Z)</option>
+                                <option value="niveles">Más niveles de perks</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="rt-scroll wp-lista" id="lista">
+                        <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando armas…</div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="col-lg-8">
+                <section class="rt-panel" id="planner" aria-live="polite">
+                    <div class="rt-empty"><i class="bi bi-hand-index"></i>Elige un arma de la lista para ver sus perks.</div>
+                </section>
+                <section class="rt-panel d-none" id="resumen"></section>
+                <section class="rt-panel d-none" id="experiencia"></section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>La Weapon Proficiency es el sistema que llegó con el Summer Update 2025: cada arma junta su propia experiencia de proficiency mientras la tienes equipada y matas criaturas, y al subir de nivel desbloquea perks para esa arma. Cada arma tiene entre 3 y 7 niveles con perks, y en cada nivel puedes tener <strong>un solo perk activo</strong>. Elegir un perk la primera vez se puede hacer en cualquier parte, pero cambiarlo o sacarlo solo se puede en Protection Zone. Después de los niveles con perks hay dos niveles más de Mastery, que dan títulos y logros, no ventajas en el juego.</p>
+            <p>En este planificador eliges el arma, haces clic en un perk por nivel y abajo te queda el resumen de tu build con la experiencia que pide cada nivel. Los niveles que tienen una sola opción ya vienen marcados. El link que copias guarda el arma y tus elecciones, así que puedes mandárselo a tu party o guardarlo para cuando subas la proficiency.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Cómo se sube la proficiency de un arma?</strong><br>Matando criaturas que tengan entrada en el Bestiary o el Bosstiary con el arma equipada; cuentan también las runas. La experiencia depende de la dificultad de la criatura y sube un 10% por cada stack si es Influenced o Fiendish. Las criaturas invocadas no cuentan. También existen los Proficiency Catalyst.</p>
+            <p><strong>¿Sirve tener perks en un arma de otra vocación?</strong><br>Puedes juntar progreso y elegir perks, pero no se activan si tu vocación no puede usar esa arma.</p>
+            <p><strong>¿RubinOT tiene la Weapon Proficiency igual que Tibia?</strong><br>Sí, RubinOT usa el sistema y en eventos ha dado bonos de experiencia de proficiency. Los perks y la experiencia por nivel que ves acá son los de TibiaWiki; si el servidor cambia algo, manda lo que veas en el juego.</p>
+            <p class="mb-0"><strong>¿Se pueden cambiar los perks que trae un arma?</strong><br>En Tibia global, desde el Summer Update 2026 se pueden reemplazar dos perks por otros de una lista: el primero desde el nivel 3 de proficiency por 250 Dust y el segundo con el arma en Mastery por 1.000 Dust. Revisa en el juego si tu servidor ya lo tiene; este planificador muestra los perks que trae cada arma.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Quieres subir la proficiency más rápido con un arma nueva?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Weapon_Proficiency" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): páginas Weapon Proficiency y Weapon Proficiency Tables, y la ficha de cada arma. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/proficiency-motor.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/weapon-proficiency.js?v=2026-12-04"></script>
+</body>
+</html>

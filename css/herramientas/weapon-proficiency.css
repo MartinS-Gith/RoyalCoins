@@ -1,0 +1,84 @@
+/* Planificador de Weapon Proficiency · estilos propios */
+
+/* Lista de armas */
+.wp-lista { display: flex; flex-direction: column; gap: .3rem; }
+.wp-arma {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: 100%;
+    text-align: left;
+    background: #1f1c18;
+    border: 1px solid #3a342c;
+    border-radius: 9px;
+    padding: .4rem .55rem;
+    color: #ddd;
+    transition: border-color .15s, background .15s;
+}
+.wp-arma:hover { border-color: var(--rt-gold-soft); color: #fff; }
+.wp-arma.active, .wp-arma[aria-pressed="true"] { border-color: var(--rt-gold); background: rgba(184, 134, 11, .16); color: #fff; }
+.wp-arma-txt { min-width: 0; flex: 1; }
+.wp-arma-nombre { font-weight: 700; font-size: .9rem; line-height: 1.2; }
+.wp-arma-meta { font-size: .74rem; color: var(--rt-muted); }
+.wp-niv { font-size: .7rem; font-weight: 700; color: var(--rt-gold-soft); border: 1px solid var(--rt-line); border-radius: 999px; padding: 0 .45rem; white-space: nowrap; }
+
+/* Encabezado del arma elegida */
+.wp-head { display: flex; gap: .9rem; align-items: center; flex-wrap: wrap; }
+.wp-head h2 { font-size: 1.35rem; color: #fff; margin: 0; font-family: 'Cinzel', serif; }
+.wp-tags { display: flex; flex-wrap: wrap; gap: .3rem .4rem; margin-top: .35rem; }
+.wp-tag { font-size: .75rem; background: #24211d; border: 1px solid #3a342c; border-radius: 6px; padding: .05rem .45rem; color: #ddd; }
+
+/* Grilla de niveles: una columna por nivel (las que no caben bajan a otra fila; en celular, una debajo de otra) */
+.wp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; }
+.wp-col { background: #18161a; border: 1px solid #2c2722; border-radius: 10px; padding: .45rem; display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+.wp-col.wp-ok { border-color: var(--rt-line-strong); }
+.wp-col-head { text-align: center; border-bottom: 1px solid var(--rt-line); padding-bottom: .3rem; }
+.wp-col-head b { display: block; color: var(--rt-gold); font-family: 'Cinzel', serif; font-size: .9rem; }
+.wp-col-head small { color: var(--rt-muted); font-size: .7rem; }
+.wp-perk {
+    display: flex;
+    gap: .45rem;
+    align-items: flex-start;
+    text-align: left;
+    width: 100%;
+    background: #1f1c18;
+    border: 1px solid #3a342c;
+    border-radius: 8px;
+    padding: .45rem .5rem;
+    color: #d6d0c4;
+    font-size: .8rem;
+    line-height: 1.25;
+    transition: border-color .15s, background .15s;
+    position: relative;
+}
+.wp-perk:hover { border-color: var(--rt-gold-soft); color: #fff; }
+.wp-perk.active, .wp-perk[aria-pressed="true"] {
+    border-color: var(--rt-gold);
+    background: rgba(184, 134, 11, .22);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px var(--rt-gold);
+}
+.wp-perk .wp-ico {
+    flex: 0 0 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: #2a2520;
+    color: var(--rt-gold-soft);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .9rem;
+}
+.wp-perk.active .wp-ico { background: var(--rt-gold); color: #1a1200; }
+.wp-marca { display: inline-block; margin-top: .2rem; font-size: .65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--rt-gold-soft); }
+.wp-unica { font-size: .68rem; color: var(--rt-muted); text-align: center; }
+
+@media (max-width: 575.98px) {
+    .wp-grid { grid-template-columns: 1fr; }
+}
+
+/* Resumen */
+.wp-resumen { list-style: none; padding: 0; margin: 0; }
+.wp-resumen li { display: flex; gap: .6rem; padding: .35rem 0; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: .88rem; align-items: baseline; }
+.wp-resumen li b { color: var(--rt-gold-soft); white-space: nowrap; min-width: 62px; }
+.wp-resumen li.wp-falta span { color: var(--rt-muted); font-style: italic; }

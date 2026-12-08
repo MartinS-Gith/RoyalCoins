@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Herramientas para RubinOT: calculadoras y guías | RoyalCoins</title>
+    <meta name="description" content="Herramientas gratis para RubinOT en español: guía de build, buscador de hunts, Hunt Analyzer, charms, imbuements, Wheel of Destiny, calculadora de skills y más.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Herramientas para RubinOT | RoyalCoins">
+    <meta property="og:description" content="Calculadoras, guías y referencias para RubinOT en español, gratis.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"CollectionPage","name":"Herramientas para RubinOT","url":"https://royalcoins.cl/herramientas","inLanguage":"es","isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas" aria-current="page">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <header class="rt-head">
+            <h1>Herramientas para RubinOT</h1>
+            <p class="rt-sub">Calculadoras, guías de hunt y tablas de referencia en español, pensadas para jugar mejor y gastar menos. Todo gratis y sin registrarte.</p>
+        </header>
+
+        <div class="row g-3 align-items-center mb-2">
+            <div class="col-lg-5">
+                <div class="rt-search">
+                    <i class="bi bi-search"></i>
+                    <input type="search" id="buscar" class="form-control" placeholder="Buscar: loot, skill, charm, imbuement…" aria-label="Buscar herramienta">
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="rt-chips justify-content-lg-end" id="categorias">
+                    <button class="rt-chip active" data-value="todas">Todas <span class="rt-count" data-cat-count="todas"></span></button>
+                    <button class="rt-chip" data-value="caza">Caza <span class="rt-count" data-cat-count="caza"></span></button>
+                    <button class="rt-chip" data-value="personaje">Personaje <span class="rt-count" data-cat-count="personaje"></span></button>
+                    <button class="rt-chip" data-value="tasks">Tasks <span class="rt-count" data-cat-count="tasks"></span></button>
+                    <button class="rt-chip" data-value="referencia">Referencia <span class="rt-count" data-cat-count="referencia"></span></button>
+                </div>
+            </div>
+        </div>
+
+        <section class="rt-featured mt-4" id="destacado">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-8">
+                    <span class="rt-badge rt-badge-new mb-2">Nuevo</span>
+                    <h2 class="h3 mb-2">Guía de Build</h2>
+                    <p class="text-light mb-2">Elige tu vocación, tu level y la hunt que vas a hacer, y te armamos la build completa:</p>
+                    <ul class="mb-3 small">
+                        <li>Set de equipamiento, imbuements y charms según las debilidades de los monstruos.</li>
+                        <li>Sugerencias de Weapon Proficiency, Wheel of Destiny y RTC.</li>
+                        <li>Cambia una pieza y mira cómo sube o baja tu protección.</li>
+                    </ul>
+                    <a href="/herramientas/guia-de-build" class="btn btn-rt">Armar mi build <i class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="col-lg-4 text-center d-none d-lg-block">
+                    <i class="bi bi-diagram-3-fill" style="font-size: 6rem; color: var(--rt-gold); opacity: .85;"></i>
+                </div>
+            </div>
+        </section>
+
+        <div id="secciones"></div>
+
+        <div id="sinResultados" class="rt-empty d-none">
+            <i class="bi bi-search"></i>
+            No encontramos herramientas con esa búsqueda.
+        </div>
+
+        <section class="rt-cta">
+            <p><strong>¿Te faltan Rubini Coins para los exercise weapons o los imbuements?</strong> Cómpralas en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Herramientas hechas por RoyalCoins e inspiradas en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            Datos de juego: <a href="https://wiki.rubinot.com/pt-BR" target="_blank" rel="noopener">wiki oficial de RubinOT</a> y
+            <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA).
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script>
+    (function () {
+        const HERRAMIENTAS = [
+            { cat: 'caza', slug: 'buscador-de-hunts', nombre: 'Buscador de Hunts', desc: 'Hunts por vocación y level, con los monstruos de cada una y dónde quedan.', icon: 'bi-compass', badge: 'hot', tags: 'hunt spot lugar mapa respawn exp' },
+            { cat: 'caza', slug: 'hunt-analyzer', nombre: 'Hunt Analyzer', desc: 'Pega tu Hunt Analyzer y ve profit, waste, loot por hora y el reparto del party.', icon: 'bi-graph-up-arrow', tags: 'loot profit waste balance party split reparto sesion' },
+            { cat: 'caza', slug: 'ascension-tracker', nombre: 'Ascension Tracker', desc: 'Arma la lista de items que te faltan para el Ascension, quién los dropea y marca tu avance.', icon: 'bi-list-check', badge: 'new', tags: 'ascension items drop farm lista' },
+            { cat: 'caza', slug: 'optimizador-de-charms', nombre: 'Optimizador de Charms', desc: 'Qué charm le pones a cada monstruo de tu hunt para sacarle más daño.', icon: 'bi-gem', tags: 'charm charms bestiary wound enflame zap freeze curse overpower overflux' },
+            { cat: 'personaje', slug: 'wheel-of-destiny', nombre: 'Wheel of Destiny + RTC', desc: 'Planifica tu Wheel of Destiny y tu configuración de RTC por vocación y level.', icon: 'bi-bullseye', badge: 'hot', tags: 'wheel rueda destiny rtc real-time caster perks gemas' },
+            { cat: 'personaje', slug: 'guia-de-build', nombre: 'Guía de Build', desc: 'La build completa para tu vocación, level y hunt: set, imbuements, charms y más.', icon: 'bi-diagram-3', badge: 'new', tags: 'build set equipo imbuements charms proficiency wheel' },
+            { cat: 'personaje', slug: 'guia-de-equipamiento', nombre: 'Guía de Equipamiento', desc: 'El mejor set que puedes usar según tu vocación, tu level y el daño que recibes.', icon: 'bi-shield-check', tags: 'set equipo armor helmet legs boots escudo spellbook' },
+            { cat: 'personaje', slug: 'weapon-proficiency', nombre: 'Planificador de Proficiency', desc: 'Arma la Weapon Proficiency de cualquier arma y compártela con un link.', icon: 'bi-stars', badge: 'new', tags: 'proficiency proficiencia arma perks' },
+            { cat: 'personaje', slug: 'calculadora-de-skills', nombre: 'Calculadora de Skills', desc: 'Cuántos exercise weapons necesitas, cuánto cuestan y cuánto tiempo te toma subir la skill.', icon: 'bi-calculator', tags: 'skill exercise weapon training dummy magic level ml sword axe club distance fist' },
+            { cat: 'tasks', slug: 'tier-list-bounty-tasks', nombre: 'Tier List de Bounty Tasks', desc: 'Las criaturas que más convienen para Bounty Tasks, de la S a la E.', icon: 'bi-trophy', badge: 'hot', tags: 'bounty task tier list weekly criaturas' },
+            { cat: 'tasks', slug: 'spots-para-tasks', nombre: 'Spots para Tasks', desc: 'Dónde encontrar cada criatura de tu task y en qué hunts aparece más.', icon: 'bi-geo-alt', tags: 'task spot donde criatura lugar mapa' },
+            { cat: 'referencia', slug: 'imbuements', nombre: 'Imbuements', desc: 'Los 3 tiers de cada imbuement, sus materiales y cuánto cuestan con gold token o market.', icon: 'bi-magic', tags: 'imbuement imbuing gold token yana market vampirism void strike' }
+        ];
+        const CATS = { caza: 'Caza', personaje: 'Personaje', tasks: 'Tasks', referencia: 'Referencia' };
+        const BADGE = { hot: '<span class="rt-badge rt-badge-hot">Popular</span>', new: '<span class="rt-badge rt-badge-new">Nuevo</span>' };
+
+        const $sec = document.getElementById('secciones');
+        const $buscar = document.getElementById('buscar');
+        const $vacio = document.getElementById('sinResultados');
+        const $dest = document.getElementById('destacado');
+        let cat = 'todas';
+
+        document.querySelectorAll('[data-cat-count]').forEach(el => {
+            const c = el.dataset.catCount;
+            el.textContent = c === 'todas' ? HERRAMIENTAS.length : HERRAMIENTAS.filter(h => h.cat === c).length;
+        });
+
+        function card(h) {
+            return `<div class="col-sm-6 col-lg-3">
+                <a class="rt-tool-card" href="/herramientas/${h.slug}">
+                    ${h.badge ? BADGE[h.badge] : ''}
+                    <span class="rt-tool-icon"><i class="bi ${h.icon}"></i></span>
+                    <h3>${RT.esc(h.nombre)}</h3>
+                    <p>${RT.esc(h.desc)}</p>
+                    <span class="rt-go">Abrir <i class="bi bi-arrow-right"></i></span>
+                </a>
+            </div>`;
+        }
+
+        function render() {
+            const q = RT.norm($buscar.value);
+            const lista = HERRAMIENTAS.filter(h =>
+                (cat === 'todas' || h.cat === cat) &&
+                (!q || RT.norm(h.nombre + ' ' + h.desc + ' ' + h.tags).includes(q))
+            );
+            let html = '';
+            Object.keys(CATS).forEach(c => {
+                const items = lista.filter(h => h.cat === c);
+                if (!items.length) return;
+                html += `<h2 class="rt-section-title">${CATS[c]}</h2><div class="row g-3">${items.map(card).join('')}</div>`;
+            });
+            $sec.innerHTML = html;
+            $vacio.classList.toggle('d-none', lista.length > 0);
+            $dest.classList.toggle('d-none', !!q || (cat !== 'todas' && cat !== 'personaje'));
+        }
+
+        RT.optionGroup('#categorias', { onChange: v => { cat = v || 'todas'; render(); } });
+        $buscar.addEventListener('input', RT.debounce(render, 120));
+        render();
+    })();
+    </script>
+</body>
+</html>

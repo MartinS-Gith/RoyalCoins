@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spots para Tasks en RubinOT: dónde cazar | RoyalCoins</title>
+    <meta name="description" content="Busca la criatura de tu Bounty Task en RubinOT: ficha con HP, exp, debilidades y resistencias, y las hunts donde aparece con enlace a TibiaWiki y al mapa.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/spots-para-tasks">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Spots para Tasks en RubinOT: dónde cazar | RoyalCoins">
+    <meta property="og:description" content="Dónde cazar cada criatura de tu Bounty Task en RubinOT, con su ficha y sus hunts.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/spots-para-tasks">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/spots-para-tasks.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Spots para Tasks","url":"https://royalcoins.cl/herramientas/spots-para-tasks","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Spots para Tasks
+        </nav>
+
+        <header class="rt-head">
+            <h1>Spots para Tasks en RubinOT</h1>
+            <p class="rt-sub">Te salió una criatura en la Bounty Task y no sabes dónde cazarla. Búscala acá: te mostramos su ficha, sus debilidades y las hunts donde aparece, con el mapa de cada una.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel rt-sticky" aria-labelledby="tituloBuscar">
+                    <h2 class="rt-panel-title" id="tituloBuscar"><i class="bi bi-search"></i> Criatura</h2>
+
+                    <label class="rt-label" for="buscar">Nombre de la criatura</label>
+                    <div class="rt-search st-combo mb-3">
+                        <i class="bi bi-search"></i>
+                        <input type="text" class="form-control" id="buscar" placeholder="Ej: Dragon Lord, Hydra…" autocomplete="off"
+                               role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugerencias" spellcheck="false">
+                        <ul class="st-sug d-none" id="sugerencias" role="listbox" aria-label="Sugerencias"></ul>
+                    </div>
+
+                    <span class="rt-label" id="lblBt">Dificultad de la Bounty Task</span>
+                    <div class="rt-chips mb-2" id="filtroBt" role="group" aria-labelledby="lblBt">
+                        <button type="button" class="rt-chip" data-value="todas">Todas</button>
+                        <button type="button" class="rt-chip" data-value="Beginner">Beginner <span class="rt-count" data-bt-count="Beginner"></span></button>
+                        <button type="button" class="rt-chip" data-value="Adept">Adept <span class="rt-count" data-bt-count="Adept"></span></button>
+                        <button type="button" class="rt-chip" data-value="Expert">Expert <span class="rt-count" data-bt-count="Expert"></span></button>
+                        <button type="button" class="rt-chip" data-value="Master">Master <span class="rt-count" data-bt-count="Master"></span></button>
+                    </div>
+                    <p class="rt-note mb-3" id="btRegla"></p>
+
+                    <div class="form-check mb-1">
+                        <input class="form-check-input" type="checkbox" id="conBosses">
+                        <label class="form-check-label small" for="conBosses">Incluir bosses en la búsqueda</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="soloConHunts" checked>
+                        <label class="form-check-label small" for="soloConHunts">En la lista, solo criaturas con hunts conocidas</label>
+                    </div>
+                </section>
+            </div>
+            <div class="col-lg-8">
+                <section class="rt-panel" id="resultado" aria-live="polite">
+                    <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando criaturas…</div>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Escribe el nombre de la criatura (no importan las mayúsculas ni las tildes) y elígela de la lista. La ficha te muestra HP, exp, la relación exp/HP (cuánta exp te da cada punto de vida que le bajas), su clase y dificultad en el Bestiary, y el porcentaje de daño que recibe de cada elemento según TibiaWiki: <em>+10%</em> es una debilidad, <em>−20%</em> una resistencia e <em>inmune</em> que ese elemento no le hace nada.</p>
+            <p>Las hunts salen de los Hunting Places de TibiaWiki que listan a esa criatura. Las ordenamos poniendo primero las que tienen <strong>menos tipos de criaturas distintas</strong>: si el lugar tiene pocos tipos de monstruos, una parte mayor del respawn cuenta para tu task. Es una aproximación, porque la wiki no dice cuántos bichos de cada uno hay. Si empatan, va primero la de nivel recomendado más bajo.</p>
+            <p>La dificultad de Bounty Task la calculamos con la misma regla que usa TibiaWiki en su página del Task Board: Beginner son criaturas Easy del Bestiary; Adept, Easy o Medium; Expert, Medium o Hard; y Master, Hard o Challenging. En todas, la ocurrencia tiene que ser Common, Uncommon o Rare (en Beginner solo Common o Uncommon). Por eso una misma criatura puede salir en dos dificultades.</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Cuántos kills pide cada Bounty Task?</strong> Según TibiaWiki: Beginner 50 a 100, Adept 100 a 200, Expert 200 a 400 y Master 300 a 600. Los kills de summons no cuentan, y en party con exp compartida el kill cuenta para todos.</p>
+            <p><strong>¿Sirve para RubinOT?</strong> RubinOT tiene Bounty Tasks con las mismas dificultades (Beginner, Adept, Expert y Master), pero es un servidor con sistemas propios: si algo no calza con lo que ves en el cliente, guíate por el juego.</p>
+            <p><strong>Mi criatura no tiene hunts.</strong> Pasa con criaturas de quest o de zonas que TibiaWiki todavía no documenta como Hunting Place. Revisa la ubicación de la ficha y el enlace a TibiaWiki.</p>
+            <p><strong>¿Puedo compartir una criatura?</strong> Sí, la dirección cambia a <span class="rt-kbd">?criatura=Nombre</span> cuando eliges una, así que puedes copiar el link.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Quieres terminar las tasks más rápido con un buen set e imbuements?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): fichas de criaturas, <a href="https://tibia.fandom.com/wiki/Hunting_Places" target="_blank" rel="noopener">Hunting Places</a> y <a href="https://tibia.fandom.com/wiki/Task_Board" target="_blank" rel="noopener">Task Board</a>. Mapas: <a href="https://tibiamaps.io" target="_blank" rel="noopener">tibiamaps.io</a>. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/spots-para-tasks.js?v=2026-12-04"></script>
+</body>
+</html>

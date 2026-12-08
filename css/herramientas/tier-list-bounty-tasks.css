@@ -1,0 +1,72 @@
+/* Tier List de Bounty Tasks · estilos propios (prefijo tb-) */
+
+.tb-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5rem .8rem;
+    background: #1f1c18;
+    border: 1px solid #3a342c;
+    border-radius: 10px;
+    padding: .6rem .75rem;
+    font-size: .86rem;
+}
+.tb-info strong { display: block; color: var(--rt-gold); font-size: 1.1rem; }
+.tb-info .rt-label { margin-bottom: .1rem; }
+.tb-info-full { grid-column: 1 / -1; color: #cfc8bb; }
+
+.tb-formula { padding-left: 1.1rem; font-size: .86rem; margin-bottom: .5rem; color: #ddd; }
+
+/* Items de la tier list */
+.tb-tierlist .rt-tier-items { flex: 1 1 auto; min-width: 0; }
+.tb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    border: 1px solid #3a342c;
+    background: #1f1c18;
+    color: #e5e0d6;
+    border-radius: 8px;
+    padding: .15rem .45rem .15rem .2rem;
+    font-size: .8rem;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    max-width: 100%;
+}
+.tb-item:hover, .tb-item:focus-visible { border-color: var(--rt-gold); background: rgba(184, 134, 11, .15); color: #fff; outline: none; }
+.tb-item-n { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+.tb-compacto .tb-item { padding: .15rem; }
+.tb-compacto .tb-item-n { display: none; }
+.tb-apagado { opacity: .38; }
+.tb-apagado:hover { opacity: .8; }
+
+.tb-tier-mini {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    font-family: 'MedievalSharp', cursive;
+    font-size: 1rem;
+    color: #1a1200;
+    font-weight: 700;
+    vertical-align: middle;
+}
+.tb-link { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; }
+.tb-link:hover { color: var(--rt-gold); }
+
+/* Modal */
+.tb-modal { background: #1a1815; border: 1px solid var(--rt-line-strong); color: var(--rt-text); }
+.tb-modal .modal-header { border-bottom-color: var(--rt-line); }
+.tb-modal-titulo { display: flex; align-items: center; gap: .6rem; color: var(--rt-gold); font-family: 'MedievalSharp', cursive; }
+.tb-chico { font-size: .95rem; }
+.tb-lista { padding-left: 1.1rem; font-size: .9rem; margin-bottom: .8rem; }
+.tb-debil .rt-el { box-shadow: inset 0 0 0 1px currentColor; font-weight: 700; }
+.tb-fuerte .rt-el { opacity: .65; }
+.tb-desglose td { font-size: .86rem; }
+
+@media (max-width: 575.98px) {
+    .rt-tier-label { width: 44px; flex-basis: 44px; font-size: 1.4rem; }
+    .tb-item-n { max-width: 110px; }
+}
+.tb-notas { padding-left: 1.1rem; }

@@ -1,0 +1,83 @@
+/* Imbuements de RubinOT · estilos propios (se carga después de herramientas.css) */
+
+.imb-lista { display: grid; gap: 1rem; }
+.imb-lista .rt-panel + .rt-panel { margin-top: 0; }
+
+.imb-head { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.imb-titulo { flex: 1 1 200px; min-width: 0; }
+.imb-nombre { font-size: 1.3rem; color: var(--rt-gold); margin: 0 0 .25rem; }
+.imb-meta { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.imb-tipo { font-size: .8rem; color: var(--rt-muted); }
+.imb-badge-gt { background: rgba(255, 215, 0, .15); color: var(--rt-gold); border-color: var(--rt-gold); }
+.imb-calc-btn { white-space: nowrap; }
+
+.imb-slots { display: flex; flex-wrap: wrap; gap: .3rem; align-items: center; margin-bottom: .75rem; }
+.imb-slot {
+    font-size: .78rem;
+    border: 1px solid #4a4339;
+    background: #1f1c18;
+    color: #ddd;
+    border-radius: 999px;
+    padding: .1rem .55rem;
+}
+
+.imb-tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+@media (max-width: 767.98px) {
+    .imb-tiers { grid-template-columns: 1fr; }
+}
+.imb-tier {
+    background: #1f1c18;
+    border: 1px solid #3a342c;
+    border-radius: 10px;
+    padding: .6rem .7rem;
+    display: flex;
+    flex-direction: column;
+}
+.imb-tier-head { margin-bottom: .45rem; }
+.imb-tier-name {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: .1rem .5rem;
+    border-radius: 6px;
+    margin-bottom: .3rem;
+}
+.imb-t0 { background: #3b2f22; color: #e8c9a0; border: 1px solid #7a5a35; }
+.imb-t1 { background: #22303b; color: #a9d2f0; border: 1px solid #3c6a8c; }
+.imb-t2 { background: #3b2238; color: #f0b3e6; border: 1px solid #8c3c7f; }
+.imb-efecto { display: block; color: #fff; font-weight: 500; font-size: .92rem; line-height: 1.3; }
+
+.imb-mats { list-style: none; padding: 0; margin: 0 0 .4rem; display: grid; gap: .25rem; }
+.imb-mat { display: flex; align-items: center; gap: .4rem; font-size: .86rem; line-height: 1.2; }
+.imb-mat-q { color: var(--rt-gold-soft); font-weight: 700; min-width: 2.4rem; text-align: right; }
+.imb-mat-prev { opacity: .6; }
+.imb-tier-fee { margin-top: auto; font-size: .76rem; }
+
+.imb-extra { margin-top: .7rem; padding-top: .6rem; border-top: 1px solid rgba(255, 255, 255, .06); }
+
+/* Calculadora */
+.imb-calc-mat {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr) 112px;
+    gap: .5rem;
+    align-items: center;
+    margin-bottom: .4rem;
+}
+.imb-calc-mat-n { font-size: .85rem; color: #ddd; margin: 0; overflow-wrap: anywhere; }
+.imb-calc-mat-n .rt-num { color: var(--rt-gold-soft); font-weight: 700; }
+
+.imb-mejor { border-color: var(--rt-gold); background: rgba(184, 134, 11, .12); }
+.imb-mejor .rt-big { font-size: 1.6rem; }
+.imb-op-mejor td { color: var(--rt-gold); font-weight: 700; }
+.imb-opciones { font-size: .82rem; }
+
+.imb-regla summary { cursor: pointer; color: var(--rt-gold-soft); font-size: .88rem; }
+.imb-regla summary:hover { color: var(--rt-gold); }
+.imb-regla a { color: var(--rt-gold-soft); }
+
+@media (min-width: 992px) {
+    /* La calculadora es larga: que no se salga de la pantalla cuando queda fija */
+    #calculadora.rt-sticky { max-height: calc(100vh - 110px); overflow-y: auto; }
+}

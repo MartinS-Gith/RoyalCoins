@@ -1,0 +1,131 @@
+/* Wheel of Destiny + RTC (estilos propios de esta herramienta) */
+
+/* ---------- Pestañas ---------- */
+.wod-tabs { gap: .4rem; border-bottom: 1px solid var(--rt-line); margin: 0 0 1rem; flex-wrap: nowrap; }
+.wod-tab {
+    background: transparent;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    color: var(--rt-muted);
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    font-size: .85rem;
+    padding: .6rem 1rem;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: -1px;
+    white-space: nowrap;
+}
+.wod-tab:hover { color: #fff; }
+.wod-tab.active {
+    color: var(--rt-gold);
+    background: var(--rt-panel, #1c1a17);
+    border-color: var(--rt-line);
+    border-bottom: 1px solid var(--rt-panel-2, #1c1a17);
+}
+
+/* ---------- Rueda ---------- */
+.wod-wrap { position: relative; max-width: 560px; margin: 0 auto; }
+.wod-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.wod-slice { cursor: pointer; outline: none; }
+.wod-slice .wod-base { stroke: #0f0e0c; stroke-width: 1.5; transition: opacity .15s; }
+.wod-slice .wod-fill { pointer-events: none; }
+.wod-slice .wod-txt { pointer-events: none; fill: #f5f5f4; font-family: var(--rt-sans); font-weight: 700; text-anchor: middle; dominant-baseline: middle; paint-order: stroke; stroke: rgba(0, 0, 0, .65); stroke-width: 3px; }
+.wod-slice .wod-txt-pts { font-weight: 500; fill: #e7e5e4; }
+.wod-slice.bloq .wod-base { opacity: .35; }
+.wod-slice.bloq .wod-txt { opacity: .55; }
+.wod-slice.abierta .wod-base { stroke: var(--rt-gold-soft); stroke-dasharray: 5 4; stroke-width: 1.6; }
+.wod-slice.llena .wod-txt-pts { fill: var(--rt-gold); }
+.wod-slice:hover .wod-base, .wod-slice:focus-visible .wod-base { stroke: #fff; stroke-dasharray: none; stroke-width: 2.2; }
+.wod-slice.sel .wod-base { stroke: var(--rt-gold); stroke-dasharray: none; stroke-width: 3.5; }
+.wod-hub { fill: #1a1815; stroke: var(--rt-line-strong, #B8860B); stroke-width: 2; }
+.wod-hub-txt { fill: #fff; font-family: var(--rt-sans); font-weight: 700; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.wod-hub-sub { fill: var(--rt-muted); font-weight: 400; }
+.wod-hub-mal { fill: var(--rt-bad); }
+.wod-rev-bg { fill: #24211d; }
+.wod-rev-tick { stroke: #f5f5f4; stroke-width: 2; }
+
+.wod-leyenda { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .6rem; font-size: .78rem; color: var(--rt-muted); }
+.wod-leyenda b { color: #ddd; font-weight: 700; }
+.wod-dot { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; vertical-align: -1px; margin-right: .3rem; }
+.wod-g { background: #3f9b4f; } .wod-r { background: #c2413b; } .wod-p { background: #9150b8; } .wod-b { background: #2f7fc1; }
+
+/* ---------- Detalle de porción ---------- */
+.wod-det-head { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+.wod-det-head h3 { font-size: 1rem; margin: 0; color: #fff; }
+.wod-estado { font-size: .75rem; border-radius: 999px; padding: .1rem .55rem; border: 1px solid #4a4339; color: var(--rt-muted); }
+.wod-estado.ok { color: var(--rt-ok); border-color: #166534; }
+.wod-estado.bloq { color: var(--rt-bad); border-color: #7f1d1d; }
+.wod-estado.full { color: var(--rt-gold); border-color: var(--rt-line-strong, #B8860B); }
+.wod-btns { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .7rem; }
+.wod-btns .btn { min-width: 3rem; }
+.wod-perk { background: #1f1c18; border: 1px solid #3a342c; border-radius: 10px; padding: .6rem .75rem; margin-top: .5rem; font-size: .88rem; }
+.wod-perk-n { font-weight: 700; color: #fff; }
+.wod-perk ul { margin: .3rem 0 0; padding-left: 1.1rem; }
+.wod-perk li { margin: .1rem 0; }
+.wod-off { color: var(--rt-muted); }
+
+/* ---------- Resumen ---------- */
+@media (min-width: 992px) {
+    .wod-resumen { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; }
+}
+.wod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.wod-bar { height: 6px; background: #2a2620; border-radius: 999px; overflow: hidden; margin-top: .35rem; }
+.wod-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #b8860b, #e9c46a); }
+.wod-bar.mal > span { background: var(--rt-bad); }
+.wod-sec { font-family: 'Cinzel', serif; font-weight: 700; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--rt-gold-soft); margin: 1rem 0 .45rem; }
+.wod-rev { border: 1px solid #3a342c; border-radius: 10px; padding: .55rem .7rem; margin-bottom: .45rem; background: #1f1c18; }
+.wod-rev-top { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; font-size: .9rem; }
+.wod-rev-top .wod-rev-n { font-weight: 700; color: #fff; }
+.wod-rev-top .wod-rev-pts { margin-left: auto; color: var(--rt-muted); font-size: .8rem; }
+.wod-etapa { display: inline-flex; gap: 2px; }
+.wod-etapa i { width: .55rem; height: .55rem; border-radius: 2px; background: #3a342c; display: inline-block; }
+.wod-etapa i.on { background: var(--rt-gold); }
+.wod-rev ul, .wod-list { margin: .35rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.wod-list li { margin: .2rem 0; }
+.wod-tag { font-size: .7rem; border-radius: 4px; padding: 0 .35rem; background: #2a2620; color: var(--rt-gold-soft); border: 1px solid #4a4339; margin-left: .3rem; white-space: nowrap; }
+.wod-alerta { border: 1px solid #7f1d1d; background: rgba(127, 29, 29, .18); color: #fecaca; border-radius: 10px; padding: .5rem .7rem; font-size: .85rem; margin-bottom: .6rem; }
+
+/* ---------- Extras ---------- */
+.wod-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .4rem .8rem; }
+.wod-extras .form-check { margin: 0; font-size: .88rem; }
+.wod-extras-num { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .6rem; margin-top: .8rem; }
+
+/* ---------- RTC ---------- */
+.rtc-aviso { display: flex; gap: .7rem; align-items: flex-start; border: 1px solid var(--rt-line); background: rgba(184, 134, 11, .08); border-radius: 12px; padding: .75rem .9rem; font-size: .9rem; }
+.rtc-aviso > .bi { color: var(--rt-gold-soft); font-size: 1.2rem; line-height: 1.2; }
+.rtc-fila { display: grid; gap: .5rem; align-items: end; padding: .55rem 0; border-bottom: 1px dashed #3a342c; }
+.rtc-fila:last-child { border-bottom: 0; }
+.rtc-fila-cura { grid-template-columns: minmax(0, 1fr) 84px 84px 38px; }
+.rtc-fila-ataque { grid-template-columns: minmax(0, 1fr) 84px 84px 76px 38px; }
+.rtc-fila-runa { grid-template-columns: minmax(0, 1fr) 84px 76px 38px; }
+.rtc-fila .rt-label { font-size: .66rem; margin-bottom: .2rem; }
+.rtc-fila .form-control, .rtc-fila .form-select { padding-top: .3rem; padding-bottom: .3rem; font-size: .88rem; }
+.rtc-del { height: calc(1.5em + .6rem + 2px); padding: 0; }
+.rtc-info { grid-column: 1 / -1; font-size: .76rem; color: var(--rt-muted); margin-top: -.2rem; }
+.rtc-info .rt-el { font-size: .7rem; }
+.rtc-fila.mal .form-select { border-color: var(--rt-bad); }
+.rtc-avisos { list-style: none; padding: 0; margin: 0; font-size: .86rem; }
+.rtc-avisos li { display: flex; gap: .45rem; padding: .3rem 0; border-bottom: 1px solid #2a2620; }
+.rtc-avisos li:last-child { border-bottom: 0; }
+.rtc-avisos .bi-x-octagon { color: var(--rt-bad); }
+.rtc-avisos .bi-exclamation-circle { color: var(--rt-warn); }
+.rtc-avisos .bi-check-circle { color: var(--rt-ok); }
+
+@media (max-width: 575.98px) {
+    .wod-tab { padding: .5rem .7rem; font-size: .78rem; }
+    .rtc-fila-cura { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px; }
+    .rtc-fila-cura > :first-child { grid-column: 1 / -1; }
+    .rtc-fila-ataque { grid-template-columns: repeat(3, minmax(0, 1fr)) 38px; }
+    .rtc-fila-ataque > :first-child { grid-column: 1 / -1; }
+    .rtc-fila-runa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 38px; }
+    .rtc-fila-runa > :first-child { grid-column: 1 / -1; }
+    .wod-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* En pantallas chicas la rueda se achica: textos un poco más grandes (unidades del viewBox) */
+@media (max-width: 575.98px) {
+    .wod-slice .wod-txt-lbl { font-size: 16px; }
+    .wod-slice .wod-txt-pts { font-size: 13px; }
+}

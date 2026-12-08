@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizador de Charms RubinOT: qué charm usar | RoyalCoins</title>
+    <meta name="description" content="Optimizador de Charms para RubinOT: carga tu hunt o tu Hunt Analyzer y te dice qué charm poner en cada monstruo según su vida, debilidades y tus tiers.">
+    <link rel="canonical" href="https://royalcoins.cl/herramientas/optimizador-de-charms">
+    <meta name="theme-color" content="#141419">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RoyalCoins">
+    <meta property="og:locale" content="es_CL">
+    <meta property="og:title" content="Optimizador de Charms RubinOT: qué charm usar | RoyalCoins">
+    <meta property="og:description" content="Qué charm poner en cada monstruo de tu hunt en RubinOT, con el cálculo a la vista.">
+    <meta property="og:url" content="https://royalcoins.cl/herramientas/optimizador-de-charms">
+    <meta property="og:image" content="https://royalcoins.cl/img/og-royalcoins.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="/img/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/img/icono-192.png" type="image/png" sizes="192x192">
+    <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/herramientas.css">
+    <link rel="stylesheet" href="/css/herramientas/optimizador-de-charms.css?v=2026-12-04">
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"WebApplication","name":"Optimizador de Charms","url":"https://royalcoins.cl/herramientas/optimizador-de-charms","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
+    </script>
+</head>
+<body class="rt-page">
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <img src="/img/logo.webp" alt="RoyalCoins" width="63" height="45" class="nav-logo me-2">
+                RoyalCoins
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="/">Inicio</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Comprar</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/#calculadora">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/comprar-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Vender</a>
+                        <ul class="dropdown-menu dropdown-menu-dark border-warning">
+                            <li><a class="dropdown-item" href="/vender-tibia-coins">Tibia Coins</a></li>
+                            <li><a class="dropdown-item" href="/vender-rubini-coins">Rubini Coins</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link active text-warning" href="/herramientas">Herramientas</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container rt-main">
+        <nav class="rt-breadcrumb" aria-label="Ruta">
+            <a href="/herramientas">Herramientas</a> <i class="bi bi-chevron-right small"></i> Optimizador de Charms
+        </nav>
+
+        <header class="rt-head">
+            <h1>Optimizador de Charms para RubinOT</h1>
+            <p class="rt-sub">Marca los charms que tienes y en qué tier, carga los monstruos de tu hunt y te decimos qué charm de daño poner en cada uno para sacarle el máximo, con el cálculo a la vista.</p>
+        </header>
+
+        <div class="row g-3">
+            <div class="col-lg-4">
+                <section class="rt-panel rt-sticky" aria-labelledby="tituloPj">
+                    <h2 class="rt-panel-title" id="tituloPj"><i class="bi bi-person"></i> Tu personaje</h2>
+                    <div class="row g-2">
+                        <div class="col-4">
+                            <label class="rt-label" for="level">Level</label>
+                            <input type="number" class="form-control" id="level" min="1" max="3000" inputmode="numeric">
+                        </div>
+                        <div class="col-4">
+                            <label class="rt-label" for="hp">Vida máx.</label>
+                            <input type="text" class="form-control" id="hp" inputmode="numeric" placeholder="ej. 2.500">
+                        </div>
+                        <div class="col-4">
+                            <label class="rt-label" for="mana">Maná máx.</label>
+                            <input type="text" class="form-control" id="mana" inputmode="numeric" placeholder="ej. 9.000">
+                        </div>
+                    </div>
+                    <p class="rt-note mt-1 mb-2">El level fija el tope de los charms elementales (2 × level). La vida y el maná solo se usan para Overpower y Overflux.</p>
+
+                    <label class="rt-label" for="limite">Charms activos a la vez</label>
+                    <select class="form-select mb-3" id="limite">
+                        <option value="2">2 (cuenta Free)</option>
+                        <option value="6">6 (cuenta Premium)</option>
+                        <option value="inf">Sin límite (Charm Expansion)</option>
+                    </select>
+
+                    <div class="rt-divider"></div>
+                    <h2 class="rt-panel-title"><i class="bi bi-gem"></i> Tus charms <span class="rt-panel-aside">tier</span></h2>
+                    <div id="misCharms" class="co-charms"><div class="rt-loading"><span class="spinner-border spinner-border-sm"></span></div></div>
+                    <div class="rt-gap mt-2">
+                        <button type="button" class="btn btn-sm btn-rt-outline" data-todos="3">Todos en III</button>
+                        <button type="button" class="btn btn-sm btn-rt-outline" data-todos="1">Todos en I</button>
+                        <button type="button" class="btn btn-sm btn-rt-outline" data-todos="0">Ninguno</button>
+                    </div>
+                    <p class="rt-note mt-2 mb-0">Carnage, Low Blow, Savage Blow, Dodge y Parry no entran al cálculo: dependen de cuántos monstruos juntas, de tu arma o del daño que recibes. Los ves en la lista de charms más abajo.</p>
+                </section>
+            </div>
+
+            <div class="col-lg-8">
+                <section class="rt-panel" aria-labelledby="tituloHunt">
+                    <h2 class="rt-panel-title" id="tituloHunt"><i class="bi bi-bug"></i> Monstruos de tu hunt <span class="rt-panel-aside" id="cuenta"></span></h2>
+
+                    <div class="rt-chips mb-3" id="modoCarga" role="group" aria-label="Cómo cargar monstruos">
+                        <button type="button" class="rt-chip" data-value="buscar"><i class="bi bi-search"></i> Buscar uno a uno</button>
+                        <button type="button" class="rt-chip" data-value="hunt"><i class="bi bi-compass"></i> Elegir una hunt</button>
+                        <button type="button" class="rt-chip" data-value="analyzer"><i class="bi bi-clipboard-data"></i> Pegar Hunt Analyzer</button>
+                    </div>
+
+                    <div data-modo="buscar">
+                        <label class="rt-label" for="buscar">Agregar monstruo</label>
+                        <div class="rt-search co-ac">
+                            <i class="bi bi-search"></i>
+                            <input type="search" class="form-control" id="buscar" placeholder="Escribe un monstruo, ej. Hydra" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugerencias" aria-autocomplete="list">
+                            <ul class="co-sug d-none" id="sugerencias" role="listbox"></ul>
+                        </div>
+                        <p class="rt-note mt-1 mb-0">Los bosses no aparecen: no tienen Bestiary, así que no llevan charms.</p>
+                    </div>
+
+                    <div data-modo="hunt" class="d-none">
+                        <label class="rt-label" for="hunt">Hunt</label>
+                        <div class="d-flex gap-2">
+                            <select class="form-select" id="hunt"><option value="">Cargando hunts…</option></select>
+                            <button type="button" class="btn btn-rt" id="cargarHunt">Cargar</button>
+                        </div>
+                        <p class="rt-note mt-1 mb-0">Reemplaza tu lista por los monstruos del lugar (sin bosses). Como no sabemos cuántos matas de cada uno, todos pesan igual hasta que pongas kills.</p>
+                    </div>
+
+                    <div data-modo="analyzer" class="d-none">
+                        <label class="rt-label" for="analyzer">Texto del Hunt Analyzer</label>
+                        <textarea class="form-control rt-mono" id="analyzer" rows="6" placeholder="Killed Monsters:&#10;  211x hellspawn&#10;  98x serpent spawn&#10;  40x medusa"></textarea>
+                        <div class="rt-gap mt-2">
+                            <button type="button" class="btn btn-rt" id="leerAnalyzer"><i class="bi bi-magic"></i> Leer kills</button>
+                            <span class="rt-note">En el cliente abre el Hunt Analyzer, copia la sesión y pégala completa: leemos la parte "Killed Monsters".</span>
+                        </div>
+                    </div>
+
+                    <div class="rt-divider"></div>
+                    <div id="lista"></div>
+                </section>
+
+                <section class="rt-panel" id="resultado" aria-live="polite">
+                    <div class="rt-loading"><span class="spinner-border spinner-border-sm"></span> Cargando datos…</div>
+                </section>
+            </div>
+        </div>
+
+        <section class="rt-panel mt-4" aria-labelledby="tituloLista">
+            <h2 class="rt-panel-title" id="tituloLista"><i class="bi bi-journal-text"></i> Lista de charms <span class="rt-panel-aside" id="reglasFuente"></span></h2>
+            <div id="reglas" class="mb-3"></div>
+            <div id="catalogo"><div class="rt-loading"><span class="spinner-border spinner-border-sm"></span></div></div>
+        </section>
+
+        <section class="rt-panel mt-4">
+            <h2 class="h4 text-warning">¿Cómo funciona?</h2>
+            <p>Desde el rework de charms del Winter Update 2024 hay charms <strong>Major</strong> (los de daño y defensa, que se pagan con Charm Points) y <strong>Minor</strong> (utilidad, con Minor Charm Echoes), cada uno con tres tiers. Cada criatura puede llevar un Major y un Minor a la vez, y un mismo charm no puede estar en dos criaturas. Con esas reglas armamos el reparto.</p>
+            <p>Para cada par criatura–charm calculamos el <strong>daño por activación</strong>: los charms elementales (Wound, Enflame, Freeze, Zap, Poison, Curse, Divine Wrath) hacen 5% de la vida máxima de la criatura, con tope de 2 veces tu level, y después se aplica el % de daño que esa criatura recibe del elemento (si es inmune, el charm no hace nada). Overpower usa el 5% de tu vida máxima y Overflux el 2,5% de tu maná máximo, con tope de 8% de la vida de la criatura, y no les afectan las resistencias. Multiplicado por la probabilidad de tu tier (5%, 10% u 11%) da el <strong>daño esperado por ataque</strong>.</p>
+            <p>Después lo ponderamos por <strong>cuántos golpes le das a cada criatura</strong>: kills × vida (si no pones kills, todas cuentan igual). Así, un charm vale más en el monstruo que más golpeas y que más vida tiene. El "aporte" es el daño extra que suma el charm, en promedio, por cada ataque que haces en la hunt. Con esa tabla buscamos el reparto que da el mayor aporte total con un emparejamiento óptimo (no es greedy: probamos el mejor reparto posible respetando tu límite de charms activos).</p>
+            <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
+            <p><strong>¿Por qué no me recomienda Poison en Hydra?</strong> Porque según TibiaWiki la Hydra recibe 0% de daño Earth: el charm se activaría, pero no le haría nada. Un charm de un elemento que el monstruo resiste vale menos aunque tengas ese charm en tier III.</p>
+            <p><strong>¿Qué significa el signo "?" en una celda?</strong> Que la wiki no trae el % de daño de ese elemento para esa criatura. Lo calculamos como si recibiera 100%, pero conviene revisar su ficha antes de gastar el charm.</p>
+            <p><strong>¿Overpower u Overflux conviene más que un charm elemental?</strong> Depende de tu vida o maná y de la vida del monstruo: en criaturas con mucha vida el tope de 8% casi no molesta y, si tienes mucha vida o maná, pueden ganarle a un elemental topado por tu level. Pon tus números y la tabla te lo muestra.</p>
+            <p><strong>¿Los valores son los de RubinOT?</strong> Usamos los valores de TibiaWiki, porque la wiki oficial de RubinOT no publica una tabla propia de charms. Si el servidor los cambia, la lógica sigue sirviendo para comparar.</p>
+        </section>
+
+        <section class="rt-cta">
+            <p><strong>¿Te faltan Charm Points o un buen set para la hunt?</strong> Compra Rubini Coins en pesos chilenos por transferencia y te llegan en minutos.</p>
+            <a href="/comprar-rubini-coins" class="btn btn-rt">Comprar Rubini Coins</a>
+        </section>
+
+        <p class="rt-credits">
+            Datos: <a href="https://tibia.fandom.com/wiki/Major_Charms" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA): charms, criaturas, resistencias y hunting places. La <a href="https://wiki.rubinot.com/pt-BR" target="_blank" rel="noopener">wiki oficial de RubinOT</a> no publica valores propios de charms. Actualizado: <span id="actualizado">2026-12-04</span>.
+            Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
+            RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
+        </p>
+    </main>
+
+    <footer class="py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1 text-secondary">© 2026 <span class="text-warning font-medieval">RoyalCoins</span></p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/56984278148" class="whatsapp-float" target="_blank" rel="noopener" title="Contáctanos por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/herramientas/comun.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/charms-motor.js?v=2026-12-04"></script>
+    <script src="/js/herramientas/optimizador-de-charms.js?v=2026-12-04"></script>
+</body>
+</html>
