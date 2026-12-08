@@ -68,6 +68,17 @@ input, select, textarea, .form-control, .form-select,
     color: var(--royal-gold) !important;
 }
 
+/* Íconos y separación del menú superior */
+.nav-icon {
+    margin-right: .45rem;
+    font-size: 1.1em;
+    color: var(--royal-gold);
+    vertical-align: -0.1em;
+}
+@media (min-width: 992px) {
+    .navbar-nav .nav-item + .nav-item { margin-left: 1rem; }
+}
+
 .btn-royal {
     background-color: var(--royal-blue);
     border-color: #1a337a;
