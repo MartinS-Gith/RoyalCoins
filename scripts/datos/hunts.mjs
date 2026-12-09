@@ -10,9 +10,12 @@
 // Coordenadas: {{Mapper Coords}} de "location" (o la primera de la página).
 //
 // Ajustes propios (ver spec docs/superpowers/specs/2026-12-08-guia-de-build-por-hunt-design.md):
-//   SEPARAR      hunts cuyas secciones piden otra build: cada sección listada sale como hunt propia
-//                ("<madre>-<sección>") y la madre queda con "partes" (y su lista completa, para las otras herramientas).
+//   SEPARAR      hunts cuyas secciones piden otra build: cada parte sale como hunt propia ("<madre>-<parte>")
+//                y la madre queda con "partes" (y su lista completa, para las otras herramientas). Una parte es el
+//                encabezado de la sección ("Fire Section" → "Fire") o { n, id?, secciones: [encabezados], lvl? }.
+//                Lista confirmada por Martin el 2026-12-09 (Asura Palace se dejó entera a propósito).
 //   EXCLUIR_SECCION  secciones de bosses/raras/eventos: sus criaturas van a "ocasionales" (fuera del análisis de la build).
+//   SOLO_SECCIONES   hunts donde solo cuentan esas secciones para la build; el resto va a "ocasionales".
 //   EXTRA        páginas sin {{Infobox Hunt}} que igual son hunts (Ingol), con su nivel puesto a mano.
 //   ZONAS        zona a la que pertenece cada área (Soul War, Rotten Blood, Gnomprona, Marapur) para buscar por zona.
 //   NIVEL_MANUAL nivel para hunts que no lo traen en la wiki (queda marcado "aprox").
@@ -36,9 +39,27 @@ const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const clave = (s) => String(s || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
 
+const regularDevoted = [
+    { n: 'Regular', secciones: ['Regular Creatures'] },
+    { n: 'Devoted', secciones: ['Devoted Creatures'], lvl: 1000 }
+];
 export const SEPARAR = {
-    'Secret Library': ['Fire Section', 'Energy Section', 'Ice Section', 'Earth Section']
+    'Secret Library': ['Fire Section', 'Energy Section', 'Ice Section', 'Earth Section'],
+    'Razachai': [
+        { n: 'Main area', secciones: ['Creatures in the main area'] },
+        { n: 'Sewers', secciones: ['Creatures in the sewers'] },
+        { n: 'Palace', secciones: ['Creatures in the palace'] }
+    ],
+    'Oramond Dungeon': [
+        { id: 'set-up-a', n: 'Set-up A: Golems', secciones: ['Set-up A'] },
+        { id: 'set-up-b', n: 'Set-up B: Minotaurs', secciones: ['Set-up B'] },
+        { id: 'set-up-c', n: 'Set-up C: Demons', secciones: ['Set-up C'] }
+    ],
+    'Radiant Skyhold': regularDevoted,
+    'Radiant Ascendancy': regularDevoted
 };
+/** Demon Forge: los 7 sellos son de la Inquisition Quest, no de la zona de caza. */
+export const SOLO_SECCIONES = { 'Demon Forge': ['Hunting areas'] };
 export const EXCLUIR_SECCION = /boss|summon|\brare\b|\braids?\b|special|and sometimes|\bevents?\b/i; // "Bog Raider Area" no es raid
 export const EXTRA = [{ titulo: 'Ingol', lvl: 300 }];
 export const ZONAS = {
@@ -47,7 +68,15 @@ export const ZONAS = {
     'Gnomprona': ['Monster Graveyard', 'Crystal Enigma', 'Sparkling Pools'],
     'Marapur': ['Temple of the Moon Goddess', 'Great Pearl Fan Reef']
 };
-export const NIVEL_MANUAL = {};
+/** Niveles estimados por la exp de las criaturas, aceptados por Martin el 2026-12-09. */
+export const NIVEL_MANUAL = {
+    'Jaded Roots': 650, 'Darklight Core': 650, 'Gloom Pillars': 650, 'Putrefactory': 650,
+    'Azzilon Castle': 350, 'Asura Citadel': 350, 'Crimson Court': 20,
+    'Radiant Skyhold': 800, 'Radiant Ascendancy': 800,
+    'Warzone 1': 200, 'Warzone 2': 250, 'Warzone 3': 300, 'Warzone 5': 200, 'Warzone 6': 100
+};
+const VOCS = ['knight', 'paladin', 'mage', 'monk'];
+const nivelTodos = (n) => Object.fromEntries(VOCS.map(v => [v, n]));
 
 /** Encabezados == x == del wikitexto, con su posición. */
 export function encabezados(txt) {
@@ -70,6 +99,9 @@ export function listasDe(txt) {
 
 /** "Fire Section" → "Fire" */
 export const seccionCorta = (n) => String(n).replace(/\bsection\b/i, '').replace(/\s+/g, ' ').trim();
+
+/** Normaliza una parte de SEPARAR: "Fire Section" → { n: 'Fire', secciones: ['Fire Section'] } */
+export const parteDe = (x) => typeof x === 'string' ? { n: seccionCorta(x), secciones: [x] } : x;
 
 function estrellas(p, num, palabra) {
     const n = entero(p[num] || p[num + 's']);
@@ -184,7 +216,7 @@ async function main() {
             if (v !== null && v > 0) { lvl[voc] = v; if (/\?/.test(p[campo])) aprox = true; }
         }
         const manual = h.extra ? h.extra.lvl : NIVEL_MANUAL[titulo];
-        if (manual) { for (const voc of ['knight', 'paladin', 'mage', 'monk']) lvl[voc] = manual; aprox = true; }
+        if (manual) { Object.assign(lvl, nivelTodos(manual)); aprox = true; }
         if (Object.keys(lvl).length) out.lvl = lvl;
         if (aprox) out.aprox = 1;
         if (zonaDe.has(titulo)) out.zona = zonaDe.get(titulo);
@@ -206,7 +238,9 @@ async function main() {
         out.criaturas = [...crit];
         if (bosses.size) out.bosses = [...bosses];
         // Criaturas que solo salen en secciones de bosses/raras/eventos: quedan en la lista, pero fuera del análisis
-        const normales = new Set(resueltas.filter(r => !EXCLUIR_SECCION.test(r.l.seccion)).flatMap(r => r.crit));
+        const solo = SOLO_SECCIONES[titulo];
+        const cuenta = (r) => solo ? solo.some(x => clave(x) === clave(r.l.seccion)) : !EXCLUIR_SECCION.test(r.l.seccion);
+        const normales = new Set(resueltas.filter(cuenta).flatMap(r => r.crit));
         const ocasionales = out.criaturas.filter(n => !normales.has(n));
         if (ocasionales.length && ocasionales.length < out.criaturas.length) { out.ocasionales = ocasionales; conOcasionales++; }
         const mapa = buscarCoords(p.location || '') || buscarCoords(txt);
@@ -217,17 +251,17 @@ async function main() {
         hunts.push(out);
 
         // Secciones que se separan en hunts propias
-        for (const sec of SEPARAR[titulo] || []) {
-            if (EXCLUIR_SECCION.test(sec)) continue;
-            const deSec = resueltas.filter(r => clave(r.l.seccion) === clave(sec));
+        for (const def of (SEPARAR[titulo] || []).map(parteDe)) {
+            if (def.secciones.some(x => EXCLUIR_SECCION.test(x))) continue;
+            const deSec = resueltas.filter(r => def.secciones.some(x => clave(x) === clave(r.l.seccion)));
             const critSec = [...new Set(deSec.flatMap(r => r.crit))];
-            if (!critSec.length) { log('  SEPARAR sin criaturas:', titulo, '→', sec); continue; }
-            const corta = seccionCorta(sec);
-            let idp = id + '-' + slug(corta);
+            if (!critSec.length) { log('  SEPARAR sin criaturas:', titulo, '→', def.n); continue; }
+            let idp = id + '-' + (def.id || slug(def.n));
             while (ids.has(idp)) idp += '-2';
             ids.add(idp);
-            const parte = { id: idp, n: `${nombre} (${corta})`, madre: id };
+            const parte = { id: idp, n: `${nombre} (${def.n})`, madre: id };
             for (const [k, v] of Object.entries(out)) if (!['id', 'n', 'criaturas', 'bosses', 'ocasionales'].includes(k)) parte[k] = v;
+            if (def.lvl) { parte.lvl = nivelTodos(def.lvl); parte.aprox = 1; }
             parte.criaturas = critSec;
             const bossSec = [...new Set(deSec.flatMap(r => r.bosses))];
             if (bossSec.length) parte.bosses = bossSec;
