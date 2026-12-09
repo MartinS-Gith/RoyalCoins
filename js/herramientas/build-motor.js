@@ -81,6 +81,142 @@
         return d ? d.prom : 100;
     }
 
+    /* ---------------- Spells de los mages ---------------- */
+    const ELEM_SPELLS = { sorcerer: ['fire', 'energy', 'death'], druid: ['ice', 'earth'] };
+
+    /** Elemento de los spells de ataque que más le duele a la hunt (null si la vocación no elige). */
+    function elementoSpells(an, voc) {
+        const els = ELEM_SPELLS[voc];
+        if (!els) return null;
+        let mejor = null;
+        for (const el of els) {
+            const pct = efectividad(an, el);
+            if (!mejor || pct > mejor.pct) mejor = { el, pct };
+        }
+        return mejor;
+    }
+
+    /** "magic level +4, ice magic level +1" → { ml: 4, ice: 1 } */
+    function bonusMagicos(atr) {
+        const out = { ml: 0 };
+        const re = /(?:\b(fire|ice|energy|earth|death|holy|healing)\s+)?magic level\s*([+-]\s*\d+)/gi;
+        let m;
+        while ((m = re.exec(String(atr || '')))) {
+            const v = parseInt(m[2].replace(/\s+/g, ''), 10);
+            if (m[1]) out[m[1].toLowerCase()] = (out[m[1].toLowerCase()] || 0) + v;
+            else out.ml += v;
+        }
+        return out;
+    }
+
+    /** "distance fighting +3" → 3 */
+    function bonusSkill(atr, skill) {
+        const m = String(atr || '').match(new RegExp(skill + '\\s*([+-]\\s*\\d+)', 'i'));
+        return m ? parseInt(m[1].replace(/\s+/g, ''), 10) : 0;
+    }
+
+    /* ---------------- Munición del paladin ---------------- */
+    /** Munición física de uso común por nivel requerido (TibiaWiki). Diamond Arrow pega en área. */
+    const MUNICION = {
+        arrow: [[0, 'Arrow'], [20, 'Sniper Arrow'], [30, 'Tarsal Arrow'], [40, 'Onyx Arrow'], [90, 'Crystalline Arrow'], [150, 'Diamond Arrow']],
+        bolt: [[0, 'Bolt'], [30, 'Piercing Bolt'], [55, 'Power Bolt'], [70, 'Drill Bolt'], [90, 'Prismatic Bolt'], [150, 'Spectral Bolt']]
+    };
+    const MUNICION_AREA = new Set(['Diamond Arrow']);
+
+    function municionPara(arma, level) {
+        const tipo = arma && (arma.sub === 'bow' ? 'arrow' : arma.sub === 'crossbow' ? 'bolt' : null);
+        if (!tipo) return null;
+        let elegida = null;
+        for (const [lvl, n] of MUNICION[tipo]) if (lvl <= (level || 0)) elegida = n;
+        return elegida;
+    }
+
+    /* ---------------- Arma ---------------- */
+    /**
+     * Mejores armas para la hunt según la vocación (top 4: [{ a, pts, ef }]).
+     * `armas` ya viene filtrada por vocación, nivel, tipo y manos (RTProficiency.armasPara).
+     *   knight:   daño efectivo = atk físico × %físico + atk elemental × %elemento (desempate: slots, luego nivel menor)
+     *   paladin:  el elemento lo pone la munición: nivel, slots y bonus de distance
+     *   mages:    bonus de magic level + magic level del elemento recomendado para sus spells
+     *   monk:     atk × % del elemento del bond
+     * Con ajuste a mano: `elementoArma` filtra (si hay armas de ese elemento) y `arma` va primera.
+     */
+    function elegirArma(an, o, armas, ajuste) {
+        const voc = o && o.vocacion;
+        const todas = armas || [];
+        let lista = todas.slice();
+        if (voc === 'paladin') lista = lista.filter(a => a.sub !== 'throw');
+        // Sin Life y Mana Leech un arma rinde mucho menos: si hay armas con slots de imbuement, solo esas
+        if (lista.some(a => a.imb > 0)) lista = lista.filter(a => a.imb > 0);
+        if (ajuste && ajuste.elementoArma) {
+            const del = lista.filter(a => (a.dano || a.bond || 'physical') === ajuste.elementoArma);
+            if (del.length) lista = del;
+        }
+
+        const es = elementoSpells(an, voc);
+        const puntuar = (a) => {
+            if (voc === 'paladin') return { a, pts: a.lvl || 0, ef: efectividad(an, 'physical') };
+            if (voc === 'sorcerer' || voc === 'druid') {
+                const b = bonusMagicos(a.atr);
+                return { a, pts: b.ml + (es ? b[es.el] || 0 : 0), ef: es ? es.pct : 100 };
+            }
+            if (voc === 'monk') {
+                const ef = efectividad(an, a.bond || 'physical');
+                return { a, pts: (a.atk || 0) * ef / 100, ef };
+            }
+            const efFis = efectividad(an, 'physical');
+            const efEl = a.dano && a.atkEl ? efectividad(an, a.dano) : null;
+            return {
+                a,
+                pts: (a.atk || 0) * efFis / 100 + (efEl === null ? 0 : a.atkEl * efEl / 100),
+                ef: efEl === null ? efFis : efEl
+            };
+        };
+        const orden = {
+            paladin: (x, y) => y.pts - x.pts || (y.a.imb || 0) - (x.a.imb || 0)
+                || bonusSkill(y.a.atr, 'distance fighting') - bonusSkill(x.a.atr, 'distance fighting'),
+            mage: (x, y) => y.pts - x.pts || (y.a.imb || 0) - (x.a.imb || 0) || (y.a.lvl || 0) - (x.a.lvl || 0),
+            knight: (x, y) => y.pts - x.pts || (y.a.imb || 0) - (x.a.imb || 0) || (x.a.lvl || 0) - (y.a.lvl || 0)
+        };
+        const cmp = voc === 'paladin' ? orden.paladin
+            : (voc === 'sorcerer' || voc === 'druid' || voc === 'monk') ? orden.mage : orden.knight;
+        let out = lista.map(puntuar).sort(cmp);
+
+        if (ajuste && ajuste.arma) {
+            const fija = todas.find(a => a.n === ajuste.arma);
+            if (fija) out = [puntuar(fija), ...out.filter(x => x.a.n !== fija.n)];
+        }
+        return out.slice(0, 4);
+    }
+
+    /* ---------------- Imbuement de daño del arma ---------------- */
+    const IMB_DANO = { fire: 'scorch', ice: 'frost', energy: 'electrify', earth: 'venom', death: 'reap' };
+
+    /**
+     * Imbuement para el slot de daño del arma (id de imbuements.json), o null si la vocación no lleva.
+     * Los de daño elemental convierten solo la parte FÍSICA del golpe, así que:
+     *   arma casi toda elemental (atk elemental >= físico) → Strike;
+     *   arma física → el elemento que más le duele a la hunt si supera a Physical; si no, Strike;
+     *   paladin con munición de área (Diamond Arrow) → Strike (no funcionan con ella);
+     *   monk: los fists solo aceptan Venom o Punch; con bond elemental no hay parte física → Punch.
+     */
+    function imbuementDano(an, arma, voc, level) {
+        if (!arma || voc === 'sorcerer' || voc === 'druid') return null;
+        const fis = efectividad(an, 'physical');
+        if (voc === 'monk') {
+            if (arma.bond && arma.bond !== 'physical') return 'punch';
+            return efectividad(an, 'earth') > fis ? 'venom' : 'punch';
+        }
+        if (arma.dano && arma.atkEl && arma.atkEl >= (arma.atk || 0)) return 'strike';
+        if (voc === 'paladin' && level && MUNICION_AREA.has(municionPara(arma, level))) return 'strike';
+        let mejor = null;
+        for (const el of Object.keys(IMB_DANO)) {
+            const pct = efectividad(an, el);
+            if (pct > fis && (!mejor || pct > mejor.pct)) mejor = { el, pct };
+        }
+        return mejor ? IMB_DANO[mejor.el] : 'strike';
+    }
+
     /* ---------------- Builds revisadas a mano ---------------- */
     function datosHunt(revisadas, huntId) {
         return (revisadas && revisadas.hunts && revisadas.hunts[huntId]) || null;
@@ -111,7 +247,8 @@
     }
 
     window.RTBuild = {
-        ELEMENTOS, TRAMOS, PESO_OCUR,
-        tramoDe, etiquetaTramo, analizar, efectividad, revision, ajustesPara
+        ELEMENTOS, TRAMOS, PESO_OCUR, ELEM_SPELLS, MUNICION, MUNICION_AREA, IMB_DANO,
+        tramoDe, etiquetaTramo, analizar, efectividad, revision, ajustesPara,
+        elementoSpells, bonusMagicos, municionPara, elegirArma, imbuementDano
     };
 })();
