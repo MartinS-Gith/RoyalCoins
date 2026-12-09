@@ -44,11 +44,11 @@ const BOUNTY = [
 const log = (...a) => console.log(...a);
 const limpiarNombre = (s) => textoPlano(s).replace(/\s+/g, ' ').trim();
 
-/** "110%" → 110 ; null si falta o la wiki lo marca como dudoso ("100%?", "100%<?", "?"). */
+/** "110%" → 110 ; los dudosos ("100%?", "100%<?", "100%+?") se aceptan como aproximados; null si falta o es solo "?". */
 function modificador(v) {
     if (v === undefined) return null;
     const s = String(v).trim();
-    const m = s.match(/^(-?\d+(?:\.\d+)?)\s*%?$/);
+    const m = s.match(/^(-?\d+(?:\.\d+)?)\s*%?\s*[<>+]?\s*\??$/);
     return m ? Math.round(parseFloat(m[1])) : null;
 }
 
@@ -156,6 +156,7 @@ async function main() {
         c.mod = mod;
         const ataca = elementosQueAtaca(p);
         if (ataca.length) c.ataca = ataca;
+        else if (!c.boss) { c.ataca = ['physical']; c.atacaSupuesto = 1; } // sin datos: todo monstruo pega cuerpo a cuerpo
         const bt = dificultadesBounty(c);
         if (bt.length) c.bt = bt;
         const loc = recortar(textoPlano(p.location || ''), 160);
