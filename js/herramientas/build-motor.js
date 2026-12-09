@@ -217,6 +217,38 @@
         return mejor ? IMB_DANO[mejor.el] : 'strike';
     }
 
+    /* ---------------- Reglas compartidas con la Guía y el reporte de revisión ---------------- */
+    /** Nivel recomendado de la hunt para la vocación (mages usan el de mage; monk el suyo o el de knight). */
+    function nivelHunt(h, voc) {
+        if (!h || !h.lvl) return null;
+        if (voc === 'sorcerer' || voc === 'druid') return h.lvl.mage || null;
+        if (voc === 'monk') return h.lvl.monk || h.lvl.knight || null;
+        return h.lvl[voc] || null;
+    }
+
+    /**
+     * Opciones para RTEquipo.recomendar (sin items ni fijos):
+     * protege contra lo que más pega (hasta 3 elementos usados por >= 25% de la hunt);
+     * solo → equilibrio; party → el knight protección (bloquea) y el resto ofensiva.
+     */
+    function opcionesEquipo(an, o, arma) {
+        const els = an.recibido.filter(r => r.pct >= 0.25).slice(0, 3).map(r => r.el);
+        return {
+            vocacion: o.vocacion,
+            level: o.level,
+            elementos: els.length ? els : ['physical'],
+            prioridad: o.modo === 'party' ? (o.vocacion === 'knight' ? 'proteccion' : 'ofensiva') : 'equilibrio',
+            arma: o.vocacion === 'knight' ? (o.tipo || null) : null,
+            mano: o.vocacion === 'paladin' ? (arma && arma.manos === 1 ? 'shield' : 'quiver') : null
+        };
+    }
+
+    /** Elementos que pegan en la hunt (aparte de Physical), del más usado al menos: para imbuements de protección. */
+    const PROTEGIBLES = ['fire', 'ice', 'energy', 'earth', 'death', 'holy'];
+    function protecciones(an) {
+        return an.recibido.filter(r => PROTEGIBLES.includes(r.el)).map(r => r.el);
+    }
+
     /* ---------------- Builds revisadas a mano ---------------- */
     function datosHunt(revisadas, huntId) {
         return (revisadas && revisadas.hunts && revisadas.hunts[huntId]) || null;
@@ -249,6 +281,7 @@
     window.RTBuild = {
         ELEMENTOS, TRAMOS, PESO_OCUR, ELEM_SPELLS, MUNICION, MUNICION_AREA, IMB_DANO,
         tramoDe, etiquetaTramo, analizar, efectividad, revision, ajustesPara,
-        elementoSpells, bonusMagicos, municionPara, elegirArma, imbuementDano
+        elementoSpells, bonusMagicos, municionPara, elegirArma, imbuementDano,
+        nivelHunt, opcionesEquipo, protecciones
     };
 })();

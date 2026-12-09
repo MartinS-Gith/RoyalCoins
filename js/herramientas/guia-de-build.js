@@ -45,12 +45,7 @@
     }
 
     /* ---------------- Hunts ---------------- */
-    function lvlHunt(h, voc) {
-        if (!h.lvl) return null;
-        if (voc === 'sorcerer' || voc === 'druid') return h.lvl.mage || null;
-        if (voc === 'monk') return h.lvl.monk || h.lvl.knight || null;
-        return h.lvl[voc] || null;
-    }
+    const lvlHunt = (h, voc) => B.nivelHunt(h, voc);
     /** Último level del tramo elegido (600 → 649; 2000 → sin tope). */
     const finTramo = () => (estado.l >= B.TRAMOS[B.TRAMOS.length - 1] ? Infinity : estado.l < 50 ? 49 : estado.l + 49);
     /* Las hunts separadas por sección se listan por sus partes, no por la hunt madre */
@@ -100,27 +95,17 @@
     const elementoArma = (a) => (a.dano && (a.atkEl || a.tipo === 'wand' || a.tipo === 'rod') ? a.dano : a.bond || 'physical');
 
     /* ---------------- Equipo ---------------- */
-    function prioridad() {
-        if (estado.m === 'solo') return 'equilibrio';
-        return estado.v === 'knight' ? 'proteccion' : 'ofensiva';
-    }
-    function elementosEquipo(an) {
-        const els = an.recibido.filter(r => r.pct >= 0.25).slice(0, 3).map(r => r.el);
-        return els.length ? els : ['physical'];
-    }
+    /* Prioridad, elementos a proteger y mano izquierda: reglas de RTBuild.opcionesEquipo (las mismas del reporte de revisión) */
     function equipo(an, arma, ajuste) {
-        return RTEquipo.recomendar({
-            fijos: ajuste.piezas,
-            vocacion: estado.v, level: estado.l, elementos: elementosEquipo(an), prioridad: prioridad(),
-            items: D.equipo.items, arma: estado.v === 'knight' ? estado.a : null,
-            mano: estado.v === 'paladin' ? (arma && arma.manos === 1 ? 'shield' : 'quiver') : null, top: 3
-        });
+        return RTEquipo.recomendar(Object.assign(
+            B.opcionesEquipo(an, { vocacion: estado.v, level: estado.l, modo: estado.m, tipo: estado.a }, arma),
+            { items: D.equipo.items, fijos: ajuste.piezas, top: 3 }));
     }
 
     /* ---------------- Imbuements ---------------- */
     function imbuements(an, arma, eq) {
         const imb = (id) => D.imbuements.imbuements.find(i => i.id === id);
-        const protMejor = an.recibido.filter(r => r.el !== 'physical' && IMB_PROT[r.el]);
+        const protMejor = B.protecciones(an).map(el => ({ el }));
         const filas = [];
         const agregar = (pieza, nombrePieza, slots, ids, porque) => {
             const usados = ids.filter(Boolean).slice(0, slots).map(imb).filter(Boolean);

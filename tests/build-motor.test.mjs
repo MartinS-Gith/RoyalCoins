@@ -168,3 +168,30 @@ test('imbuement de daño', () => {
     assert.equal(B.imbuementDano(an, ARMA('Grand Sanguine Coil'), 'sorcerer'), null);
     assert.equal(B.imbuementDano(an, null, 'knight'), null);
 });
+
+/* ---------- Task 9: reglas compartidas por la Guía y el reporte de revisión ---------- */
+
+test('nivelHunt por vocación', () => {
+    const h = { lvl: { knight: 100, paladin: 90, mage: 80 } };
+    assert.equal(B.nivelHunt(h, 'knight'), 100);
+    assert.equal(B.nivelHunt(h, 'druid'), 80);
+    assert.equal(B.nivelHunt(h, 'monk'), 100); // sin dato de monk: el de knight
+    assert.equal(B.nivelHunt({ lvl: { knight: 100, monk: 120 } }, 'monk'), 120);
+    assert.equal(B.nivelHunt({}, 'knight'), null);
+});
+
+test('opciones de equipo según vocación y modo', () => {
+    const an = { recibido: [{ el: 'fire', pct: 1 }, { el: 'death', pct: 0.6 }, { el: 'physical', pct: 0.5 }, { el: 'ice', pct: 0.3 }, { el: 'earth', pct: 0.1 }] };
+    assert.deepEqual(plano(B.opcionesEquipo(an, { vocacion: 'knight', level: 600, modo: 'party', tipo: 'axe' }, null)),
+        { vocacion: 'knight', level: 600, elementos: ['fire', 'death', 'physical'], prioridad: 'proteccion', arma: 'axe', mano: null });
+    assert.equal(B.opcionesEquipo(an, { vocacion: 'druid', level: 600, modo: 'party' }).prioridad, 'ofensiva');
+    assert.equal(B.opcionesEquipo(an, { vocacion: 'druid', level: 600, modo: 'solo' }).prioridad, 'equilibrio');
+    assert.equal(B.opcionesEquipo(an, { vocacion: 'paladin', level: 600, modo: 'solo' }, { manos: 2 }).mano, 'quiver');
+    assert.equal(B.opcionesEquipo(an, { vocacion: 'paladin', level: 600, modo: 'solo' }, { manos: 1 }).mano, 'shield');
+    assert.deepEqual(plano(B.opcionesEquipo({ recibido: [] }, { vocacion: 'monk', level: 8, modo: 'solo' }).elementos), ['physical']);
+});
+
+test('protecciones: lo que pega aparte de Physical, en orden', () => {
+    const an = { recibido: [{ el: 'physical', pct: 1 }, { el: 'fire', pct: 0.8 }, { el: 'death', pct: 0.4 }] };
+    assert.deepEqual(plano(B.protecciones(an)), ['fire', 'death']);
+});
