@@ -1,6 +1,6 @@
 const LOCAL_CONFIG_SELL = {
     //Precio base en BRL por coin (Compra)
-    baseBuyPricePerCoinBRL: 0.076 
+    baseBuyPricePerCoinBRL: 0.072 
 };
 
 let exchangeRates = {};
