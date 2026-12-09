@@ -329,7 +329,15 @@ async function main() {
         const def = num(p.defense); if (def) a.def = def;
         const clase = num(p.upgradeclass); if (clase) a.clase = clase;
         const imb = num(p.imbueslots); if (imb) a.imb = imb;
+        // Daño elemental de melee/distancia: "attack = 7, death_attack = 45" → atk 7 físico + 45 de muerte.
+        // Las wands/rods traen damagetype, que manda si existe.
+        for (const el of ['fire', 'ice', 'energy', 'earth', 'death', 'holy']) {
+            const n = num(p[el + '_attack']);
+            if (n) { a.dano = el; a.atkEl = n; break; }
+        }
         if (p.damagetype) a.dano = sinMarcado(p.damagetype).toLowerCase();
+        // Armas de monk: elemento al que está ligado el daño del arma (Physical/Earth/Energy)
+        if (p.elementalbond && sinMarcado(p.elementalbond).trim()) a.bond = sinMarcado(p.elementalbond).trim().toLowerCase();
         if (p.attrib && p.attrib !== '--') a.atr = sinMarcado(p.attrib);
         armas.push(a);
 
