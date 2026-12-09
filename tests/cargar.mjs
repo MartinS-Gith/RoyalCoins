@@ -20,3 +20,7 @@ export function cargarMotor(rutaRelativa, global, extras = {}) {
 export function leerDatos(nombre) {
     return JSON.parse(fs.readFileSync(path.join(RAIZ, 'data', 'herramientas', nombre + '.json'), 'utf8'));
 }
+
+/** Copia simple (JSON) de un valor creado dentro del vm, para compararlo con deepEqual estricto
+    (los objetos del vm tienen otro Object.prototype y deepStrictEqual los da por distintos). */
+export const plano = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)));
