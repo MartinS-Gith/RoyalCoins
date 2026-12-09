@@ -28,7 +28,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=MedievalSharp&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/css/style.css?v=2026-12-08">
     <link rel="stylesheet" href="/css/herramientas.css">
-    <link rel="stylesheet" href="/css/herramientas/guia-de-build.css?v=2026-12-04">
+    <link rel="stylesheet" href="/css/herramientas/guia-de-build.css?v=2026-12-09">
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebApplication","name":"Guía de Build RubinOT","url":"https://royalcoins.cl/herramientas/guia-de-build","applicationCategory":"GameApplication","operatingSystem":"Web","inLanguage":"es","offers":{"@type":"Offer","price":"0","priceCurrency":"CLP"},"isPartOf":{"@id":"https://royalcoins.cl/#sitio"}}
     </script>
@@ -109,7 +109,8 @@
                     </div>
 
                     <label class="rt-label" for="level">2 · Level</label>
-                    <input type="number" class="form-control mb-3" id="level" min="8" max="3000" inputmode="numeric" value="150">
+                    <select class="form-select mb-1" id="level"><option value="150">150–199</option></select>
+                    <p class="rt-note mb-3">Elige el tramo donde está tu level: con level 623, elige 600–649.</p>
 
                     <span class="rt-label">3 · ¿Solo o en party?</span>
                     <div class="rt-chips mb-3" id="modo">
@@ -136,17 +137,18 @@
 
         <section class="rt-panel mt-4">
             <h2 class="h4 text-warning">¿Cómo funciona?</h2>
-            <p>La guía junta en una sola página lo que hacen las otras herramientas. Partimos por la hunt: miramos los monstruos que viven ahí según TibiaWiki, qué elemento les duele más (el promedio del % de daño que reciben) y con qué elementos te atacan. Con eso decidimos el resto.</p>
+            <p>La guía junta en una sola página lo que hacen las otras herramientas. Partimos por la hunt: miramos los monstruos que viven ahí según TibiaWiki, qué elemento les duele más (el promedio del % de daño que reciben, donde los monstruos comunes pesan más que los raros, y sin contar bosses) y con qué elementos te atacan. Con eso decidimos el resto. Las hunts con secciones muy distintas (como Secret Library, con sus zonas de fuego, hielo, energía y tierra) tienen una build por sección.</p>
             <ul>
                 <li><strong>Equipo:</strong> usamos el puntaje de la <a href="/herramientas/guia-de-equipamiento">Guía de Equipamiento</a> con los elementos que te pegan en la hunt. Si vas solo, el puntaje pesa igual defensa y ataque; en party, el knight va a Protección (es quien bloquea) y el resto a Ofensiva.</li>
-                <li><strong>Arma:</strong> entre las que puedes usar por vocación y level, gana la que da más "level del arma × % de daño que reciben los monstruos del elemento del arma". Así una wand de Ice de menos level puede ganarle a una de Fire si la hunt es de dragones.</li>
-                <li><strong>Imbuements:</strong> reglas simples y conocidas: Vampirism y Void para el sustain, el imbuement de daño del elemento que más le duele a la hunt (si le duele más que Physical), el de skill en el casco y protección contra el elemento que más te pega en la armadura y el escudo. Solo usamos los slots que de verdad tiene cada pieza.</li>
+                <li><strong>Arma:</strong> depende de tu vocación. Knight: gana la que más daño le hace a los monstruos de la hunt (ataque físico y elemental, cada uno por el % que reciben). Paladin: el elemento lo pone la munición, así que va el arco o ballesta de más level, más una munición recomendada para tu tramo. Sorcerer y druid: tu daño sale de los spells, así que va la wand o rod con más magic level, y te decimos con qué elemento atacar. Monk: ataque del arma × % del elemento de su Elemental Bond.</li>
+                <li><strong>Imbuements:</strong> reglas simples y conocidas: Vampirism y Void para el sustain; de daño, el del elemento que más le duele a la hunt si le duele más que Physical (esos imbuements convierten solo la parte física del golpe, así que en un arma elemental o con munición de área conviene Strike); el de skill en el casco y protección contra el elemento que más te pega en la armadura y el escudo. Solo usamos los slots que de verdad tiene cada pieza.</li>
                 <li><strong>Charms, Wheel y Proficiency:</strong> los charms salen del <a href="/herramientas/optimizador-de-charms">Optimizador de Charms</a>; de la Wheel te mostramos cuántos puntos tienes y hasta qué etapa de cada Revelation Perk llegas; y del arma elegida, cuántos niveles de Weapon Proficiency tiene.</li>
             </ul>
             <h3 class="h5 text-warning mt-3">Preguntas frecuentes</h3>
             <p><strong>¿Es la mejor build posible?</strong> Es un buen punto de partida armado con reglas que puedes revisar. Tu estilo de juego, tu presupuesto y lo que ya tienes importan: por eso cada sección tiene un botón para abrir la herramienta completa y ajustar a mano.</p>
             <p><strong>¿Sirve para RubinOT o es de Tibia global?</strong> Los datos de monstruos, items e imbuements vienen de TibiaWiki, que describe Tibia global. RubinOT usa casi todo igual, pero tiene sistemas propios (Ascension, Daily Exercise Weapon, Linked Tasks). Si algo no calza en el servidor, avísanos por WhatsApp.</p>
-            <p><strong>¿Puedo compartir mi build?</strong> Sí. El botón "Copiar link" guarda vocación, level, modo y hunt en el link, y quien lo abra ve la misma build.</p>
+            <p><strong>¿Por qué elijo un tramo y no mi level exacto?</strong> Porque la build cambia poco dentro de 50 niveles, y así cada tramo puede revisarse a mano. Las builds con la marca "Revisada a mano" las revisamos hunt por hunt, en todos sus tramos, para cada vocación.</p>
+            <p><strong>¿Puedo compartir mi build?</strong> Sí. El botón "Copiar link" guarda vocación, tramo de level, modo y hunt en el link, y quien lo abra ve la misma build.</p>
         </section>
 
         <section class="rt-cta">
@@ -156,7 +158,7 @@
 
         <p class="rt-credits">
             Datos de monstruos, hunts, items, imbuements, charms, Wheel of Destiny y Weapon Proficiency: <a href="https://tibia.fandom.com" target="_blank" rel="noopener">TibiaWiki</a> (CC BY-SA)
-            y la <a href="https://wiki.rubinot.com/pt-BR" target="_blank" rel="noopener">wiki oficial de RubinOT</a>. Layout de la Wheel: <a href="https://github.com/opentibiabr/canary" target="_blank" rel="noopener">Canary</a>. Actualizado: 2026-12-04.
+            y la <a href="https://wiki.rubinot.com/pt-BR" target="_blank" rel="noopener">wiki oficial de RubinOT</a>. Layout de la Wheel: <a href="https://github.com/opentibiabr/canary" target="_blank" rel="noopener">Canary</a>. Actualizado: 2026-12-09.
             Inspirado en las Tibia Tools de <a href="https://www.bredworld.com.br/tools" target="_blank" rel="noopener">Bred World</a>.
             RubinOT y Tibia son marcas de sus dueños; RoyalCoins no está afiliado a ellos.
         </p>
@@ -178,6 +180,7 @@
     <script src="/js/herramientas/proficiency-motor.js?v=2026-12-04"></script>
     <script src="/js/herramientas/wheel-motor.js?v=2026-12-04"></script>
     <script src="/js/herramientas/charms-motor.js?v=2026-12-04"></script>
-    <script src="/js/herramientas/guia-de-build.js?v=2026-12-04c"></script>
+    <script src="/js/herramientas/build-motor.js?v=2026-12-09"></script>
+    <script src="/js/herramientas/guia-de-build.js?v=2026-12-09"></script>
 </body>
 </html>

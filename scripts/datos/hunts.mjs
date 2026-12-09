@@ -260,7 +260,7 @@ async function main() {
             while (ids.has(idp)) idp += '-2';
             ids.add(idp);
             const parte = { id: idp, n: `${nombre} (${def.n})`, madre: id };
-            for (const [k, v] of Object.entries(out)) if (!['id', 'n', 'criaturas', 'bosses', 'ocasionales'].includes(k)) parte[k] = v;
+            for (const [k, v] of Object.entries(out)) if (!['id', 'n', 'criaturas', 'bosses', 'ocasionales', 'partes'].includes(k)) parte[k] = v;
             if (def.lvl) { parte.lvl = nivelTodos(def.lvl); parte.aprox = 1; }
             parte.criaturas = critSec;
             const bossSec = [...new Set(deSec.flatMap(r => r.bosses))];

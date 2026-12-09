@@ -92,3 +92,8 @@ test('niveles puestos a mano', () => {
         assert.equal(H.get(id).aprox, 1, id);
     }
 });
+
+test('las partes no heredan "partes" de la madre', () => {
+    const conPartes = [...H.values()].filter(h => h.madre && h.partes).map(h => h.id);
+    assert.deepEqual(conPartes, []);
+});

@@ -1,9 +1,10 @@
 /* =========================================================
    Guía de Build — junta las otras herramientas para una hunt.
-   Usa: RT (comun.js), RTEquipo (equipo-motor.js), RTProficiency (proficiency-motor.js),
-        RTWheel (wheel-motor.js) y RTCharms (charms-motor.js, si está cargado).
-   Datos: hunts, criaturas, equipo, imbuements (+ los que cargan los motores).
+   Usa: RT (comun.js), RTBuild (build-motor.js: tramos, análisis, arma), RTEquipo (equipo-motor.js),
+        RTProficiency (proficiency-motor.js), RTWheel (wheel-motor.js) y RTCharms (charms-motor.js, si está cargado).
+   Datos: hunts, criaturas, equipo, imbuements, builds-revisadas (+ los que cargan los motores).
    Acepta ?hunt=<id> (desde el Buscador de Hunts y Spots para Tasks) y #c=... (link compartido).
+   El level se elige por tramos de 50 (8, 50, 100…); estado.l guarda el inicio del tramo.
    ========================================================= */
 (function () {
     'use strict';
@@ -11,16 +12,15 @@
     const $ = (s) => document.querySelector(s);
     const STORE_KEY = 'guia-build';
     const ELEMENTOS = ['physical', 'fire', 'ice', 'energy', 'earth', 'death', 'holy'];
-    const ELEM_DANO = ['fire', 'ice', 'energy', 'earth', 'death'];
 
     /* Imbuement según elemento (ids de imbuements.json) */
-    const IMB_DANO = { fire: 'scorch', ice: 'frost', energy: 'electrify', earth: 'venom', death: 'reap' };
     const IMB_PROT = { fire: 'dragon-hide', ice: 'quara-scale', energy: 'cloud-fabric', earth: 'snake-skin', death: 'lich-shroud', holy: 'demon-presence' };
     const IMB_SKILL = { sword: 'slash', axe: 'chop', club: 'bash', distance: 'precision', wand: 'epiphany', rod: 'epiphany', fist: 'punch' };
 
     /* Skill principal en la Calculadora de Skills */
     const SKILL_CALC = { knight: 'melee', paladin: 'distance', sorcerer: 'magic', druid: 'magic', monk: 'fist' };
 
+    const B = window.RTBuild;
     let D = {};            // datos cargados
     let CRI = new Map();   // nombre → criatura
     const params = new URLSearchParams(location.search);
@@ -33,7 +33,7 @@
         const s = Object.assign({}, def, RT.store.get(STORE_KEY, {}), compartido || {});
         if (params.get('hunt')) s.h = params.get('hunt');
         if (!RT.vocacion(s.v)) s.v = def.v;
-        s.l = Math.max(8, Math.min(3000, parseInt(s.l, 10) || def.l));
+        s.l = B.tramoDe(s.l);  // links y datos guardados con otro level (623) caen en su tramo (600)
         if (!['solo', 'party'].includes(s.m)) s.m = 'solo';
         if (!['sword', 'axe', 'club'].includes(s.a)) s.a = 'sword';
         return s;
@@ -51,17 +51,21 @@
         if (voc === 'monk') return h.lvl.monk || h.lvl.knight || null;
         return h.lvl[voc] || null;
     }
+    /** Último level del tramo elegido (600 → 649; 2000 → sin tope). */
+    const finTramo = () => (estado.l >= B.TRAMOS[B.TRAMOS.length - 1] ? Infinity : estado.l < 50 ? 49 : estado.l + 49);
+    /* Las hunts separadas por sección se listan por sus partes, no por la hunt madre */
+    const elegibles = () => D.hunts.filter(h => !h.partes);
     function huntsSugeridas() {
         const l = estado.l;
-        return D.hunts
+        return elegibles()
             .map(h => ({ h, lv: lvlHunt(h, estado.v) }))
-            .filter(x => x.lv && x.lv <= l && x.lv >= Math.floor(l * 0.5))
+            .filter(x => x.lv && x.lv <= finTramo() && x.lv >= Math.floor(l * 0.5))
             .sort((a, b) => b.lv - a.lv || (b.h.exp || 0) - (a.h.exp || 0));
     }
     function buscarHunts(q) {
         const t = RT.norm(q);
-        return D.hunts
-            .filter(h => RT.norm(h.n).includes(t) || RT.norm(h.ciudad || '').includes(t) || h.criaturas.some(c => RT.norm(c).includes(t)))
+        return elegibles()
+            .filter(h => RT.norm(h.n).includes(t) || RT.norm(h.zona || '').includes(t) || RT.norm(h.ciudad || '').includes(t) || h.criaturas.some(c => RT.norm(c).includes(t)))
             .map(h => ({ h, lv: lvlHunt(h, estado.v) }))
             .sort((a, b) => (a.lv || 9999) - (b.lv || 9999));
     }
@@ -70,7 +74,7 @@
         const lista = q.length >= 2 ? buscarHunts(q) : huntsSugeridas();
         $('#notaHunts').textContent = q.length >= 2
             ? `${lista.length} hunts con "${q}".`
-            : `Hunts con nivel recomendado entre ${RT.fmt(Math.floor(estado.l * 0.5))} y ${RT.fmt(estado.l)} para ${RT.vocacion(estado.v).nombre} (${lista.length}).`;
+            : `Hunts con nivel recomendado entre ${RT.fmt(Math.floor(estado.l * 0.5))} y ${finTramo() === Infinity ? 'más' : RT.fmt(finTramo())} para ${RT.vocacion(estado.v).nombre} (${lista.length}).`;
         if (!lista.length) {
             $('#listaHunts').innerHTML = '<div class="rt-empty py-3">No hay hunts. Prueba con otro level o búscala por nombre.</div>';
             return;
@@ -78,46 +82,22 @@
         $('#listaHunts').innerHTML = lista.slice(0, 60).map(({ h, lv }) => `
             <button type="button" class="gb-hunt${h.id === estado.h ? ' active' : ''}" data-hunt="${RT.esc(h.id)}" role="option" aria-selected="${h.id === estado.h}">
                 <span class="gb-hunt-n">${RT.esc(h.n)}</span>
-                <span class="gb-hunt-m">${RT.esc(h.ciudad || '–')}${lv ? ' · lvl ' + RT.fmt(lv) : ''}${h.exp ? ' · exp ' + '★'.repeat(h.exp) : ''}</span>
+                <span class="gb-hunt-m">${h.zona ? RT.esc(h.zona) + ' · ' : ''}${RT.esc(h.ciudad || '–')}${lv ? ' · lvl ' + (h.aprox ? '~' : '') + RT.fmt(lv) : ''}${h.exp ? ' · exp ' + '★'.repeat(h.exp) : ''}</span>
             </button>`).join('');
     }
 
-    /* ---------------- Análisis de la hunt ---------------- */
-    function analizar(h) {
-        const cs = h.criaturas.map(n => CRI.get(n)).filter(Boolean);
-        const debil = {};
-        ELEMENTOS.forEach(el => {
-            const vals = cs.map(c => c.mod && c.mod[el]).filter(v => typeof v === 'number');
-            debil[el] = vals.length ? { prom: vals.reduce((s, v) => s + v, 0) / vals.length, n: vals.length } : null;
-        });
-        const ataque = {};
-        cs.forEach(c => (c.ataca || []).forEach(el => { if (ELEMENTOS.includes(el)) ataque[el] = (ataque[el] || 0) + 1; }));
-        const recibido = Object.keys(ataque).map(el => ({ el, pct: ataque[el] / Math.max(1, cs.length) }))
-            .sort((a, b) => b.pct - a.pct);
-        const ranking = ELEMENTOS.filter(el => debil[el] && debil[el].n >= Math.ceil(cs.length / 2))
-            .sort((a, b) => debil[b].prom - debil[a].prom);
-        return { cs, debil, recibido, mejor: ranking[0] || 'physical', ranking };
+    /* ---------------- Análisis y arma (RTBuild) ---------------- */
+    /** Correcciones a mano (builds-revisadas.json) para la hunt, vocación, tramo y tipo de arma actuales. */
+    function ajusteActual(h) {
+        return B.ajustesPara(D.revisadas, h.id, estado.v, estado.l, estado.v === 'knight' ? estado.a : undefined);
     }
-
-    /* ---------------- Arma ---------------- */
-    function elegirArma(an) {
-        const P = window.RTProficiency;
+    function elegirArma(an, ajuste) {
         const opts = { level: estado.l };
         if (estado.v === 'knight') { opts.tipo = estado.a; opts.manos = 1; }
-        let lista = P.armasPara(estado.v, opts);
-        if (estado.v === 'paladin') lista = lista.filter(a => a.sub !== 'throw');
-        // Sin Life y Mana Leech un arma rinde mucho menos: si hay armas con slots de imbuement, solo esas
-        if (lista.some(a => a.imb > 0)) lista = lista.filter(a => a.imb > 0);
-        const efect = (a) => {
-            const el = a.dano || 'physical';
-            const d = an.debil[el];
-            return d ? d.prom : 100;
-        };
-        const puntaje = (a) => (a.lvl || Math.max(1, Math.round((a.atk || 10) / 2))) * efect(a) / 100;
-        return lista.map(a => ({ a, ef: efect(a), pts: puntaje(a) }))
-            .sort((x, y) => y.pts - x.pts || (y.a.imb || 0) - (x.a.imb || 0) || (y.a.atk || 0) - (x.a.atk || 0))
-            .slice(0, 4);
+        return B.elegirArma(an, { vocacion: estado.v, level: estado.l, tipo: opts.tipo }, RTProficiency.armasPara(estado.v, opts), ajuste);
     }
+    /** Elemento con que pega el arma: el elemental si lo tiene, el del bond (monk) o físico. */
+    const elementoArma = (a) => (a.dano && (a.atkEl || a.tipo === 'wand' || a.tipo === 'rod') ? a.dano : a.bond || 'physical');
 
     /* ---------------- Equipo ---------------- */
     function prioridad() {
@@ -128,8 +108,9 @@
         const els = an.recibido.filter(r => r.pct >= 0.25).slice(0, 3).map(r => r.el);
         return els.length ? els : ['physical'];
     }
-    function equipo(an, arma) {
+    function equipo(an, arma, ajuste) {
         return RTEquipo.recomendar({
+            fijos: ajuste.piezas,
             vocacion: estado.v, level: estado.l, elementos: elementosEquipo(an), prioridad: prioridad(),
             items: D.equipo.items, arma: estado.v === 'knight' ? estado.a : null,
             mano: estado.v === 'paladin' ? (arma && arma.manos === 1 ? 'shield' : 'quiver') : null, top: 3
@@ -145,19 +126,15 @@
             const usados = ids.filter(Boolean).slice(0, slots).map(imb).filter(Boolean);
             filas.push({ pieza, nombrePieza, slots, usados, porque });
         };
-        // Arma
+        // Arma: sustain (Vampirism/Void) y luego el de daño que calcula el motor
         if (arma) {
             const slots = arma.imb || 0;
-            let ids;
-            if (estado.v === 'sorcerer' || estado.v === 'druid') ids = ['void', 'vampirism', 'strike'];
-            else if (estado.v === 'monk') ids = ['vampirism', 'void', (an.debil.earth && an.debil.physical && an.debil.earth.prom > an.debil.physical.prom) ? 'venom' : 'punch'];
-            else {
-                const el = an.ranking.find(e => ELEM_DANO.includes(e));
-                const fis = an.debil.physical ? an.debil.physical.prom : 100;
-                const dano = el && an.debil[el].prom > fis ? IMB_DANO[el] : 'strike';
-                ids = ['vampirism', 'void', dano];
+            if (estado.v === 'sorcerer' || estado.v === 'druid') {
+                agregar('arma', arma.n, slots, ['void', 'vampirism', 'strike'], 'Mana Leech y Life Leech para el sustain, y Strike (crítico) si tu arma tiene un tercer slot.');
+            } else {
+                const dano = B.imbuementDano(an, arma, estado.v, estado.l);
+                agregar('arma', arma.n, slots, ['vampirism', 'void', dano], 'Sustain (Vampirism/Void) y luego daño: ' + porqueDano(an, arma, dano));
             }
-            agregar('arma', arma.n, slots, ids, 'Sustain (Vampirism/Void) y luego daño: el elemento que más le duele a la hunt si supera a Physical; si no, Strike.');
         }
         const pieza = (slot) => eq.set[slot] && eq.set[slot].item;
         const helm = pieza('helmet');
@@ -179,6 +156,22 @@
         const boots = pieza('boots');
         if (boots) agregar('boots', boots.n, boots.imb || 0, ['swiftness'], 'Speed para moverte y escapar.');
         return filas;
+    }
+
+    /** Explica el imbuement de daño del arma (knight, paladin, monk). */
+    function porqueDano(an, arma, dano) {
+        const pct = (el) => Math.round(B.efectividad(an, el)) + '%';
+        const el = Object.keys(B.IMB_DANO).find(k => B.IMB_DANO[k] === dano);
+        if (estado.v === 'monk') {
+            if (dano === 'venom') return `Venom, porque Earth le duele a esta hunt (${pct('earth')}) más que Physical (${pct('physical')}).`;
+            return arma.bond && arma.bond !== 'physical'
+                ? `Punch (fist fighting): tu arma ya pega ${RT.ELEMENTO_NOMBRE[arma.bond]}, así que no hay daño físico que convertir.`
+                : 'Punch (fist fighting), porque Earth no le duele a esta hunt más que Physical.';
+        }
+        if (dano !== 'strike') return `${RT.titulo(dano)}: convierte la mitad del daño físico en ${RT.ELEMENTO_NOMBRE[el]}, que a esta hunt le duele ${pct(el)} (Physical ${pct('physical')}).`;
+        if (arma.dano && arma.atkEl && arma.atkEl >= (arma.atk || 0)) return 'Strike (crítico): los imbuements de daño elemental solo convierten la parte física del golpe, y esta arma pega casi todo con su elemento.';
+        if (estado.v === 'paladin' && B.MUNICION_AREA.has(B.municionPara(arma, estado.l))) return 'Strike (crítico): los imbuements de daño elemental no funcionan con munición de área como la Diamond Arrow.';
+        return 'Strike (crítico): a esta hunt ningún elemento le duele más que Physical.';
     }
 
     /* ---------------- Charms ---------------- */
@@ -212,49 +205,85 @@
         </section>`;
     }
 
-    function pintarHunt(h, an) {
+    function pintarHunt(h, an, rev, ajuste) {
         const lv = lvlHunt(h, estado.v);
         const debiles = an.ranking.slice(0, 3).map(el => RT.elemento(el, Math.round(an.debil[el].prom) + '%')).join(' ');
         const recibe = an.recibido.slice(0, 4).map(r => RT.elemento(r.el, Math.round(r.pct * 100) + '%')).join(' ');
         const bichos = an.cs.slice(0, 14).map(c => `<span class="gb-bicho" title="${RT.esc(c.n)} · ${RT.fmt(c.hp)} HP · ${RT.fmt(c.exp)} exp">${RT.sprite(c.n, 'criaturas', { file: c.img })}<span>${RT.esc(c.n)}</span></span>`).join('');
-        const aviso = lv && lv > estado.l ? `<p class="rt-note text-warning mb-2"><i class="bi bi-exclamation-triangle"></i> El nivel recomendado (${RT.fmt(lv)}) es mayor que tu level.</p>` : '';
+        const aviso = lv && lv > finTramo() ? `<p class="rt-note text-warning mb-2"><i class="bi bi-exclamation-triangle"></i> El nivel recomendado (${RT.fmt(lv)}) es mayor que tu tramo de level.</p>` : '';
+        const supuestos = an.cs.filter(c => c.atacaSupuesto).length;
+        const notaSupuestos = supuestos ? ` ${supuestos === an.cs.length ? 'Ningún monstruo de esta hunt tiene' : supuestos + ' de ' + an.cs.length + ' monstruos no tienen'} ataques en TibiaWiki: asumimos que pegan Physical.` : '';
+        const notas = [rev.nota, ajuste.nota].filter(Boolean).map(n => `<p class="gb-nota mb-2"><i class="bi bi-info-circle"></i> ${RT.esc(n)}</p>`).join('');
+        const madre = h.madre ? D.hunts.find(x => x.id === h.madre) : null;
+        const hermanas = madre ? `<div class="mb-3"><span class="rt-label d-inline me-2">Secciones de ${RT.esc(madre.n)}</span>${madre.partes.map(id => {
+            const p = D.hunts.find(x => x.id === id);
+            return p ? `<button type="button" class="rt-chip${p.id === h.id ? ' active' : ''}" data-hunt="${RT.esc(p.id)}">${RT.esc(p.n.replace(madre.n, '').replace(/^\s*\(|\)\s*$/g, ''))}</button>` : '';
+        }).join(' ')}</div>` : '';
+        const marca = rev.revisada ? ' <span class="gb-revisada"><i class="bi bi-patch-check-fill"></i> Revisada a mano</span>' : '';
         const mapa = h.mapa ? `<a class="btn btn-sm btn-rt-outline" href="https://tibiamaps.io/map#${RT.esc(h.mapa)}" target="_blank" rel="noopener"><i class="bi bi-map"></i> Mapa</a>` : '';
-        return seccion('bi-geo-alt', RT.esc(h.n), `
-            ${aviso}
+        return seccion('bi-geo-alt', RT.esc(h.n) + marca, `
+            ${notas}${aviso}
+            ${hermanas}
             <div class="gb-kv mb-2">
+                ${h.zona ? `<span><small>Zona</small>${RT.esc(h.zona)}</span>` : ''}
                 <span><small>Ciudad</small>${RT.esc(h.ciudad || '–')}</span>
-                <span><small>Nivel recomendado</small>${lv ? RT.fmt(lv) : 'sin dato'}</span>
+                <span><small>Nivel recomendado</small>${lv ? (h.aprox ? '~' : '') + RT.fmt(lv) : 'sin dato'}</span>
                 <span><small>Exp / Loot</small>${h.exp ? '★'.repeat(h.exp) : '–'} / ${h.loot ? '★'.repeat(h.loot) : '–'}</span>
             </div>
             <div class="mb-2"><span class="rt-label d-inline me-2">Más débiles a</span>${debiles || '<span class="rt-note">sin dato</span>'}</div>
             <div class="mb-3"><span class="rt-label d-inline me-2">Te atacan con</span>${recibe || '<span class="rt-note">sin dato</span>'}
-                <span class="rt-note d-block">% de los monstruos de la hunt que usan ese elemento.</span></div>
+                <span class="rt-note d-block">% de los monstruos de la hunt que usan ese elemento (los más comunes pesan más).${notaSupuestos}</span></div>
             <div class="gb-bichos mb-3">${bichos}</div>
             <div class="d-flex flex-wrap gap-2">
                 <a class="btn btn-sm btn-rt-outline" href="https://tibia.fandom.com/wiki/${encodeURIComponent((h.wiki || h.n).replace(/ /g, '_'))}" target="_blank" rel="noopener"><i class="bi bi-book"></i> TibiaWiki</a>
                 ${mapa}
                 ${linkHerr('/herramientas/buscador-de-hunts', 'Buscador de Hunts')}
-            </div>`, RT.vocacion(estado.v).nombre + ' · ' + RT.fmt(estado.l) + ' · ' + (estado.m === 'solo' ? 'Solo' : 'Party'));
+            </div>`, RT.vocacion(estado.v).nombre + ' · tramo ' + B.etiquetaTramo(estado.l) + ' · ' + (estado.m === 'solo' ? 'Solo' : 'Party'));
     }
 
-    function pintarArma(armas) {
-        if (!armas.length) return seccion('bi-hammer', 'Arma', '<p class="rt-empty">No encontramos armas para tu vocación y level en los datos.</p>');
+    /** Qué regla eligió el arma, en palabras de jugador. */
+    function reglaArma() {
+        switch (estado.v) {
+            case 'knight': return 'Gana el arma que más daño le hace a estos monstruos: ataque físico × % de daño físico que reciben + ataque elemental × % de su elemento (promedio de la hunt, donde los monstruos comunes pesan más que los raros). Solo armas con slots de imbuement (sin Life y Mana Leech un arma rinde mucho menos); si empatan, la de más slots y luego la de menos level. Mostramos armas de una mano, para usar escudo.';
+            case 'paladin': return 'Los arcos y ballestas no traen elemento: lo pone la munición. Por eso elegimos el de más level, con más slots de imbuement y más bonus de distance, y te recomendamos la munición física de uso común para tu tramo.';
+            case 'monk': return 'Puntaje = ataque del arma × % de daño que reciben los monstruos del elemento de su Elemental Bond. Solo armas con slots de imbuement; si empatan, la de más slots y luego la de más level.';
+            default: return 'Tu daño viene de los spells, no del ataque de la wand o rod: elegimos la que da más magic level, sumando el magic level del elemento recomendado para tus spells. Si empatan, la de más slots de imbuement y luego la de más level.';
+        }
+    }
+
+    function pintarArma(armas, an) {
+        if (!armas.length) return seccion('bi-hammer', 'Arma', '<p class="rt-empty">No encontramos armas para tu vocación y tramo de level en los datos.</p>');
         const [g, ...alt] = armas;
         const a = g.a;
-        const filaAlt = alt.map(x => `<li>${RT.sprite(x.a.n, 'items', { file: x.a.img })} ${RT.esc(x.a.n)} <span class="rt-note">lvl ${x.a.lvl ? RT.fmt(x.a.lvl) : '–'} · ${RT.ELEMENTO_NOMBRE[x.a.dano || 'physical']} ${Math.round(x.ef)}%</span></li>`).join('');
+        const elA = elementoArma(a);
+        const filaAlt = alt.map(x => `<li>${RT.sprite(x.a.n, 'items', { file: x.a.img })} ${RT.esc(x.a.n)} <span class="rt-note">lvl ${x.a.lvl ? RT.fmt(x.a.lvl) : '–'} · ${RT.ELEMENTO_NOMBRE[elementoArma(x.a)]}${estado.v === 'knight' || estado.v === 'monk' ? ' ' + Math.round(x.ef) + '%' : ''}</span></li>`).join('');
         const niveles = RTProficiency.perksDe(a).length;
         const linkProf = '/herramientas/weapon-proficiency#c=' + encode({ a: a.n, p: [] });
+        const atk = a.atk || a.atkEl ? ' · Atk ' + (a.atk || 0) + (a.atkEl ? ' + ' + a.atkEl + ' ' + RT.ELEMENTO_NOMBRE[a.dano] : '') : '';
+        let extra = '';
+        if (estado.v === 'paladin') {
+            const mun = B.municionPara(a, estado.l);
+            const holy = B.efectividad(an, 'holy');
+            extra = (mun ? `<div class="mt-1"><span class="rt-label d-inline me-2">Munición</span><strong>${RT.esc(mun)}</strong>${B.MUNICION_AREA.has(mun) ? ' <span class="rt-note">(pega en área)</span>' : ''}</div>` : '')
+                + (holy >= 110 ? `<div class="mt-1">${RT.elemento('holy', Math.round(holy) + '%')} <span class="rt-note">Esta hunt es débil a Holy: usa tus spells de Holy.</span></div>` : '');
+        } else if (estado.v === 'sorcerer' || estado.v === 'druid') {
+            const es = B.elementoSpells(an, estado.v);
+            if (es) extra = `<div class="mt-1"><span class="rt-label d-inline me-2">Ataca con</span>${RT.elemento(es.el, Math.round(es.pct) + '% en esta hunt')} <span class="rt-note">el elemento de tus spells que más le duele a la hunt.</span></div>`;
+        }
+        const efArma = estado.v === 'knight' || estado.v === 'monk'
+            ? `<div class="mt-1">${RT.elemento(elA, Math.round(g.ef) + '% en esta hunt')}${estado.v === 'monk' ? ' <span class="rt-note">Elemental Bond</span>' : ''}</div>` : '';
         return seccion('bi-hammer', 'Arma', `
             <div class="gb-pieza mb-2">
                 ${RT.sprite(a.n, 'items', { file: a.img, lg: true })}
                 <div>
                     <strong>${RT.esc(a.n)}</strong>
-                    <div class="rt-note">${a.lvl ? 'Level ' + RT.fmt(a.lvl) + ' · ' : ''}${a.manos === 2 ? 'Dos manos' : 'Una mano'}${a.atk ? ' · Atk ' + a.atk : ''}${a.imb ? ' · ' + a.imb + ' slots de imbuement' : ''}</div>
-                    <div class="mt-1">${RT.elemento(a.dano || 'physical', Math.round(g.ef) + '% en esta hunt')}</div>
+                    <div class="rt-note">${a.lvl ? 'Level ' + RT.fmt(a.lvl) + ' · ' : ''}${a.manos === 2 ? 'Dos manos' : 'Una mano'}${atk}${a.imb ? ' · ' + a.imb + ' slots de imbuement' : ''}</div>
+                    ${efArma}
                     ${a.atr ? `<div class="rt-note mt-1">${RT.esc(a.atr)}</div>` : ''}
+                    ${extra}
                 </div>
             </div>
-            <p class="rt-note">Puntaje = level del arma × % de daño que reciben los monstruos de la hunt del elemento del arma. Solo consideramos armas con slots de imbuement (sin Life y Mana Leech un arma rinde mucho menos); si empatan, gana la de más slots y luego la de más ataque.${estado.v === 'knight' ? ' Para knight mostramos armas de una mano, para usar escudo.' : ''}</p>
+            <p class="rt-note">${reglaArma()}</p>
             ${filaAlt ? `<span class="rt-label">Alternativas</span><ul class="gb-alt">${filaAlt}</ul>` : ''}
             <div class="d-flex flex-wrap gap-2 mt-2">
                 ${linkHerr(linkProf, `Weapon Proficiency (${niveles} niveles con perks)`)}
@@ -354,7 +383,7 @@
 
     function pintar() {
         $('#pasoVoc').textContent = RT.vocacion(estado.v).nombre;
-        $('#pasoLvl').textContent = RT.fmt(estado.l);
+        $('#pasoLvl').textContent = B.etiquetaTramo(estado.l);
         $('#pasoModo').textContent = estado.m === 'solo' ? 'Solo' : 'Party';
         $('#bloqueArma').hidden = estado.v !== 'knight';
         const h = estado.h ? D.hunts.find(x => x.id === estado.h) : null;
@@ -371,14 +400,29 @@
                 Elige una hunt de la lista (o búscala) y aquí aparece tu build.</div></section>`;
             return;
         }
-        const an = analizar(h);
-        const armas = elegirArma(an);
+        if (h.partes) {
+            // Hunt separada por sección (?hunt=secret-library): cada sección tiene su propia build
+            const partes = h.partes.map(id => D.hunts.find(x => x.id === id)).filter(Boolean);
+            $('#pasoBuild').textContent = '–';
+            $('#resultado').innerHTML = seccion('bi-signpost-split', RT.esc(h.n), `
+                <p class="mb-3">Esta hunt tiene secciones con monstruos distintos, y cada una pide otra build. Elige una:</p>
+                <div class="gb-secciones">${partes.map(p => {
+                    const lv = lvlHunt(p, estado.v);
+                    return `<button type="button" class="gb-hunt" data-hunt="${RT.esc(p.id)}"><span class="gb-hunt-n">${RT.esc(p.n)}</span>
+                        <span class="gb-hunt-m">${lv ? 'lvl ' + (p.aprox ? '~' : '') + RT.fmt(lv) + ' · ' : ''}${RT.esc(p.criaturas.slice(0, 4).join(', '))}</span></button>`;
+                }).join('')}</div>`);
+            return;
+        }
+        const rev = B.revision(D.revisadas, h.id, estado.v);
+        const ajuste = ajusteActual(h);
+        const an = B.analizar(h, CRI, ajuste.excluir);
+        const armas = elegirArma(an, ajuste);
         const arma = armas[0] ? armas[0].a : null;
-        const eq = equipo(an, arma);
+        const eq = equipo(an, arma, ajuste);
         const imbs = imbuements(an, arma, eq);
         $('#resultado').innerHTML = `
-            ${pintarHunt(h, an)}
-            ${pintarArma(armas)}
+            ${pintarHunt(h, an, rev, ajuste)}
+            ${pintarArma(armas, an)}
             ${pintarEquipo(eq, an)}
             ${pintarImbuements(imbs)}
             ${pintarCharms(charms(an))}
@@ -394,7 +438,7 @@
 
     function texto(h, arma, eq, imbs) {
         const l = [];
-        l.push(`Build ${RT.vocacion(estado.v).nombre} lvl ${estado.l} (${estado.m}) — ${h.n}`);
+        l.push(`Build ${RT.vocacion(estado.v).nombre} tramo ${B.etiquetaTramo(estado.l)} (${estado.m}) — ${h.n}`);
         if (arma) l.push(`Arma: ${arma.n}`);
         RTEquipo.SLOTS.forEach(s => { if (eq.set[s.id]) l.push(`${s.nombre}: ${eq.set[s.id].item.n}`); });
         imbs.forEach(f => { if (f.usados.length) l.push(`Imbuements ${f.nombrePieza}: ${f.usados.map(i => i.n).join(', ')}`); });
@@ -410,29 +454,30 @@
         tipo.set(estado.a);
         const modo = RT.optionGroup('#modo', { onChange: v => { estado.m = v; guardar(); pintar(); } });
         modo.set(estado.m);
-        $('#level').value = estado.l;
-        $('#level').addEventListener('input', RT.debounce(() => {
-            const v = parseInt($('#level').value, 10);
-            if (v >= 8 && v <= 3000) { estado.l = v; guardar(); pintar(); }
-        }, 300));
+        $('#level').innerHTML = B.TRAMOS.map(t => `<option value="${t}">${B.etiquetaTramo(t)}</option>`).join('');
+        $('#level').value = String(estado.l);
+        $('#level').addEventListener('change', () => { estado.l = B.tramoDe($('#level').value); guardar(); pintar(); });
         $('#buscarHunt').addEventListener('input', RT.debounce(pintarHunts, 200));
-        $('#listaHunts').addEventListener('click', (e) => {
+        const elegirHunt = (e) => {
             const b = e.target.closest('[data-hunt]');
             if (!b) return;
             estado.h = b.dataset.hunt;
             guardar();
             pintar();
             if (window.innerWidth < 992) $('#resultado').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
+        };
+        $('#listaHunts').addEventListener('click', elegirHunt);
+        $('#resultado').addEventListener('click', elegirHunt);  // secciones de una hunt separada
     }
 
     /* ---------------- Inicio ---------------- */
     Promise.all([
         RT.data('hunts'), RT.data('criaturas'), RT.data('equipo'), RT.data('imbuements'),
         RTProficiency.cargar(), window.RTWheel ? RTWheel.cargar() : null,
-        window.RTCharms ? RT.data('charms').catch(() => null) : null
-    ]).then(([hunts, criaturas, eq, imb, , , ch]) => {
-        D = { hunts: hunts.hunts, criaturas, equipo: eq, imbuements: imb, charms: ch };
+        window.RTCharms ? RT.data('charms').catch(() => null) : null,
+        RT.data('builds-revisadas').catch(() => ({ hunts: {} }))
+    ]).then(([hunts, criaturas, eq, imb, , , ch, revisadas]) => {
+        D = { hunts: hunts.hunts, criaturas, equipo: eq, imbuements: imb, charms: ch, revisadas };
         CRI = new Map(criaturas.criaturas.map(c => [c.n, c]));
         if (estado.h && !D.hunts.some(h => h.id === estado.h)) estado.h = null;
         enlazar();

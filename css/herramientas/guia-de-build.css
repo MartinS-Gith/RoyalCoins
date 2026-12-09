@@ -9,6 +9,14 @@
 .gb-hunt-n { font-weight: 600; color: #fff; font-size: .92rem; }
 .gb-hunt-m { font-size: .76rem; color: var(--rt-muted); }
 
+.gb-secciones { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .4rem; }
+
+.gb-revisada {
+    display: inline-flex; align-items: center; gap: .3rem; margin-left: .5rem; padding: .1rem .5rem; border-radius: 999px;
+    font-size: .72rem; font-weight: 600; vertical-align: middle; color: #8fe3a3; background: rgba(63, 174, 90, .14); border: 1px solid rgba(63, 174, 90, .5);
+}
+.gb-nota { font-size: .88rem; color: #ddd; border-left: 3px solid var(--rt-gold); padding: .2rem 0 .2rem .6rem; }
+
 .gb-kv { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; }
 .gb-kv span { display: flex; flex-direction: column; font-weight: 600; color: #fff; }
 .gb-kv small { font-size: .7rem; text-transform: uppercase; letter-spacing: .04em; color: var(--rt-muted); font-weight: 500; }
