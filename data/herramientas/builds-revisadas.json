@@ -1,4 +1,203 @@
 {
   "actualizado": "2026-12-09",
-  "hunts": {}
+  "hunts": {
+    "cyclopolis": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "banuta": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "hero-cave": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "oramond-minotaur-camp": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "lich-hell": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "okolnir": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "drefia-wyrm-lair": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "edron-lycanthropes-cave": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "hellgorge": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "warzone-4": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "northern-zao-plantations": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "deeper-banuta": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "razachai-main-area": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "razachai-sewers": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "razachai-palace": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "ferumbras-citadel": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "glooth-bandit-hideouts": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "lower-roshamuul": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "oramond-dungeon-set-up-a": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "oramond-dungeon-set-up-b": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "oramond-dungeon-set-up-c": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "drefia-grim-reaper-dungeons": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    }
+  }
 }

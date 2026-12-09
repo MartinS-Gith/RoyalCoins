@@ -195,3 +195,78 @@ test('protecciones: lo que pega aparte de Physical, en orden', () => {
     const an = { recibido: [{ el: 'physical', pct: 1 }, { el: 'fire', pct: 0.8 }, { el: 'death', pct: 0.4 }] };
     assert.deepEqual(plano(B.protecciones(an)), ['fire', 'death']);
 });
+
+/* ---------- Task 10: protección contra lo que más pega (regla repetida en el bloque 1) ---------- */
+
+const E = cargarMotor('js/herramientas/equipo-motor.js', 'RTEquipo');
+const ITEMS = leerDatos('equipo').items;
+const eqDe = (id, voc, level, modo, fijos) => {
+    const an = B.analizar(H.get(id), CRI);
+    return { an, eq: B.equipoBuild(E, an, { vocacion: voc, level, modo }, null, ITEMS, fijos) };
+};
+
+test('equipoBuild cambia una pieza casi empatada por una que protege contra lo que más pega', () => {
+    const { eq } = eqDe('drefia-grim-reaper-dungeons', 'druid', 150, 'party');
+    assert.ok(eq.totales.res.death > 0);
+    const cambio = Object.values(eq.set).find(s => s && s.proteccion);
+    assert.equal(cambio.proteccion, 'death');
+    assert.ok(cambio.reemplaza);
+    assert.equal(eq.recomendado[Object.keys(eq.set).find(k => eq.set[k] === cambio)].item.n, cambio.item.n);
+});
+
+test('equipoBuild saca una pieza que deja la protección en negativo (Gill Legs en una hunt de fuego)', () => {
+    const { eq } = eqDe('hero-cave', 'druid', 150, 'party');
+    assert.notEqual(eq.set.legs.item.n, 'Gill Legs');
+    assert.ok(eq.totales.res.fire > 0);
+});
+
+test('equipoBuild no toca la build si ya hay protección', () => {
+    const an = B.analizar(H.get('claustrophobic-inferno'), CRI);
+    const o = { vocacion: 'knight', level: 600, modo: 'solo', tipo: 'sword' };
+    const base = E.recomendar(Object.assign(B.opcionesEquipo(an, o, null), { items: ITEMS, top: 3 }));
+    const eq = B.equipoBuild(E, an, o, null, ITEMS);
+    assert.deepEqual(Object.values(eq.set).map(s => s && s.item.n), Object.values(base.set).map(s => s && s.item.n));
+});
+
+test('equipoBuild respeta las piezas fijadas a mano', () => {
+    const { eq } = eqDe('drefia-grim-reaper-dungeons', 'druid', 150, 'party', { mano: 'Book of Lies', amulet: 'Collar of Green Plasma', ring: 'Ring of Green Plasma', helmet: 'Yalahari Mask', armor: 'Furious Frock', legs: 'Gill Legs', boots: 'Make-Do Boots' });
+    assert.equal(eq.set.mano.item.n, 'Book of Lies');
+    assert.ok(!Object.values(eq.set).some(s => s && s.proteccion));
+});
+
+test('asegurarProteccion no cambia si la pieza que protege pierde más de 3 puntos', () => {
+    const an = { recibido: [{ el: 'death', pct: 0.7 }] };
+    const pieza = (n, score, res) => ({ item: { n, res }, score });
+    const eq = {
+        set: { amulet: pieza('A', 10, {}) }, recomendado: { amulet: pieza('A', 10, {}) },
+        todos: { amulet: [pieza('A', 10, {}), pieza('B', 6.5, { death: 5 })] }, porSlot: { amulet: [pieza('A', 10, {}), pieza('B', 6.5, { death: 5 })] },
+        totales: { res: {} }
+    };
+    const totales = (set) => ({ res: Object.values(set).reduce((r, s) => { for (const k in (s.item.res || {})) r[k] = (r[k] || 0) + s.item.res[k]; return r; }, {}) });
+    assert.equal(B.asegurarProteccion(an, eq, totales).set.amulet.item.n, 'A');
+    const cerca = { ...eq, todos: { amulet: [pieza('A', 10, {}), pieza('B', 7, { death: 5 })] } };
+    const r = B.asegurarProteccion(an, cerca, totales);
+    assert.equal(r.set.amulet.item.n, 'B');
+    assert.equal(r.totales.res.death, 5);
+    assert.equal(plano(r.porSlot.amulet.map(c => c.item.n)).join(), 'B,A');
+});
+
+/* ---------- Tasks 10–12: casos fijos de las builds revisadas a mano ---------- */
+
+const REV = leerDatos('builds-revisadas');
+const VOCS = ['knight', 'paladin', 'sorcerer', 'druid', 'monk'];
+
+const BLOQUE_1 = ['cyclopolis', 'banuta', 'hero-cave', 'oramond-minotaur-camp', 'lich-hell', 'okolnir', 'drefia-wyrm-lair',
+    'edron-lycanthropes-cave', 'hellgorge', 'warzone-4', 'northern-zao-plantations', 'deeper-banuta', 'razachai-main-area',
+    'razachai-sewers', 'razachai-palace', 'ferumbras-citadel', 'glooth-bandit-hideouts', 'lower-roshamuul',
+    'oramond-dungeon-set-up-a', 'oramond-dungeon-set-up-b', 'oramond-dungeon-set-up-c', 'drefia-grim-reaper-dungeons'];
+
+test('bloque 1 (hasta 200): revisado para las 5 vocaciones, y Edron Lycanthropes da arma de fuego al knight 300', () => {
+    for (const id of BLOQUE_1) {
+        assert.ok(H.get(id), id);
+        for (const v of VOCS) assert.ok(B.revision(REV, id, v).revisada, `${id} ${v}`);
+    }
+    const an = B.analizar(H.get('edron-lycanthropes-cave'), CRI);
+    const [g] = B.elegirArma(an, { vocacion: 'knight', level: 300, tipo: 'sword' }, P.armasPara('knight', { level: 300, tipo: 'sword', manos: 1 }), B.ajustesPara(REV, 'edron-lycanthropes-cave', 'knight', 300, 'sword'));
+    assert.equal(g.a.dano, 'fire');
+});

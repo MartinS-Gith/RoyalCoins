@@ -22,10 +22,34 @@ test('Soulcutter en Claustrophobic Inferno genera aviso', () => {
     assert.match(avisos[0], /Soulcutter/);
 });
 
-test('aviso si lo que más pega no tiene protección en el set', () => {
+/* Set sin resistencias y con armadura/escudo sin slots: nada protege contra lo que pega */
+const sinProteccion = (b) => {
+    const sinSlots = (sel) => sel && { ...sel, item: { ...sel.item, imb: 0 } };
+    return { ...b, eq: { ...b.eq, totales: { ...b.eq.totales, res: {} }, set: { ...b.eq.set, armor: sinSlots(b.eq.set.armor), mano: sinSlots(b.eq.set.mano) } } };
+};
+
+test('aviso si lo que más pega no tiene protección (ni piezas ni imbuement) y había una pieza que protegía', () => {
     const b = construir(ctx, { hunt: CI, voc: 'knight', tramo: 600, tipo: 'sword', modo: 'solo' });
-    const sinRes = { ...b, eq: { ...b.eq, totales: { ...b.eq.totales, res: {} } } };
-    assert.ok(chequear(sinRes).some(a => /Fire|Death/.test(a)));
+    assert.ok(chequear(sinProteccion(b)).some(a => /Fire|Death/.test(a)));
+});
+
+test('el imbuement de protección de la armadura cuenta como protección', () => {
+    const b = construir(ctx, { hunt: CI, voc: 'knight', tramo: 600, tipo: 'sword', modo: 'solo' });
+    assert.ok(b.eq.set.armor.item.imb > 0);
+    const soloImb = { ...b, eq: { ...b.eq, totales: { ...b.eq.totales, res: {} } } };
+    assert.deepEqual(chequear(soloImb), []);
+});
+
+test('sin ninguna pieza candidata que proteja, no hay aviso', () => {
+    const b = sinProteccion(construir(ctx, { hunt: CI, voc: 'knight', tramo: 600, tipo: 'sword', modo: 'solo' }));
+    const sinCandidatas = { ...b, eq: { ...b.eq, todos: Object.fromEntries(Object.keys(b.eq.todos).map(k => [k, b.eq.todos[k].map(c => ({ ...c, item: { ...c.item, res: {} } }))])) } };
+    assert.deepEqual(chequear(sinCandidatas).filter(a => /Pega/.test(a)), []);
+});
+
+test('un arma casi neutra (>= 95%) no avisa aunque otra rinda más', () => {
+    const b = construir(ctx, { hunt: CI, voc: 'knight', tramo: 600, tipo: 'sword', modo: 'solo' });
+    const casi = { ...b, armas: [{ ...b.armas[0], ef: 99 }, { ...b.armas[1], ef: 104 }] };
+    assert.deepEqual(chequear(casi).filter(a => /Arma/.test(a)), []);
 });
 
 test('aviso si una pieza queda vacía habiendo candidatas', () => {

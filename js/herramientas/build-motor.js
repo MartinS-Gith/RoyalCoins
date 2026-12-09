@@ -249,6 +249,66 @@
         return an.recibido.filter(r => PROTEGIBLES.includes(r.el)).map(r => r.el);
     }
 
+    /* ---------------- Protección contra lo que más pega ---------------- */
+    const MARGEN_PROTECCION = 3; // puntos de equipo que se aceptan perder para proteger contra lo que más pega
+
+    /** Lo que más pega aparte de Physical, si lo usa >= 25% de la hunt (o null). */
+    function pegaPrincipal(an) {
+        const r = an.recibido.find(x => PROTEGIBLES.includes(x.el) && x.pct >= 0.25);
+        return r ? r.el : null;
+    }
+
+    /** ¿El imbuement de protección de la armadura (o del escudo/spellbook) cubre este elemento? Misma regla que la Guía. */
+    function cubiertoPorImbuement(an, set, el) {
+        const prot = protecciones(an);
+        const slots = (id) => (set[id] && set[id].item.imb) || 0;
+        return (slots('armor') > 0 && prot[0] === el)
+            || (slots('mano') > 0 && set.mano.item.slot !== 'quiver' && (prot[1] || prot[0]) === el);
+    }
+
+    /**
+     * Si lo que más pega queda sin protección neta en el set y sin imbuement que lo cubra, cambia la pieza
+     * (de un slot no fijado a mano) que menos puntos pierde por una que deje la protección en positivo,
+     * si pierde a lo más MARGEN_PROTECCION. La pieza nueva lleva { proteccion: el, reemplaza: nombre }.
+     * El puntaje del motor de equipo promedia las protecciones entre los elementos marcados (y en Ofensiva
+     * las pesa la mitad), por eso casi empata piezas que sí protegen de lo que más pega.
+     */
+    function asegurarProteccion(an, eq, totalesDe, fijos) {
+        const el = pegaPrincipal(an);
+        if (!el) return eq;
+        const res = (x) => ((x && x.item.res) || {})[el] || 0;
+        const neto = (eq.totales.res || {})[el] || 0;
+        if (neto > 0 || cubiertoPorImbuement(an, eq.set, el)) return eq;
+        let mejor = null;
+        for (const slot of Object.keys(eq.set)) {
+            if (fijos && fijos[slot]) continue;
+            const actual = eq.set[slot];
+            const c = (eq.todos[slot] || []).find(x => res(x) > res(actual) && neto - res(actual) + res(x) > 0);
+            if (!c) continue;
+            const pierde = (actual ? actual.score : 0) - c.score;
+            if (pierde <= MARGEN_PROTECCION && (!mejor || pierde < mejor.pierde)) mejor = { slot, c, actual, pierde };
+        }
+        if (!mejor) return eq;
+        const nueva = Object.assign({}, mejor.c, { fijo: false, proteccion: el, reemplaza: mejor.actual ? mejor.actual.item.n : null });
+        const set = Object.assign({}, eq.set, { [mejor.slot]: nueva });
+        const lista = eq.porSlot[mejor.slot] || [];
+        const porSlot = Object.assign({}, eq.porSlot, {
+            [mejor.slot]: [nueva].concat(lista.filter(x => x.item.n !== nueva.item.n)).slice(0, Math.max(lista.length, 1))
+        });
+        const out = Object.assign({}, eq, { set, porSlot, totales: totalesDe(set) });
+        if (eq.recomendado) {
+            out.recomendado = Object.assign({}, eq.recomendado, { [mejor.slot]: nueva });
+            out.totalesRecomendado = totalesDe(out.recomendado);
+        }
+        return out;
+    }
+
+    /** Equipo de la build: RTEquipo.recomendar con las reglas de la Guía de Build + asegurarProteccion. */
+    function equipoBuild(E, an, o, arma, items, fijos) {
+        const eq = E.recomendar(Object.assign(opcionesEquipo(an, o, arma), { items, fijos: fijos || {}, top: 3 }));
+        return asegurarProteccion(an, eq, E.totales, fijos);
+    }
+
     /* ---------------- Builds revisadas a mano ---------------- */
     function datosHunt(revisadas, huntId) {
         return (revisadas && revisadas.hunts && revisadas.hunts[huntId]) || null;
@@ -282,6 +342,7 @@
         ELEMENTOS, TRAMOS, PESO_OCUR, ELEM_SPELLS, MUNICION, MUNICION_AREA, IMB_DANO,
         tramoDe, etiquetaTramo, analizar, efectividad, revision, ajustesPara,
         elementoSpells, bonusMagicos, municionPara, elegirArma, imbuementDano,
-        nivelHunt, opcionesEquipo, protecciones
+        nivelHunt, opcionesEquipo, protecciones,
+        MARGEN_PROTECCION, pegaPrincipal, cubiertoPorImbuement, asegurarProteccion, equipoBuild
     };
 })();

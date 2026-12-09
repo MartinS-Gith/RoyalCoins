@@ -95,11 +95,9 @@
     const elementoArma = (a) => (a.dano && (a.atkEl || a.tipo === 'wand' || a.tipo === 'rod') ? a.dano : a.bond || 'physical');
 
     /* ---------------- Equipo ---------------- */
-    /* Prioridad, elementos a proteger y mano izquierda: reglas de RTBuild.opcionesEquipo (las mismas del reporte de revisión) */
+    /* Prioridad, elementos a proteger, mano izquierda y protección contra lo que más pega: RTBuild.equipoBuild (lo mismo que el reporte de revisión) */
     function equipo(an, arma, ajuste) {
-        return RTEquipo.recomendar(Object.assign(
-            B.opcionesEquipo(an, { vocacion: estado.v, level: estado.l, modo: estado.m, tipo: estado.a }, arma),
-            { items: D.equipo.items, fijos: ajuste.piezas, top: 3 }));
+        return B.equipoBuild(RTEquipo, an, { vocacion: estado.v, level: estado.l, modo: estado.m, tipo: estado.a }, arma, D.equipo.items, ajuste.piezas);
     }
 
     /* ---------------- Imbuements ---------------- */
@@ -283,7 +281,7 @@
             const alt = (eq.porSlot[s.id] || []).slice(1).map(x => RT.esc(x.item.n)).join(' · ');
             return `<tr>
                 <th>${s.nombre}</th>
-                <td><div class="gb-pieza">${RT.sprite(it.n, 'items', { file: it.img })}<div><strong>${RT.esc(it.n)}</strong>${alt ? `<div class="rt-note">o ${alt}</div>` : ''}</div></div></td>
+                <td><div class="gb-pieza">${RT.sprite(it.n, 'items', { file: it.img })}<div><strong>${RT.esc(it.n)}</strong>${sel.proteccion ? `<div class="rt-note gb-nota-prot"><i class="bi bi-shield-check"></i> Protege contra ${RT.ELEMENTO_NOMBRE[sel.proteccion]}, lo que más pega aquí${sel.reemplaza ? `; casi empata con ${RT.esc(sel.reemplaza)}` : ''}.</div>` : ''}${alt ? `<div class="rt-note">o ${alt}</div>` : ''}</div></div></td>
                 <td class="rt-right rt-num">${RT.fmt(Math.round(sel.score * 10) / 10, 1)}</td>
             </tr>`;
         }).join('');

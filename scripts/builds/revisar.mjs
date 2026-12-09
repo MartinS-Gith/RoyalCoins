@@ -52,8 +52,7 @@ export function construir(ctx, { hunt, voc, tramo, tipo, modo }) {
     if (voc === 'knight') { opts.tipo = tipo; opts.manos = 1; }
     const armas = B.elegirArma(an, { vocacion: voc, level: tramo, tipo: opts.tipo }, P.armasPara(voc, opts), ajuste);
     const arma = armas[0] ? armas[0].a : null;
-    const eq = E.recomendar(Object.assign(B.opcionesEquipo(an, { vocacion: voc, level: tramo, modo, tipo }, arma),
-        { items: ctx.items, fijos: ajuste.piezas, top: 3 }));
+    const eq = B.equipoBuild(E, an, { vocacion: voc, level: tramo, modo, tipo }, arma, ctx.items, ajuste.piezas);
     return {
         hunt, voc, tramo, tipo, modo, an, armas, arma, eq, ajuste,
         municion: voc === 'paladin' ? B.municionPara(arma, tramo) : null,
@@ -66,20 +65,24 @@ export function construir(ctx, { hunt, voc, tramo, tipo, modo }) {
 
 /**
  * Avisos automáticos de una build:
- *  - el arma rinde < 100% contra la hunt y hay otra candidata con >= 100%;
- *  - lo que más pega aparte de Physical (usado por >= 25% de la hunt) no tiene ninguna protección en las piezas;
+ *  - el arma rinde < 95% contra la hunt (la resisten) y hay otra candidata con >= 100%;
+ *  - lo que más pega aparte de Physical (usado por >= 25% de la hunt) queda sin protección: ninguna pieza lo resiste,
+ *    tampoco lo cubre el imbuement de protección de la armadura o el escudo, y había alguna pieza candidata que sí;
  *  - una pieza queda vacía habiendo candidatas para ese slot.
  */
 export function chequear(b) {
     const avisos = [];
     const [g] = b.armas;
-    if (g && g.ef < 100) {
+    if (g && g.ef < 95) {
         const mejor = b.armas.find(x => x.ef >= 100);
         if (mejor) avisos.push(`Arma ${g.a.n} rinde ${Math.round(g.ef)}% y ${mejor.a.n} rinde ${Math.round(mejor.ef)}%`);
     }
-    const pega = b.an.recibido.find(r => r.el !== 'physical' && r.pct >= 0.25);
-    if (pega && !((b.eq.totales.res || {})[pega.el] > 0))
-        avisos.push(`Pega ${EL_NOMBRE[pega.el] || pega.el} (${Math.round(pega.pct * 100)}% de la hunt) y ninguna pieza protege contra eso`);
+    const el = b.B.pegaPrincipal(b.an);
+    const habiaPieza = el && Object.values(b.eq.todos || {}).some(l => l.some(c => ((c.item.res || {})[el] || 0) > 0));
+    if (el && !((b.eq.totales.res || {})[el] > 0) && !b.B.cubiertoPorImbuement(b.an, b.eq.set, el) && habiaPieza) {
+        const pct = b.an.recibido.find(r => r.el === el).pct;
+        avisos.push(`Pega ${EL_NOMBRE[el] || el} (${Math.round(pct * 100)}% de la hunt) y ninguna pieza protege contra eso`);
+    }
     const SLOTS = [['helmet', 'Helmet'], ['armor', 'Armor'], ['legs', 'Legs'], ['boots', 'Boots'], ['mano', 'Mano izquierda'], ['amulet', 'Amulet'], ['ring', 'Ring']];
     for (const [id, nombre] of SLOTS)
         if (!b.eq.set[id] && ((b.eq.todos && b.eq.todos[id]) || []).length) avisos.push(`${nombre} vacío habiendo candidatas`);
