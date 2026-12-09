@@ -288,7 +288,7 @@
     Promise.all([RT.data('criaturas'), RT.data('hunts'), RT.data('bounty')])
         .then(([cj, hj, bj]) => {
             CRIAT = cj.criaturas;
-            IDX = indiceHunts(hj.hunts);
+            IDX = indiceHunts(hj.hunts.filter(h => !h.madre)); // sin las secciones separadas de la Guía de Build
             BOUNTY = bj;
             if (el.actualizado && cj.actualizado) el.actualizado.textContent = cj.actualizado;
             iniciar();

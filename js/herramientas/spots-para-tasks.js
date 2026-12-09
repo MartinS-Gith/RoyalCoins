@@ -56,7 +56,7 @@
             POR_CLAVE.set(c._k, c);
         }
         for (const c of CRIAT) { const k = RT.norm(c.wiki); if (!POR_CLAVE.has(k)) POR_CLAVE.set(k, c); }
-        for (const h of hj.hunts) {
+        for (const h of hj.hunts.filter(x => !x.madre)) { // sin las secciones separadas de la Guía de Build
             for (const n of (h.criaturas || []).concat(h.bosses || [])) {
                 if (!HUNTS_DE.has(n)) HUNTS_DE.set(n, []);
                 HUNTS_DE.get(n).push(h);

@@ -95,7 +95,8 @@
 
     function preparar(hj, cj) {
         for (const c of cj.criaturas) CRIAT.set(c.n, c);
-        HUNTS = hj.hunts.map(h => {
+        // Las secciones separadas (Secret Library (Fire)…) son solo de la Guía de Build: aquí va la hunt completa
+        HUNTS = hj.hunts.filter(h => !h.madre).map(h => {
             h.criaturas = h.criaturas || [];
             h._txt = RT.norm([h.n, h.wiki, h.ciudad || '', h.criaturas.join(' '), (h.bosses || []).join(' ')].join(' '));
             h._mejor = mejoresElementos(h);

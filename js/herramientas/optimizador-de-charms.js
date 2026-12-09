@@ -426,7 +426,9 @@
         CRIAT = crj.criaturas;
         for (const c of CRIAT) { c._n = RT.norm(c.n); INDICE.set(c._n, c); }
         HUNTS = hj.hunts.slice().sort((a, b) => a.n.localeCompare(b.n, 'es'));
-        el.hunt.innerHTML = '<option value="">Elige una hunt…</option>' + HUNTS.filter(h => (h.criaturas || []).length).map(h => {
+        // Las secciones separadas (Secret Library (Fire)…) no van en la lista, salvo la que pide la Guía de Build con ?hunt=
+        const pedida = new URLSearchParams(location.search).get('hunt');
+        el.hunt.innerHTML = '<option value="">Elige una hunt…</option>' + HUNTS.filter(h => (h.criaturas || []).length && (!h.madre || h.id === pedida)).map(h => {
             const l = h.lvl || {};
             const nv = [l.knight && 'K ' + l.knight, l.paladin && 'P ' + l.paladin, l.mage && 'M ' + l.mage].filter(Boolean).join(' / ');
             return `<option value="${RT.esc(h.id)}">${RT.esc(h.n)}${h.ciudad ? ' — ' + RT.esc(h.ciudad) : ''}${nv ? ' (' + nv + ')' : ''}</option>`;
