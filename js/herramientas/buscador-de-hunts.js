@@ -98,7 +98,7 @@
         // Las secciones separadas (Secret Library (Fire)…) son solo de la Guía de Build: aquí va la hunt completa
         HUNTS = hj.hunts.filter(h => !h.madre).map(h => {
             h.criaturas = h.criaturas || [];
-            h._txt = RT.norm([h.n, h.wiki, h.ciudad || '', h.criaturas.join(' '), (h.bosses || []).join(' ')].join(' '));
+            h._txt = RT.norm([h.n, h.wiki, h.ciudad || '', h.zona || '', h.criaturas.join(' '), (h.bosses || []).join(' ')].join(' '));  // zona: "Soul War", "Gnomprona"…
             h._mejor = mejoresElementos(h);
             return h;
         });

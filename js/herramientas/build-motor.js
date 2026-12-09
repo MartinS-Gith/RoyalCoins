@@ -258,12 +258,24 @@
         return r ? r.el : null;
     }
 
-    /** ¿El imbuement de protección de la armadura (o del escudo/spellbook) cubre este elemento? Misma regla que la Guía. */
-    function cubiertoPorImbuement(an, set, el) {
+    /**
+     * Elemento del imbuement de protección de la armadura y de la mano (escudo/spellbook; el quiver no lleva), o null.
+     * La armadura protege contra lo que más pega aparte de Physical; la mano, contra lo segundo, salvo que la armadura
+     * no tenga slots: entonces la mano toma lo que más pega. La Guía pinta los imbuements con esta misma regla.
+     */
+    function imbuementsProteccion(an, set) {
         const prot = protecciones(an);
         const slots = (id) => (set[id] && set[id].item.imb) || 0;
-        return (slots('armor') > 0 && prot[0] === el)
-            || (slots('mano') > 0 && set.mano.item.slot !== 'quiver' && (prot[1] || prot[0]) === el);
+        const armor = slots('armor') > 0 ? (prot[0] || null) : null;
+        const manoLleva = slots('mano') > 0 && set.mano.item.slot !== 'quiver';
+        const mano = manoLleva ? ((armor ? (prot[1] || prot[0]) : prot[0]) || null) : null;
+        return { armor, mano };
+    }
+
+    /** ¿El imbuement de protección de la armadura o de la mano cubre este elemento? */
+    function cubiertoPorImbuement(an, set, el) {
+        const i = imbuementsProteccion(an, set);
+        return i.armor === el || i.mano === el;
     }
 
     /**
@@ -279,11 +291,18 @@
         const res = (x) => ((x && x.item.res) || {})[el] || 0;
         const neto = (eq.totales.res || {})[el] || 0;
         if (neto > 0 || cubiertoPorImbuement(an, eq.set, el)) return eq;
+        // Los otros elementos marcados (los que pegan fuerte) que estaban en 0 o más no pueden quedar en negativo
+        const otros = ((eq.ctx && eq.ctx.elementos) || []).filter(e => e !== el);
+        const resDe = (x, e) => ((x && x.item.res) || {})[e] || 0;
+        const rompeOtro = (actual, c) => otros.some(e => {
+            const antes = (eq.totales.res || {})[e] || 0;
+            return antes >= 0 && antes - resDe(actual, e) + resDe(c, e) < 0;
+        });
         let mejor = null;
         for (const slot of Object.keys(eq.set)) {
             if (fijos && fijos[slot]) continue;
             const actual = eq.set[slot];
-            const c = (eq.todos[slot] || []).find(x => res(x) > res(actual) && neto - res(actual) + res(x) > 0);
+            const c = (eq.todos[slot] || []).find(x => res(x) > res(actual) && neto - res(actual) + res(x) > 0 && !rompeOtro(actual, x));
             if (!c) continue;
             const pierde = (actual ? actual.score : 0) - c.score;
             if (pierde <= MARGEN_PROTECCION && (!mejor || pierde < mejor.pierde)) mejor = { slot, c, actual, pierde };
@@ -315,9 +334,19 @@
     }
 
     /** ¿La hunt + vocación fue revisada a mano? (todos sus tramos, tipos de arma y modos) */
-    function revision(revisadas, huntId, voc) {
+    /** Primer tramo revisado de una hunt: el del nivel recomendado para la vocación (o el primero si no tiene). */
+    function primerTramo(hunt, voc) {
+        return tramoDe(nivelHunt(hunt, voc) || 8);
+    }
+
+    /**
+     * Marca "Revisada a mano": la hunt + vocación está en revisadas y, si se da el tramo y la hunt, el tramo es
+     * desde primerTramo (la revisión cubre desde el nivel de la hunt hasta 2000; más abajo no se revisó).
+     */
+    function revision(revisadas, huntId, voc, tramo, hunt) {
         const h = datosHunt(revisadas, huntId);
-        const revisada = !!(h && (h.revisadas || []).includes(voc));
+        const enTramo = tramo == null || !hunt || tramo >= primerTramo(hunt, voc);
+        const revisada = !!(h && (h.revisadas || []).includes(voc)) && enTramo;
         return { revisada, nota: revisada && h.nota ? h.nota : null };
     }
 
@@ -343,6 +372,7 @@
         tramoDe, etiquetaTramo, analizar, efectividad, revision, ajustesPara,
         elementoSpells, bonusMagicos, municionPara, elegirArma, imbuementDano,
         nivelHunt, opcionesEquipo, protecciones,
-        MARGEN_PROTECCION, pegaPrincipal, cubiertoPorImbuement, asegurarProteccion, equipoBuild
+        MARGEN_PROTECCION, pegaPrincipal, imbuementsProteccion, cubiertoPorImbuement, asegurarProteccion, equipoBuild,
+        primerTramo
     };
 })();

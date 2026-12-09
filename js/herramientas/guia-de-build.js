@@ -103,7 +103,8 @@
     /* ---------------- Imbuements ---------------- */
     function imbuements(an, arma, eq) {
         const imb = (id) => D.imbuements.imbuements.find(i => i.id === id);
-        const protMejor = B.protecciones(an).map(el => ({ el }));
+        const ip = B.imbuementsProteccion(an, eq.set);  // a qué elemento va la protección de armadura y mano
+        const nombreEl = (el) => RT.ELEMENTO_NOMBRE[el];
         const filas = [];
         const agregar = (pieza, nombrePieza, slots, ids, porque) => {
             const usados = ids.filter(Boolean).slice(0, slots).map(imb).filter(Boolean);
@@ -127,14 +128,15 @@
         }
         const arm = pieza('armor');
         if (arm) {
-            agregar('armor', arm.n, arm.imb || 0, [protMejor[0] && IMB_PROT[protMejor[0].el], 'vampirism'],
-                protMejor[0] ? `Protección contra ${RT.ELEMENTO_NOMBRE[protMejor[0].el]}, el elemento que más te pega aparte de Physical.` : 'Life Leech.');
+            agregar('armor', arm.n, arm.imb || 0, [ip.armor && IMB_PROT[ip.armor], 'vampirism'],
+                ip.armor ? `Protección contra ${nombreEl(ip.armor)}, el elemento que más te pega aparte de Physical.` : 'Life Leech.');
         }
         const mano = pieza('mano');
         if (mano && mano.slot !== 'quiver') {
-            const segunda = protMejor[1] || protMejor[0];
-            agregar('mano', mano.n, mano.imb || 0, [segunda && IMB_PROT[segunda.el], 'blockade'],
-                segunda ? `Protección contra ${RT.ELEMENTO_NOMBRE[segunda.el]}.` : 'Shielding.');
+            agregar('mano', mano.n, mano.imb || 0, [ip.mano && IMB_PROT[ip.mano], 'blockade'],
+                !ip.mano ? 'Shielding.'
+                    : !ip.armor ? `Protección contra ${nombreEl(ip.mano)}, lo que más te pega aparte de Physical (tu armadura no tiene slots).`
+                        : `Protección contra ${nombreEl(ip.mano)}.`);
         }
         const boots = pieza('boots');
         if (boots) agregar('boots', boots.n, boots.imb || 0, ['swiftness'], 'Speed para moverte y escapar.');
@@ -396,7 +398,7 @@
                 }).join('')}</div>`);
             return;
         }
-        const rev = B.revision(D.revisadas, h.id, estado.v);
+        const rev = B.revision(D.revisadas, h.id, estado.v, estado.l, h);  // la marca vale desde el tramo del nivel de la hunt
         const ajuste = ajusteActual(h);
         const an = B.analizar(h, CRI, ajuste.excluir);
         const armas = elegirArma(an, ajuste);

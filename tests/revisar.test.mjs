@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { contexto, construir, chequear, tramosDe } from '../scripts/builds/revisar.mjs';
+import { contexto, construir, chequear, tramosDe, leerArgs } from '../scripts/builds/revisar.mjs';
 
 const ctx = contexto();
 const CI = ctx.hunts.get('claustrophobic-inferno');
@@ -63,4 +63,11 @@ test('tramos desde el nivel de la hunt hasta 2000', () => {
     assert.equal(t[0], 600);
     assert.equal(t[t.length - 1], 2000);
     assert.equal(tramosDe({ criaturas: [] }, 'knight')[0], 8); // sin nivel: desde el primero
+});
+
+test('leerArgs: ids con y sin --salida (no se pierde el primero)', () => {
+    assert.deepEqual(leerArgs(['cyclopolis']), { ids: ['cyclopolis'], salida: null });
+    assert.deepEqual(leerArgs(['cyclopolis', 'banuta']), { ids: ['cyclopolis', 'banuta'], salida: null });
+    assert.deepEqual(leerArgs(['cyclopolis', '--salida', 'r.md', 'banuta']), { ids: ['cyclopolis', 'banuta'], salida: 'r.md' });
+    assert.deepEqual(leerArgs(['--salida', 'r.md', 'banuta']), { ids: ['banuta'], salida: 'r.md' });
 });

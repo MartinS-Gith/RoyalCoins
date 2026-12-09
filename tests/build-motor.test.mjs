@@ -206,18 +206,27 @@ const eqDe = (id, voc, level, modo, fijos) => {
 };
 
 test('equipoBuild cambia una pieza casi empatada por una que protege contra lo que más pega', () => {
-    const { eq } = eqDe('drefia-grim-reaper-dungeons', 'druid', 150, 'party');
+    const { eq } = eqDe('drefia-wyrm-lair', 'druid', 100, 'party');
     assert.ok(eq.totales.res.death > 0);
     const cambio = Object.values(eq.set).find(s => s && s.proteccion);
     assert.equal(cambio.proteccion, 'death');
-    assert.ok(cambio.reemplaza);
+    assert.equal(cambio.item.n, 'Elven Amulet');
+    assert.equal(cambio.reemplaza, 'Enchanted Werewolf Amulet');
     assert.equal(eq.recomendado[Object.keys(eq.set).find(k => eq.set[k] === cambio)].item.n, cambio.item.n);
 });
 
-test('equipoBuild saca una pieza que deja la protección en negativo (Gill Legs en una hunt de fuego)', () => {
-    const { eq } = eqDe('hero-cave', 'druid', 150, 'party');
-    assert.notEqual(eq.set.legs.item.n, 'Gill Legs');
-    assert.ok(eq.totales.res.fire > 0);
+test('equipoBuild: el cambio también vale para botas (Deeper Banuta, monk 200, Earth)', () => {
+    const { eq } = eqDe('deeper-banuta', 'monk', 200, 'solo');
+    assert.equal(eq.set.boots.item.n, 'Gnomish Footwraps');
+    assert.equal(eq.set.boots.proteccion, 'earth');
+    assert.ok(eq.totales.res.earth > 0);
+});
+
+test('equipoBuild no cambia un spellbook con slot (cubre Death con su imbuement) por uno sin slots', () => {
+    const { an, eq } = eqDe('drefia-grim-reaper-dungeons', 'druid', 150, 'party');
+    assert.equal(eq.set.mano.item.n, 'Book of Lies');
+    assert.equal(B.imbuementsProteccion(an, eq.set).mano, 'death');
+    assert.ok(!Object.values(eq.set).some(s => s && s.proteccion));
 });
 
 test('equipoBuild no toca la build si ya hay protección', () => {
@@ -276,17 +285,18 @@ const BLOQUE_2 = ['asura-palace', 'hyaena-lairs', 'roshamuul-prison', 'upper-ros
     'secret-library-earth', 'grounds-of-fire', 'ingol', 'great-pearl-fan-reef', 'temple-of-the-moon-goddess', 'bulltaur-lair',
     'iksupan-waterways'];
 
-test('bloque 2 (200–500): revisado para las 5 vocaciones, y el knight solo de Hyaena Lairs a 200 se protege de Death', () => {
+test('bloque 2 (200–500): revisado para las 5 vocaciones, y el knight solo de Hyaena Lairs y Roshamuul Prison lleva protección de Death en el escudo', () => {
     for (const id of BLOQUE_2) {
         assert.ok(H.get(id), id);
         for (const v of VOCS) assert.ok(B.revision(REV, id, v).revisada, `${id} ${v}`);
     }
     for (const [id, tramo] of [['hyaena-lairs', 200], ['hyaena-lairs', 250], ['roshamuul-prison', 250]]) {
+        // Sin ajuste a mano: la armadura (Earthheart) no tiene slots, así que el escudo lleva la protección de Death
         const ajuste = B.ajustesPara(REV, id, 'knight', tramo, 'sword');
-        assert.ok(ajuste.nota, `${id} ${tramo} nota`);
+        assert.deepEqual(plano(ajuste.piezas), {}, `${id} ${tramo} sin piezas fijas`);
         const an = B.analizar(H.get(id), CRI, ajuste.excluir);
         const eq = B.equipoBuild(E, an, { vocacion: 'knight', level: tramo, modo: 'solo', tipo: 'sword' }, null, ITEMS, ajuste.piezas);
-        assert.ok(eq.totales.res.death > 0, `${id} ${tramo}`);
+        assert.equal(B.imbuementsProteccion(an, eq.set).mano, 'death', `${id} ${tramo}`);
     }
 });
 
@@ -304,4 +314,45 @@ test('bloque 3 (500+): revisado para las 5 vocaciones, y el knight 600 de Claust
         const [g] = B.elegirArma(an, { vocacion: 'knight', level: 600, tipo }, P.armasPara('knight', { level: 600, tipo, manos: 1 }), B.ajustesPara(REV, 'claustrophobic-inferno', 'knight', 600, tipo));
         assert.equal(g.a.dano, 'ice', tipo);
     }
+});
+
+/* ---------- Revisión final: arreglos ---------- */
+
+test('imbuementsProteccion: con armadura sin slots, el escudo/spellbook protege contra lo que más pega', () => {
+    const an = { recibido: [{ el: 'physical', pct: 1 }, { el: 'earth', pct: 0.33 }, { el: 'fire', pct: 0.05 }] };
+    const pieza = (imb, slot) => ({ item: { n: 'x', imb, slot } });
+    assert.deepEqual(plano(B.imbuementsProteccion(an, { armor: pieza(0, 'armor'), mano: pieza(1, 'shield') })), { armor: null, mano: 'earth' });
+    assert.deepEqual(plano(B.imbuementsProteccion(an, { armor: pieza(2, 'armor'), mano: pieza(1, 'shield') })), { armor: 'earth', mano: 'fire' });
+    assert.deepEqual(plano(B.imbuementsProteccion(an, { mano: pieza(1, 'spellbook') })), { armor: null, mano: 'earth' });
+    assert.deepEqual(plano(B.imbuementsProteccion(an, { armor: pieza(0, 'armor'), mano: pieza(1, 'quiver') })), { armor: null, mano: null });
+    assert.ok(B.cubiertoPorImbuement(an, { armor: pieza(0, 'armor'), mano: pieza(1, 'shield') }, 'earth'));
+});
+
+test('Banuta knight 200 solo: con Earthheart (sin slots) el escudo lleva protección de Earth, y Hyaena Lairs queda cubierta sin Ratguard', () => {
+    const { an, eq } = eqDe('banuta', 'knight', 200, 'solo');
+    assert.equal(B.imbuementsProteccion(an, eq.set).mano, 'earth');
+    const h = eqDe('hyaena-lairs', 'druid', 150, 'party');
+    assert.ok(B.cubiertoPorImbuement(h.an, h.eq.set, 'death') || h.eq.totales.res.death > 0);
+});
+
+test('asegurarProteccion no deja en negativo otro elemento protegido que estaba en 0 o más', () => {
+    const an = { recibido: [{ el: 'physical', pct: 1 }, { el: 'earth', pct: 0.43 }, { el: 'fire', pct: 0.25 }] };
+    const pieza = (n, score, res) => ({ item: { n, res, imb: 0, slot: 'armor' }, score });
+    const fire = pieza('Fireheart', 10, { fire: 8 }), earthMala = pieza('Earthheart', 9, { earth: 8, fire: -8 }), earthBuena = pieza('Leaf', 7.5, { earth: 5 });
+    const totales = (set) => ({ res: Object.values(set).reduce((r, s) => { for (const k in (s.item.res || {})) r[k] = (r[k] || 0) + s.item.res[k]; return r; }, {}) });
+    const eq = (todos) => ({ ctx: { elementos: ['physical', 'earth', 'fire'] }, set: { armor: fire }, recomendado: { armor: fire }, todos: { armor: todos }, porSlot: { armor: todos }, totales: totales({ armor: fire }) });
+    assert.equal(B.asegurarProteccion(an, eq([fire, earthMala]), totales).set.armor.item.n, 'Fireheart');
+    assert.equal(B.asegurarProteccion(an, eq([fire, earthMala, earthBuena]), totales).set.armor.item.n, 'Leaf');
+});
+
+test('la marca "Revisada a mano" solo vale desde el tramo del nivel de la hunt', () => {
+    const rev = { hunts: { 'claustrophobic-inferno': { revisadas: ['knight'] } } };
+    const ci = H.get('claustrophobic-inferno');
+    assert.equal(B.primerTramo(ci, 'knight'), 600);
+    assert.equal(B.primerTramo({ criaturas: [] }, 'knight'), 8);
+    assert.equal(B.revision(rev, ci.id, 'knight', 600, ci).revisada, true);
+    assert.equal(B.revision(rev, ci.id, 'knight', 2000, ci).revisada, true);
+    assert.equal(B.revision(rev, ci.id, 'knight', 8, ci).revisada, false);
+    assert.equal(B.revision(rev, ci.id, 'knight', 550, ci).revisada, false);
+    assert.equal(B.revision(rev, ci.id, 'knight').revisada, true); // sin tramo: la hunt + vocación
 });

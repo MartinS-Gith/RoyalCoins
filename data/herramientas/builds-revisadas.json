@@ -215,17 +215,6 @@
         "sorcerer",
         "druid",
         "monk"
-      ],
-      "ajustes": [
-        {
-          "voc": "knight",
-          "desde": 200,
-          "hasta": 299,
-          "piezas": {
-            "mano": "Ratguard"
-          },
-          "nota": "Aquí pega mucho Death y a este level ninguna armadura del set lo resiste: el knight lleva Ratguard en la mano por su protección contra Death."
-        }
       ]
     },
     "roshamuul-prison": {
@@ -235,17 +224,6 @@
         "sorcerer",
         "druid",
         "monk"
-      ],
-      "ajustes": [
-        {
-          "voc": "knight",
-          "desde": 250,
-          "hasta": 299,
-          "piezas": {
-            "mano": "Ratguard"
-          },
-          "nota": "Aquí pega mucho Death y a este level ninguna armadura del set lo resiste: el knight lleva Ratguard en la mano por su protección contra Death."
-        }
       ]
     },
     "upper-roshamuul": {

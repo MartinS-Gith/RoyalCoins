@@ -39,7 +39,7 @@ export function contexto() {
 /** Tramos a revisar: desde el del nivel recomendado de la hunt (o el primero si no tiene) hasta 2000. */
 let motorSuelto = null;
 export function tramosDe(hunt, voc, B = motorSuelto || (motorSuelto = cargarMotor('js/herramientas/build-motor.js', 'RTBuild'))) {
-    const desde = B.tramoDe(B.nivelHunt(hunt, voc) || 8);
+    const desde = B.primerTramo(hunt, voc); // misma regla que la marca "Revisada a mano" en la Guía
     return B.TRAMOS.filter(t => t >= desde);
 }
 
@@ -143,11 +143,16 @@ export function reporteHunt(ctx, id) {
     return { md: out.join('\n'), filas, avisos };
 }
 
-function main() {
-    const args = process.argv.slice(2);
+/** Argumentos de la línea de comandos: ids de hunts y, opcional, --salida archivo.md */
+export function leerArgs(args) {
     const iSal = args.indexOf('--salida');
-    const salida = iSal >= 0 ? args[iSal + 1] : null;
-    const ids = args.filter((a, i) => a !== '--salida' && i !== iSal + 1);
+    const salida = iSal >= 0 ? (args[iSal + 1] || null) : null;
+    const ids = args.filter((a, i) => i !== iSal && (iSal < 0 || i !== iSal + 1));
+    return { ids, salida };
+}
+
+function main() {
+    const { ids, salida } = leerArgs(process.argv.slice(2));
     if (!ids.length) { console.error('Uso: node scripts/builds/revisar.mjs <id-hunt> [...] [--salida archivo.md]'); process.exit(1); }
     const ctx = contexto();
     const partes = ids.map(id => reporteHunt(ctx, id));
