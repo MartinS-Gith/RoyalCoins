@@ -6,12 +6,20 @@
 //   name, city, location, status, lvlknights, lvlpaladins, lvlmages, lvlmonk,
 //   skknights, defknights, skpaladins, defpaladins, skmages, defmages, skmonk, mlmonk,
 //   expstar / exp (Very Bad…Very Good), lootstar / loot.
-// Criaturas: todas las {{CreatureList|...}} de la página. Coordenadas: {{Mapper Coords}} de "location"
-// (o la primera de la página).
+// Criaturas: todas las {{CreatureList|...}} de la página, cada una con su sección (== encabezado ==).
+// Coordenadas: {{Mapper Coords}} de "location" (o la primera de la página).
+//
+// Ajustes propios (ver spec docs/superpowers/specs/2026-12-08-guia-de-build-por-hunt-design.md):
+//   SEPARAR      hunts cuyas secciones piden otra build: cada sección listada sale como hunt propia
+//                ("<madre>-<sección>") y la madre queda con "partes" (y su lista completa, para las otras herramientas).
+//   EXCLUIR_SECCION  secciones de bosses/raras/eventos: sus criaturas van a "ocasionales" (fuera del análisis de la build).
+//   EXTRA        páginas sin {{Infobox Hunt}} que igual son hunts (Ingol), con su nivel puesto a mano.
+//   ZONAS        zona a la que pertenece cada área (Soul War, Rotten Blood, Gnomprona, Marapur) para buscar por zona.
+//   NIVEL_MANUAL nivel para hunts que no lo traen en la wiki (queda marcado "aprox").
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import {
     miembrosCategoria, contenidos, resolverTitulos, plantillas, prelimpiar, textoPlano, recortar,
     entero, buscarCoords, hoy, escribirJSON, stats
@@ -27,6 +35,41 @@ const STATUS_FUERA = new Set(['deprecated', 'unavailable', 'unobtainable', 'ts-o
 const slug = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const clave = (s) => String(s || '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+export const SEPARAR = {
+    'Secret Library': ['Fire Section', 'Energy Section', 'Ice Section', 'Earth Section']
+};
+export const EXCLUIR_SECCION = /boss|summon|\brare\b|\braids?\b|special|and sometimes|\bevents?\b/i; // "Bog Raider Area" no es raid
+export const EXTRA = [{ titulo: 'Ingol', lvl: 300 }];
+export const ZONAS = {
+    'Soul War': ['Ebb and Flow', 'Furious Crater', 'Rotten Wasteland', 'Claustrophobic Inferno', 'Mirrored Nightmare'],
+    'Rotten Blood': ['Jaded Roots', 'Darklight Core', 'Gloom Pillars', 'Putrefactory'],
+    'Gnomprona': ['Monster Graveyard', 'Crystal Enigma', 'Sparkling Pools'],
+    'Marapur': ['Temple of the Moon Goddess', 'Great Pearl Fan Reef']
+};
+export const NIVEL_MANUAL = {};
+
+/** Encabezados == x == del wikitexto, con su posición. */
+export function encabezados(txt) {
+    return [...txt.matchAll(/^(={2,6})\s*([^=\n]+?)\s*\1\s*$/gm)].map(m => ({ i: m.index, n: textoPlano(m[2]).trim() }));
+}
+
+/** Cada {{CreatureList}} con la sección en que está ('' si va antes de cualquier encabezado). */
+export function listasDe(txt) {
+    const hs = encabezados(txt);
+    return plantillas(txt, 'CreatureList').map(cl => {
+        let seccion = '';
+        for (const h of hs) { if (h.i < cl.inicio) seccion = h.n; else break; }
+        return {
+            boss: /boss/i.test(cl.params.caption || ''),
+            seccion,
+            nombres: cl.pos.map(x => textoPlano(x)).filter(Boolean)
+        };
+    });
+}
+
+/** "Fire Section" → "Fire" */
+export const seccionCorta = (n) => String(n).replace(/\bsection\b/i, '').replace(/\s+/g, ' ').trim();
 
 function estrellas(p, num, palabra) {
     const n = entero(p[num] || p[num + 's']);
@@ -69,20 +112,27 @@ async function main() {
         if (deprecated.has(titulo) || STATUS_FUERA.has(status)) { descartes.deprecated.push(titulo); continue; }
 
         // Criaturas de las {{CreatureList}}. En listas "boss room" solo se toman los bosses (lo demás suelen ser summons).
-        const listas = plantillas(txt, 'CreatureList').map(cl => ({
-            boss: /boss/i.test(cl.params.caption || ''),
-            nombres: cl.pos.map(x => textoPlano(x)).filter(Boolean)
-        }));
+        const listas = listasDe(txt);
         let porEnlaces = false;
         if (!listas.length) {
             // Sin CreatureList: enlaces [[...]] del texto (fuera del infobox) que sean criaturas
             const cuerpo = txt.slice(0, ib.inicio) + txt.slice(ib.fin);
             const nombres = [...cuerpo.matchAll(/\[\[([^\]|#]+)(?:[|#][^\]]*)?\]\]/g)].map(m => m[1].trim());
-            listas.push({ boss: false, nombres, soloConocidas: true });
+            listas.push({ boss: false, seccion: '', nombres, soloConocidas: true });
             porEnlaces = true;
         }
         for (const l of listas) for (const n of l.nombres) if (!l.soloConocidas && !porClave.has(clave(n))) pendientes.add(n);
         crudas.push({ titulo, txt, p, listas, porEnlaces, evento: status === 'event' || plantillas(txt, 'event').length > 0 });
+    }
+
+    // Páginas que no tienen {{Infobox Hunt}} pero son hunts (Ingol): se toman sus {{CreatureList}}
+    const textosExtra = await contenidos(EXTRA.map(e => e.titulo));
+    for (const e of EXTRA) {
+        const txt = prelimpiar(textosExtra.get(e.titulo) || '');
+        const listas = listasDe(txt);
+        if (!listas.length) { log('  EXTRA sin CreatureList:', e.titulo); continue; }
+        for (const l of listas) for (const n of l.nombres) if (!porClave.has(clave(n))) pendientes.add(n);
+        crudas.push({ titulo: e.titulo, txt, p: { name: e.titulo }, listas, porEnlaces: false, evento: false, extra: e });
     }
 
     // Nombres de CreatureList que no calzan directo: se resuelven redirecciones en la wiki
@@ -92,11 +142,14 @@ async function main() {
     const hunts = [];
     const fuera = { criaturaDescartada: new Map(), noEsCriatura: new Map(), summonsDeBoss: 0 };
     const sumar = (m, k) => m.set(k, (m.get(k) || 0) + 1);
-    let conMapa = 0, porEnlacesN = 0;
+    let conMapa = 0, porEnlacesN = 0, conOcasionales = 0;
+    const zonaDe = new Map(Object.entries(ZONAS).flatMap(([z, ts]) => ts.map(t => [t, z])));
     for (const h of crudas) {
         const { titulo, txt, p } = h;
         const crit = new Set(), bosses = new Set();
-        for (const l of h.listas) {
+        const resueltas = h.listas.map(l => ({ l, crit: [], bosses: [] }));
+        for (const r of resueltas) {
+            const l = r.l;
             for (const nombre of l.nombres) {
                 let c = porClave.get(clave(nombre));
                 if (!c && redir.has(nombre)) c = porClave.get(clave(redir.get(nombre).titulo));
@@ -106,9 +159,10 @@ async function main() {
                     sumar(todasCriaturas.has(clave(r)) || todasCriaturas.has(clave(nombre)) ? fuera.criaturaDescartada : fuera.noEsCriatura, nombre);
                     continue;
                 }
-                if (c.boss) { if (!l.soloConocidas) bosses.add(c.n); continue; }
+                if (c.boss) { if (!l.soloConocidas) { bosses.add(c.n); r.bosses.push(c.n); } continue; }
                 if (l.boss) { fuera.summonsDeBoss++; continue; }
                 crit.add(c.n);
+                r.crit.push(c.n);
             }
         }
         if (!crit.size && !bosses.size) { descartes.sinCriaturas.push(titulo); continue; }
@@ -129,8 +183,11 @@ async function main() {
             const v = entero(p[campo]);
             if (v !== null && v > 0) { lvl[voc] = v; if (/\?/.test(p[campo])) aprox = true; }
         }
+        const manual = h.extra ? h.extra.lvl : NIVEL_MANUAL[titulo];
+        if (manual) { for (const voc of ['knight', 'paladin', 'mage', 'monk']) lvl[voc] = manual; aprox = true; }
         if (Object.keys(lvl).length) out.lvl = lvl;
         if (aprox) out.aprox = 1;
+        if (zonaDe.has(titulo)) out.zona = zonaDe.get(titulo);
         const par = (a, b) => (a && b ? `${a}/${b}` : a);
         const kn = par(skill(p.skknights), skill(p.defknights));
         const pa = par(skill(p.skpaladins), skill(p.defpaladins));
@@ -148,12 +205,36 @@ async function main() {
         if (lo) out.loot = lo;
         out.criaturas = [...crit];
         if (bosses.size) out.bosses = [...bosses];
+        // Criaturas que solo salen en secciones de bosses/raras/eventos: quedan en la lista, pero fuera del análisis
+        const normales = new Set(resueltas.filter(r => !EXCLUIR_SECCION.test(r.l.seccion)).flatMap(r => r.crit));
+        const ocasionales = out.criaturas.filter(n => !normales.has(n));
+        if (ocasionales.length && ocasionales.length < out.criaturas.length) { out.ocasionales = ocasionales; conOcasionales++; }
         const mapa = buscarCoords(p.location || '') || buscarCoords(txt);
         if (mapa) { out.mapa = mapa; conMapa++; }
         const loc = recortar(textoPlano(p.location || ''), 160);
         if (loc) out.loc = loc;
         if (h.evento) out.evento = 1;
         hunts.push(out);
+
+        // Secciones que se separan en hunts propias
+        for (const sec of SEPARAR[titulo] || []) {
+            if (EXCLUIR_SECCION.test(sec)) continue;
+            const deSec = resueltas.filter(r => clave(r.l.seccion) === clave(sec));
+            const critSec = [...new Set(deSec.flatMap(r => r.crit))];
+            if (!critSec.length) { log('  SEPARAR sin criaturas:', titulo, '→', sec); continue; }
+            const corta = seccionCorta(sec);
+            let idp = id + '-' + slug(corta);
+            while (ids.has(idp)) idp += '-2';
+            ids.add(idp);
+            const parte = { id: idp, n: `${nombre} (${corta})`, madre: id };
+            for (const [k, v] of Object.entries(out)) if (!['id', 'n', 'criaturas', 'bosses', 'ocasionales'].includes(k)) parte[k] = v;
+            parte.criaturas = critSec;
+            const bossSec = [...new Set(deSec.flatMap(r => r.bosses))];
+            if (bossSec.length) parte.bosses = bossSec;
+            (out.partes = out.partes || []).push(idp);
+            hunts.push(parte);
+        }
+        if (SEPARAR[titulo] && !out.partes) log('  SEPARAR no encontró secciones en', titulo);
     }
 
     // Misma ciudad escrita distinto ("Ab'dendriel" / "Ab'Dendriel"): se usa la forma más común
@@ -170,7 +251,7 @@ async function main() {
 
     const top = (m) => [...m.entries()].sort((a, b) => b[1] - a[1]);
     log('\n=== Resumen ===');
-    log(`hunts: ${hunts.length} (con mapa: ${conMapa}, con nivel: ${hunts.filter(h => h.lvl).length}, con ratings exp: ${hunts.filter(h => h.exp).length}, de evento: ${hunts.filter(h => h.evento).length}, criaturas por enlaces: ${porEnlacesN})`);
+    log(`hunts: ${hunts.length} (partes: ${hunts.filter(h => h.madre).length}, con zona: ${hunts.filter(h => h.zona && !h.madre).length}, con ocasionales: ${conOcasionales}, con mapa: ${conMapa}, con nivel: ${hunts.filter(h => h.lvl).length}, con ratings exp: ${hunts.filter(h => h.exp).length}, de evento: ${hunts.filter(h => h.evento).length}, criaturas por enlaces: ${porEnlacesN})`);
     log(`descartadas: sin infobox ${descartes.sinInfobox.length}, deprecated ${descartes.deprecated.length}, sin criaturas válidas ${descartes.sinCriaturas.length}`);
     log('  sin infobox:', descartes.sinInfobox.join(' | '));
     log('  sin criaturas:', descartes.sinCriaturas.join(' | '));
@@ -182,4 +263,6 @@ async function main() {
     log(`tamaño: hunts.json ${(kb / 1024).toFixed(0)} KB · peticiones: ${stats.red} red, ${stats.cache} cache · ${((Date.now() - t0) / 1000).toFixed(0)} s`);
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+    main().catch(e => { console.error(e); process.exit(1); });
+}
