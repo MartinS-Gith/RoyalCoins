@@ -289,3 +289,19 @@ test('bloque 2 (200–500): revisado para las 5 vocaciones, y el knight solo de 
         assert.ok(eq.totales.res.death > 0, `${id} ${tramo}`);
     }
 });
+
+const BLOQUE_3 = ['claustrophobic-inferno', 'ebb-and-flow', 'furious-crater', 'rotten-wasteland', 'mirrored-nightmare',
+    'monster-graveyard', 'crystal-enigma', 'sparkling-pools', 'podzilla', 'darklight-core', 'jaded-roots', 'gloom-pillars',
+    'putrefactory', 'azzilon-castle', 'crimson-court', 'asura-citadel'];
+
+test('bloque 3 (500+): revisado para las 5 vocaciones, y el knight 600 de Claustrophobic Inferno usa arma de hielo', () => {
+    for (const id of BLOQUE_3) {
+        assert.ok(H.get(id), id);
+        for (const v of VOCS) assert.ok(B.revision(REV, id, v).revisada, `${id} ${v}`);
+    }
+    for (const tipo of ['sword', 'axe', 'club']) {
+        const an = B.analizar(H.get('claustrophobic-inferno'), CRI);
+        const [g] = B.elegirArma(an, { vocacion: 'knight', level: 600, tipo }, P.armasPara('knight', { level: 600, tipo, manos: 1 }), B.ajustesPara(REV, 'claustrophobic-inferno', 'knight', 600, tipo));
+        assert.equal(g.a.dano, 'ice', tipo);
+    }
+});
