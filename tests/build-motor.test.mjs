@@ -270,3 +270,22 @@ test('bloque 1 (hasta 200): revisado para las 5 vocaciones, y Edron Lycanthropes
     const [g] = B.elegirArma(an, { vocacion: 'knight', level: 300, tipo: 'sword' }, P.armasPara('knight', { level: 300, tipo: 'sword', manos: 1 }), B.ajustesPara(REV, 'edron-lycanthropes-cave', 'knight', 300, 'sword'));
     assert.equal(g.a.dano, 'fire');
 });
+
+const BLOQUE_2 = ['asura-palace', 'hyaena-lairs', 'roshamuul-prison', 'upper-roshamuul', 'guzzlemaw-valley', 'falcon-bastion',
+    'asura-vaults', 'issavi-sewers', 'cobra-bastion', 'secret-library-fire', 'secret-library-energy', 'secret-library-ice',
+    'secret-library-earth', 'grounds-of-fire', 'ingol', 'great-pearl-fan-reef', 'temple-of-the-moon-goddess', 'bulltaur-lair',
+    'iksupan-waterways'];
+
+test('bloque 2 (200–500): revisado para las 5 vocaciones, y el knight solo de Hyaena Lairs a 200 se protege de Death', () => {
+    for (const id of BLOQUE_2) {
+        assert.ok(H.get(id), id);
+        for (const v of VOCS) assert.ok(B.revision(REV, id, v).revisada, `${id} ${v}`);
+    }
+    for (const [id, tramo] of [['hyaena-lairs', 200], ['hyaena-lairs', 250], ['roshamuul-prison', 250]]) {
+        const ajuste = B.ajustesPara(REV, id, 'knight', tramo, 'sword');
+        assert.ok(ajuste.nota, `${id} ${tramo} nota`);
+        const an = B.analizar(H.get(id), CRI, ajuste.excluir);
+        const eq = B.equipoBuild(E, an, { vocacion: 'knight', level: tramo, modo: 'solo', tipo: 'sword' }, null, ITEMS, ajuste.piezas);
+        assert.ok(eq.totales.res.death > 0, `${id} ${tramo}`);
+    }
+});

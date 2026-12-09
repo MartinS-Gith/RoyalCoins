@@ -198,6 +198,199 @@
         "druid",
         "monk"
       ]
+    },
+    "asura-palace": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "hyaena-lairs": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ],
+      "ajustes": [
+        {
+          "voc": "knight",
+          "desde": 200,
+          "hasta": 299,
+          "piezas": {
+            "mano": "Ratguard"
+          },
+          "nota": "Aquí pega mucho Death y a este level ninguna armadura del set lo resiste: el knight lleva Ratguard en la mano por su protección contra Death."
+        }
+      ]
+    },
+    "roshamuul-prison": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ],
+      "ajustes": [
+        {
+          "voc": "knight",
+          "desde": 250,
+          "hasta": 299,
+          "piezas": {
+            "mano": "Ratguard"
+          },
+          "nota": "Aquí pega mucho Death y a este level ninguna armadura del set lo resiste: el knight lleva Ratguard en la mano por su protección contra Death."
+        }
+      ]
+    },
+    "upper-roshamuul": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "guzzlemaw-valley": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "falcon-bastion": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "asura-vaults": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "issavi-sewers": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "cobra-bastion": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "secret-library-fire": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "secret-library-energy": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "secret-library-ice": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "secret-library-earth": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "grounds-of-fire": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "ingol": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "great-pearl-fan-reef": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "temple-of-the-moon-goddess": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "bulltaur-lair": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
+    },
+    "iksupan-waterways": {
+      "revisadas": [
+        "knight",
+        "paladin",
+        "sorcerer",
+        "druid",
+        "monk"
+      ]
     }
   }
 }
